@@ -43,6 +43,10 @@ releases; milestones are git tags.
 - `CONTRIBUTING.md` notes that `main` is protected (pull request #2).
 - `README.md`, `CITATION.cff` and `SECURITY.md` describe Gate 2A, and `CONTRIBUTING.md`
   lists the Stage 2 setup and mutation check.
+- `docs/SPEC_03_RL_TRAINING.md` is bumped to `1.0.1`. It records 15 choices Gate 2A made
+  where the spec was silent, RL-16 to RL-30, including which checkpoints a run keeps
+  after a numerical failure (RL-26). No formula, budget or test changes. `rl/settings.py`
+  reports spec version `1.0.1`, and `rl/tests/check_frozen.py` pins the new file hash.
 
 ## [stage-1b-frozen] - 2026-11-25
 
