@@ -25,7 +25,8 @@ no user data. Reports are welcome about:
 - code in this repository that can run unintended commands, or write files outside the
   directory it was given;
 - the GitHub Actions workflow in `.github/workflows/tests.yml` and its permissions;
-- known vulnerabilities in the dependencies pinned in `requirements.txt`.
+- known vulnerabilities in the dependencies pinned in `requirements.txt` or
+  `requirements-rl.txt`.
 
 ## Known limits
 
@@ -35,6 +36,8 @@ These are documented design limits, not vulnerabilities:
   the public API. It is not unforgeable against code running in the same Python process,
   which can reach private state (`sim/shield.py`). It is a correctness guard, not a
   security boundary.
-- Planned Stage 2 checkpoints are to be loaded with `weights_only=True`
-  ([SPEC_03 Section 6.4](docs/SPEC_03_RL_TRAINING.md)). Loading checkpoints from
-  untrusted sources is not supported.
+- Stage 2 checkpoints are loaded with `weights_only=True` and refused if their SHA-256
+  differs from the one in their sidecar file (`rl/checkpoint.py`,
+  [SPEC_03 Section 6.4](docs/SPEC_03_RL_TRAINING.md)). That check catches accidental
+  changes, not deliberate ones: anyone who can edit a checkpoint can edit its sidecar too.
+  Loading checkpoints from untrusted sources is not supported.

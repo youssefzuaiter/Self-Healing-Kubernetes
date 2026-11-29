@@ -33,6 +33,13 @@ pip install -r requirements.txt
 `requirements.txt` works on Python 3.11, 3.12 and 3.13. A `.venv/` inside the repository
 is also fine, because `.gitignore` excludes it.
 
+For Stage 2 work, also install PyTorch from `requirements-rl.txt`. It needs Python 3.11 or
+later, and it was verified only on macOS arm64 with Python 3.13.
+
+```bash
+pip install -r requirements-rl.txt
+```
+
 ## Checks to run before every pull request
 
 Run the test suite. Expected: `1070 passed`, with no failures or skips.
@@ -53,6 +60,14 @@ It takes about 9 minutes on an Apple M2, and exit code 0 means every mutant was 
 
 ```bash
 python tools/mutation_check.py
+```
+
+If you changed `rl/`, also run the Stage 2 tests (see below) and the Stage 2A mutation
+check. It takes about 15 minutes on an Apple M2 with 4 parallel jobs, and exit code 0 means
+all 44 mutants were caught.
+
+```bash
+python -B rl/mutation_check.py
 ```
 
 ## Where changes go
