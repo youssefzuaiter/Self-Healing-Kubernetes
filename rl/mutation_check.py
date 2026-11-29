@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Stage 2A mutation check (SPEC_03 Section 6.6): PPO, shield, masking, GAE and recurrent code.
+"""Stage 2 mutation check (SPEC_03 Section 6.6): PPO, shield, masking, GAE and recurrent code,
+plus the Gate 2B configuration selection (RL-31) and run verification.
 
     python -B rl/mutation_check.py              # every required mutant, 4 at a time
     python -B rl/mutation_check.py --jobs 1
@@ -29,6 +30,7 @@ from typing import NamedTuple, Optional
 
 ROOT = Path(__file__).resolve().parents[1]
 PPO, POLICY, COLLECTOR, CONTROLLERS = "rl/ppo.py", "rl/policy.py", "rl/collector.py", "rl/controllers.py"
+TUNE = "rl/tune.py"
 TIMEOUT_SECONDS = 1200
 
 
@@ -141,6 +143,22 @@ REQUIRED = [
            "for env in range(envs) for start in range(0, steps, max(1, length // 2)))"),
     Mutant("recurrent", "last chunk not shortened", PPO, "Chunk(env, start, min(length, steps - start))",
            "Chunk(env, start, length)"),
+    # Gate 2B configuration selection (RL-31) and run verification
+    Mutant("selection", "ties go to the highest configuration ID", TUNE,
+           "key=lambda config: (means[config], CONFIG_ORDER[config])",
+           "key=lambda config: (means[config], -CONFIG_ORDER[config])"),
+    Mutant("selection", "score from the first tuning seed only", TUNE,
+           "means[config] = sum(by_seed[seed] for seed in TUNING_SEEDS) / len(TUNING_SEEDS)",
+           "means[config] = by_seed[TUNING_SEEDS[0]]"),
+    Mutant("selection", "score from the last checkpoint", TUNE,
+           'return float(summary["selected_checkpoint"]["validation_score"])',
+           'return float(summary["checkpoints"][-1]["validation_score"])'),
+    Mutant("selection", "numerically failed runs excluded", TUNE,
+           'runs = [summary for summary in summaries if summary["model_id"] == model_id]',
+           'runs = [summary for summary in summaries if summary["model_id"] == model_id'
+           ' and summary["status"] != "numerical_failure"]'),
+    Mutant("selection", "checkpoint hashes not verified", TUNE,
+           'if checkpoint.file_sha256(weights) != record["checkpoint_sha256"]:', "if False:"),
 ]
 
 EQUIVALENT = [

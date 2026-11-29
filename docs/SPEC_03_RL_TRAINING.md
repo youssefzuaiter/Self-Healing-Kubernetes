@@ -2,7 +2,7 @@
 
 Topology-Aware Spatio-Temporal Graph RL Autoscaler for Kubernetes Microservices.
 
-Version 1.0.1. **Specification only: no Stage 2 code exists and none is
+Version 1.0.2. **Specification only: no Stage 2 code exists and none is
 authorized.** Stage 2 builds on Git tag `stage-1b-frozen`, commit
 `be743262fe2d4372ee3abcef5f95512ca998d200`, and modifies none of its 14 files.
 Section 7 is this document's decision register, because `docs/DECISIONS.md` is frozen.
@@ -1155,10 +1155,11 @@ mutation check of the PPO, shield, masking and GAE code.
 | RL-28 | Inter-op threads are also set to 1. Every training run records its thread count, inter-op thread count, determinism flag and default device at start and end |
 | RL-29 | Explained variance is logged as `null` when the returns have zero variance, so logs stay strict JSON |
 | RL-30 | The pins of Section 6.2 are in `requirements-rl.txt`: the frozen Stage 1 pins plus `torch==2.15.0` on Python 3.11 or later, CPU only, verified on macOS arm64 with Python 3.13 only |
+| RL-31 | The Gate 2B tuning score of a run is the `S_val` of its selected checkpoint: the finite checkpoint with the lowest `S_val`, ties to the earliest (Sections 4.2 and 5.5, RL-26). Collapsed and numerically failed runs count with that score. Per primary model, the configuration with the lowest mean of this score over tuning seeds 11_000 and 11_001 is selected; ties go to the lowest configuration ID |
 
 RL-16 to RL-30 were added in version 1.0.1. They record choices Gate 2A made where this
 document was silent or, for RL-26, inconsistent. None changes a formula, budget or test
-above.
+above. RL-31 was added in version 1.0.2 with the Gate 2B authorization.
 
 ### 7.2 Open trade-offs for independent audit
 
