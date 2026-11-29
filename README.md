@@ -4,9 +4,9 @@
 [![Release](https://img.shields.io/github/v/release/youssefzuaiter/Self-Healing-Kubernetes?display_name=tag&sort=date)](https://github.com/youssefzuaiter/Self-Healing-Kubernetes/releases/latest)
 
 A deterministic simulator of a five-service microservice application, a safety shield,
-and three non-RL autoscaling baselines. It is the test bed for a planned graph-based
-reinforcement learning autoscaler. **No RL code exists yet, and nothing here runs on a
-real Kubernetes cluster.**
+three non-RL autoscaling baselines, and a PPO training pipeline for comparing graph-based
+and non-graph reinforcement learning autoscalers on it. **No RL model has been trained
+beyond smoke tests yet, and nothing here runs on a real Kubernetes cluster.**
 
 ## Status
 
@@ -14,7 +14,9 @@ real Kubernetes cluster.**
 |---|---|---|
 | 1A | Simulator physics, safety shield, 500 tests | Done, audited, frozen |
 | 1B | Workloads, baselines, reproducible runner, 570 tests | Done, audited, frozen |
-| 2 | RL ablation ladder: [specification](docs/SPEC_03_RL_TRAINING.md) | Spec `1.0.0`, signed off. No code yet |
+| 2 | RL ablation ladder: [specification](docs/SPEC_03_RL_TRAINING.md) | Spec `1.0.0`, signed off |
+| 2A | RL pipeline, 55 tests, mutation check, throughput benchmark | Done, awaiting audit |
+| 2B, 2C | Tuning runs; final runs and held-out evaluation | Not started; each needs approval |
 
 The frozen Stage 1A/1B code is tagged `stage-1b-frozen`. Stage 2 work happens on the
 `stage-2-rl` branch.
@@ -68,6 +70,31 @@ Full formulas: [docs/SPEC_01_SIMULATOR.md](docs/SPEC_01_SIMULATOR.md).
 
 Details: [docs/SPEC_02_BASELINES.md](docs/SPEC_02_BASELINES.md).
 
+### Stage 2A: RL pipeline
+
+Gate 2A implements the pipeline of [SPEC_03](docs/SPEC_03_RL_TRAINING.md) in `rl/`,
+without changing any frozen file. It trains nothing beyond smoke runs: tuning (Gate 2B) and
+the final runs (Gate 2C) each need separate approval.
+
+- **Models:** M1, M2, M3, M3-self-loop and M4, plus the secondary M3-complete. Each has a
+  separate actor and critic, with 52,933 to 54,197 parameters in total, exactly as SPEC_03
+  Section 1.8 lists. The GATv2 layer is plain PyTorch over a dense 5 × 5 mask.
+- **Shield in the loop:** the policy samples a raw action, the collector calls
+  `env.shield.approve` once per step, and the PPO loss scores only the sampled action,
+  never the approved one. Step 0 is a forced hold and is excluded from every loss.
+- **PPO:** GAE in float64, advantages normalized once per rollout, 5 epochs × 4
+  minibatches, and separate gradient clipping for actor and critic. Masked and padded slots
+  are removed by indexing, so a NaN stored there cannot reach a loss. M4 trains on 36-step
+  chunks that never cross an episode.
+- **Data and evaluation:** seeded training, validation and held-out traces with a leakage
+  guard, checkpoints with SHA-256 checks, and an adapter that runs a trained policy through
+  the frozen `sim/runner.py`.
+- **Checks:** 55 acceptance tests in `rl/tests/check_*.py`, run in their own pytest
+  process so the frozen suite never imports PyTorch, and a mutation check of the PPO,
+  shield, masking, GAE and recurrent code (44 mutants, all caught).
+- **Throughput:** the AT-E2E-5 benchmark times the full pipeline for each model on one CPU
+  thread: 1,264 to 2,135 environment steps per second on an Apple M2.
+
 ## Results
 
 Total episode reward for each baseline on each workload. Higher is better; every value is
@@ -95,6 +122,8 @@ negative because it is a cost. Rewards come from `python -m sim.runner` at commi
 
 ## How to run
 
+### Stage 1A and 1B
+
 The tests pass on Python 3.11, 3.12 and 3.13. `requirements.txt` pins Gymnasium 1.4.0,
 pytest 9.2.0 and NumPy 2.5.5, or NumPy 2.4.6 on Python 3.11, because 2.5.5 needs 3.12 or
 later. Create the environment outside the repository or in `.venv/`, which `.gitignore`
@@ -114,7 +143,9 @@ python -B -m pytest -p no:cacheprovider
 
 GitHub Actions runs the same command on Ubuntu with Python 3.11, 3.12 and 3.13 for every
 push to `main` or `stage-2-rl` and for every pull request
-([`.github/workflows/tests.yml`](.github/workflows/tests.yml)).
+([`.github/workflows/tests.yml`](.github/workflows/tests.yml)). It installs only
+`requirements.txt` and runs only this frozen suite; the Stage 2 tests and both mutation
+checks run locally.
 
 Print the benchmark table above:
 
@@ -137,6 +168,44 @@ the tests catch every change. Exit code 0 means every mutant was caught. It take
 python tools/mutation_check.py
 ```
 
+### Stage 2 (Gate 2A)
+
+`requirements-rl.txt` repeats the frozen pins and adds `torch==2.15.0`, used on CPU only.
+It needs Python 3.11 or later: Python 3.10 is unsupported by its pinned NumPy versions.
+Gate 2A was verified only on macOS arm64 with Python 3.13.
+
+```bash
+pip install -r requirements-rl.txt
+```
+
+Run the 55 Stage 2 tests in their own process. Expected: `55 passed`, in about 2 minutes on
+an Apple M2.
+
+```bash
+python -B -m pytest -v -p no:cacheprovider -o python_files='check_*.py' rl/tests
+```
+
+Run the Stage 2A mutation check. It edits a temporary copy of `sim/` and `rl/` 44 ways and
+takes about 15 minutes on an Apple M2 with 4 parallel jobs. Exit code 0 means every mutant
+was caught.
+
+```bash
+python -B rl/mutation_check.py
+```
+
+Train every model for 2 iterations on 2 environments as a smoke test (about 10 seconds), or
+run the AT-E2E-5 throughput benchmark: 10 iterations of each primary model, about 3
+minutes. Both write checkpoints and logs only under the directory you give, which must be
+outside the repository. Neither overwrites anything, so use a new directory each time.
+
+```bash
+python -B -m rl.train smoke --output-dir ~/autoscaler-rl-smoke
+```
+
+```bash
+python -B -m rl.train benchmark --output-dir ~/autoscaler-at-e2e-5
+```
+
 ## Project structure
 
 ```
@@ -154,7 +223,23 @@ sim/runner.py                     benchmark runner and JSON manifests
 tests/test_stage1a_physics.py     Stage 1A tests
 tests/test_stage1b_baselines.py   Stage 1B tests
 tools/mutation_check.py           reproducible mutation check
+rl/settings.py                    frozen Stage 2 settings, budgets and model specs
+rl/graph.py                       call graph and edge masks
+rl/models.py                      GATv2 layer, actors and critics
+rl/policy.py                      factored categorical policy
+rl/collector.py                   rollouts with the shield in the loop
+rl/ppo.py                         GAE, PPO losses, recurrent minibatches
+rl/workloads.py                   training, validation and held-out traces
+rl/seeds.py                       disjoint seed ranges
+rl/checkpoint.py                  checkpoints and their hashes
+rl/controllers.py                 adapter that runs a policy in sim/runner.py
+rl/train.py                       training, smoke run and AT-E2E-5 benchmark
+rl/evaluate.py                    validation score
+rl/stats.py                       statistical tests for the final comparison
+rl/mutation_check.py              Stage 2A mutation check
+rl/tests/check_*.py               the 55 Stage 2 acceptance tests
 requirements.txt                  pinned direct dependencies
+requirements-rl.txt               Stage 2 pins: the frozen three plus torch
 .github/workflows/tests.yml       CI: the test suite on Python 3.11 to 3.13
 .github/pull_request_template.md  checklist pre-filled into new pull requests
 .github/ISSUE_TEMPLATE/           forms for bugs, spec problems and Stage 2 tasks
@@ -170,8 +255,9 @@ CITATION.cff                      how to cite this repository
 ## How the work was done
 
 The project was built in stages. Each stage started from a written specification, and an
-independent audit had to approve it before the next one began. Every choice the
-specifications left open is recorded in [docs/DECISIONS.md](docs/DECISIONS.md).
+independent audit had to approve it before the next one began. Every choice the Stage 1
+specifications left open is recorded in [docs/DECISIONS.md](docs/DECISIONS.md); Stage 2
+choices belong in [SPEC_03 Section 7.1](docs/SPEC_03_RL_TRAINING.md).
 
 1. **Stage 1A:** built the simulator, shield and tests from the specification
    (IMPL-01 to IMPL-29).
@@ -187,6 +273,9 @@ specifications left open is recorded in [docs/DECISIONS.md](docs/DECISIONS.md).
    [SPEC_03](docs/SPEC_03_RL_TRAINING.md)
    and revised it through four release candidates after a dual audit, then signed it off
    as version 1.0.0.
+7. **Gate 2A:** built the Stage 2 pipeline in `rl/` with 55 acceptance tests, a mutation
+   check and the AT-E2E-5 throughput benchmark. The frozen suite passed before and after
+   PyTorch was installed, and all Stage 2 checks were re-run on the final code.
 
 ## Stage 2 plan
 
@@ -205,15 +294,38 @@ The two primary questions are M3 against M3-self-loop (does message passing help
 M4 against M3 (does recurrence beat a fixed window?). The shield stays in the loop during
 training. The campaign is labelled exploratory, because no power calculation exists.
 
+Gate 2A's AT-E2E-5 benchmark projects how long the remaining gates would take on the Apple
+M2 it ran on. These are estimates, not guarantees, and each gate needs approval first.
+
+| Gate | Runs | Serial | 5 processes in parallel |
+|---|---|---:|---:|
+| 2B tuning | 80 × 120 iterations | 5.9 h | 1.2 h |
+| 2C, 5 seeds per model | 30 × 360 iterations | 6.6 h | 1.3 h |
+| 2C, 10 seeds per model | 60 × 360 iterations | 13.2 h | 2.6 h |
+
+The parallel figures assume every process keeps its single-process speed, which is a best
+case. Five processes is the limit set by the 2.2 GiB of memory free during the benchmark.
+On the M2's four performance cores alone the figures become 1.5 h, 1.7 h and 3.3 h.
+
 ## Limitations
 
 - **Simulation only:** there is no Kubernetes integration, and latency and failure are
   modeled proxies.
+- **No RL results yet:** models have run only in smoke tests and the 10-iteration
+  benchmark, so nothing here says how well any of them autoscales.
 - **Default config:** results and the Stage 2 analysis assume the default configuration.
-- **Untested platforms:** only macOS was tested. Python 3.10 was not tested.
-- **Partial pinning:** `requirements.txt` pins only the three direct dependencies, not
-  the packages they pull in.
-- **Stale `CLAUDE.md`:** it still says the current stage is 1A, but it is a frozen file.
+- **Untested platforms:** only macOS was tested, and Stage 2 only on macOS arm64 with
+  Python 3.13. Python 3.10 is not supported by the pinned NumPy versions.
+- **Stage 2 not in CI:** GitHub Actions runs only the frozen suite, not the Stage 2 tests
+  or either mutation check.
+- **Partial pinning:** `requirements.txt` and `requirements-rl.txt` pin only the direct
+  dependencies, not the packages they pull in.
+- **Unrecorded Stage 2 decisions:** choices Gate 2A made where SPEC_03 is silent, such as
+  the seed ranges for tests and the GRU initialization, are not yet written into SPEC_03,
+  which is frozen at version 1.0.0.
+- **Stale `CLAUDE.md`:** it still says the current stage is 1A and forbids PyTorch, but it
+  is a frozen file. The Gate 2A authorization overrides it for `rl/` and
+  `requirements-rl.txt`.
 - **Diagnostics script:** the phase analysis behind the quota timing in Results came from
   a script that is not in the repository.
 

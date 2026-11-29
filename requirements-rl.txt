@@ -1,0 +1,19 @@
+# Stage 2 (Gate 2A) pins: the frozen Stage 1 pins of requirements.txt plus PyTorch.
+# Only these four direct dependencies are allowed (SPEC_03 Section 6.2).
+#
+# PyTorch runs on CPU only, one thread, deterministic algorithms (SPEC_03 Section 6.3).
+# The PyPI macOS arm64 wheel also contains MPS support; rl/ never uses it.
+# On Linux, the PyPI torch wheel pulls CUDA packages; a CPU-only wheel comes from
+# https://download.pytorch.org/whl/cpu. Gate 2A was run on macOS arm64 only.
+#
+# Python 3.10 is unsupported by this pinned dependency matrix: both NumPy pins below
+# require Python 3.11 or later. The torch==2.14.1 line is the documented 3.10 fallback for
+# PyTorch only. This is a property of the selected pins, not a tested limit of the code
+# (Python 3.10 was not tested). Supporting Python 3.10 would need a separately authorized
+# change to this dependency matrix.
+numpy==2.5.5; python_version >= "3.12"
+numpy==2.4.6; python_version < "3.12"
+gymnasium==1.4.0
+pytest==9.2.0
+torch==2.15.0; python_version >= "3.11"
+torch==2.14.1; python_version < "3.11"

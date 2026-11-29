@@ -22,6 +22,17 @@ releases; milestones are git tags.
 - This changelog, and a step in `CONTRIBUTING.md` to keep it updated.
 - `CITATION.cff` with citation metadata.
 - Dependabot configuration for weekly updates of `requirements.txt` and GitHub Actions.
+- Gate 2A of Stage 2 in `rl/`: the five primary models and Model 3-complete, the
+  shield-in-the-loop collector, PPO with NaN-safe masking and recurrent chunking,
+  workloads with the leakage guard, seed ranges, checkpoints, the `sim/runner.py`
+  adapter, and the training, evaluation and statistics entry points (`d7ef155`).
+- 55 Stage 2 acceptance tests in `rl/tests/check_*.py`, run in their own pytest process,
+  and the Stage 2A mutation check `rl/mutation_check.py`, whose 44 mutants are all caught
+  (`d7ef155`).
+- The AT-E2E-5 throughput benchmark, `python -m rl.train benchmark`, with projections for
+  Gates 2B and 2C (`d7ef155`).
+- `requirements-rl.txt` adding `torch==2.15.0`, used on CPU only, to the frozen pins
+  (`d7ef155`).
 
 ### Changed
 
@@ -30,6 +41,8 @@ releases; milestones are git tags.
 - `docs/SPEC_03_RL_TRAINING.md` is signed off by both audits and bumped from `1.0.0-rc4`
   to `1.0.0`. Only the version line changes.
 - `CONTRIBUTING.md` notes that `main` is protected (pull request #2).
+- `README.md`, `CITATION.cff` and `SECURITY.md` describe Gate 2A, and `CONTRIBUTING.md`
+  lists the Stage 2 setup and mutation check.
 
 ## [stage-1b-frozen] - 2026-11-25
 
