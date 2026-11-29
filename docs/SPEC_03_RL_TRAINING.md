@@ -2,7 +2,7 @@
 
 Topology-Aware Spatio-Temporal Graph RL Autoscaler for Kubernetes Microservices.
 
-Version 1.0.0. **Specification only: no Stage 2 code exists and none is
+Version 1.0.1. **Specification only: no Stage 2 code exists and none is
 authorized.** Stage 2 builds on Git tag `stage-1b-frozen`, commit
 `be743262fe2d4372ee3abcef5f95512ca998d200`, and modifies none of its 14 files.
 Section 7 is this document's decision register, because `docs/DECISIONS.md` is frozen.
@@ -1140,6 +1140,25 @@ mutation check of the PPO, shield, masking and GAE code.
 | RL-13 | Masked and padded slots hold finite sentinels; masks apply to operands before arithmetic |
 | RL-14 | `workload_seed` is the episode's identity; parameters and the Poisson seed come from `SeedSequence([workload_seed, attempt]).spawn(2)` |
 | RL-15 | `AT-E2E-5` projections must be approved before Gates 2B and 2C |
+| RL-16 | Test and smoke runs (training seeds 12_000–12_999) split 700_000_000–700_999_999 in two: workload seed `700_000_000 + offset`, reset seed `700_500_000 + offset`, offset `(s − 12_000)·500 + e` with `e < 500`. Validation episode `i` uses reset seed `500_000_000 + i` |
+| RL-17 | The `std` in advantage normalization is the population standard deviation (`ddof = 0`) over `R` |
+| RL-18 | Each GRU gate block (`r`, `z`, `n`) is initialized separately: Xavier-uniform input weights, orthogonal hidden weights with gain `sqrt(2)`. The GATv2 attention vector `a` (`[heads, C]`) is Xavier-uniform like the other GATv2 weights. The actor is initialized before the critic, from the one initialization stream |
+| RL-19 | The initialization and action-sampling streams each seed a CPU `torch.Generator` with 64 bits: `generate_state(2, uint32)` gives `low, high`, and the seed is `2^32·high + low`. The minibatch-order stream drives `np.random.default_rng` |
+| RL-20 | Training draws each head with `torch.multinomial(softmax(z_i), 1)` on detached logits, using the action generator |
+| RL-21 | One Adam optimizer holds the actor and critic parameters. Adam is elementwise, so this equals two optimizers with the same settings; gradient clipping stays separate |
+| RL-22 | Leakage guard: "at most 100" means attempts `0..99`; if all 100 are rejected, the run stops with an error. "Same generator" means the same `WorkloadTrace.name` |
+| RL-23 | The edge mask, edge attributes and node identity are non-persistent buffers built from the configuration, not stored in the `state_dict`. With the same seed, Model 3 and Model 3-complete start from identical parameters (same `parameters_sha256`) and differ only in the mask. A checkpoint's model is the `model_id` in its sidecar |
+| RL-24 | `train_git_commit` is `HEAD`, with `-dirty` appended when `git status --porcelain` is non-empty, or `unavailable` outside this repository's checkout |
+| RL-25 | Checkpoint files are named `<model_id>_s<seed>_<config_id>_it<NNNN>`, with `.pt` (weights), `.json` (sidecar) and `.optim.pt` (optimizer state), created in exclusive mode so none is overwritten |
+| RL-26 | Numerical failure: a non-finite loss or gradient norm during an update, or non-finite parameters after an iteration, stops the run, and non-finite parameters are never saved. Iterations after the last saved checkpoint are lost. The run summary records both the last finite checkpoint (`AT-E2E-4`) and the finite checkpoint with the lowest `S_val`, ties to the earliest (Section 5.5). Section 4.2 selection applies to every run, so the selected checkpoint is the best finite one, and the last finite checkpoint takes the place of the last-iteration checkpoint as the secondary result |
+| RL-27 | `AT-E2E-5` trains with configuration H1 and training seed 12_000. Time per run = iterations × measured time per iteration + evaluations × (checkpoint + validation time) + static-reference time + process overhead. Available RAM is the free, inactive, speculative and purgeable pages reported by `vm_stat`; physical cores are `hw.physicalcpu`, performance and efficiency cores together. The parallel figure is a longest-processing-time-first makespan over `P` workers; the report adds the lower bound serial / `P` and a makespan over performance cores only |
+| RL-28 | Inter-op threads are also set to 1. Every training run records its thread count, inter-op thread count, determinism flag and default device at start and end |
+| RL-29 | Explained variance is logged as `null` when the returns have zero variance, so logs stay strict JSON |
+| RL-30 | The pins of Section 6.2 are in `requirements-rl.txt`: the frozen Stage 1 pins plus `torch==2.15.0` on Python 3.11 or later, CPU only, verified on macOS arm64 with Python 3.13 only |
+
+RL-16 to RL-30 were added in version 1.0.1. They record choices Gate 2A made where this
+document was silent or, for RL-26, inconsistent. None changes a formula, budget or test
+above.
 
 ### 7.2 Open trade-offs for independent audit
 

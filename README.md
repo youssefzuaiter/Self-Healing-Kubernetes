@@ -14,7 +14,7 @@ beyond smoke tests yet, and nothing here runs on a real Kubernetes cluster.**
 |---|---|---|
 | 1A | Simulator physics, safety shield, 500 tests | Done, audited, frozen |
 | 1B | Workloads, baselines, reproducible runner, 570 tests | Done, audited, frozen |
-| 2 | RL ablation ladder: [specification](docs/SPEC_03_RL_TRAINING.md) | Spec `1.0.0`, signed off |
+| 2 | RL ablation ladder: [specification](docs/SPEC_03_RL_TRAINING.md) | Spec `1.0.1`, signed off |
 | 2A | RL pipeline, 55 tests, mutation check, throughput benchmark | Done, awaiting audit |
 | 2B, 2C | Tuning runs; final runs and held-out evaluation | Not started; each needs approval |
 
@@ -275,7 +275,9 @@ choices belong in [SPEC_03 Section 7.1](docs/SPEC_03_RL_TRAINING.md).
    as version 1.0.0.
 7. **Gate 2A:** built the Stage 2 pipeline in `rl/` with 55 acceptance tests, a mutation
    check and the AT-E2E-5 throughput benchmark. The frozen suite passed before and after
-   PyTorch was installed, and all Stage 2 checks were re-run on the final code.
+   PyTorch was installed, and all Stage 2 checks were re-run on the final code. The
+   choices Gate 2A made where SPEC_03 was silent were then recorded in SPEC_03 1.0.1
+   (RL-16 to RL-30).
 
 ## Stage 2 plan
 
@@ -320,9 +322,8 @@ On the M2's four performance cores alone the figures become 1.5 h, 1.7 h and 3.3
   or either mutation check.
 - **Partial pinning:** `requirements.txt` and `requirements-rl.txt` pin only the direct
   dependencies, not the packages they pull in.
-- **Unrecorded Stage 2 decisions:** choices Gate 2A made where SPEC_03 is silent, such as
-  the seed ranges for tests and the GRU initialization, are not yet written into SPEC_03,
-  which is frozen at version 1.0.0.
+- **Stale SPEC_03 header:** its opening lines still say no Stage 2 code exists. Version
+  1.0.1 changed only the version line and the decision register.
 - **Stale `CLAUDE.md`:** it still says the current stage is 1A and forbids PyTorch, but it
   is a frozen file. The Gate 2A authorization overrides it for `rl/` and
   `requirements-rl.txt`.
