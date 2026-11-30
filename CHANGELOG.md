@@ -63,6 +63,11 @@ releases; milestones are git tags.
   `CONST-QUOTA` check and its acceptance tests `AT-CQ-1` to `AT-CQ-3`. RL-34 fixes the
   Gate 2C scope, and Section 7.2 gains item 15. No formula, budget, selection or existing
   test changes.
+- `docs/SPEC_03_RL_TRAINING.md` is bumped to `1.0.4` before any final run. RL-35 to RL-43
+  record the choices the Gate 2C code makes where the spec is silent: variant names, γ for
+  `GAMMA-1`, which checkpoints the held-out evaluation covers, the secondary-analysis
+  tables, the test-open manifest and the run order. No formula, budget, selection or test
+  changes.
 - `RLController` accepts an optional name, so every held-out checkpoint has a unique
   manifest name. The Gate 2B launcher's run spec carries a variant. Gate 2B behaviour is
   unchanged.

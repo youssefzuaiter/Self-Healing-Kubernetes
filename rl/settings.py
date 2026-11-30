@@ -9,7 +9,7 @@ from typing import Any, Optional
 
 from sim.config import SimulatorConfig
 
-SPEC_VERSION = "1.0.3"
+SPEC_VERSION = "1.0.4"
 ADAPTER_SCHEMA = "1.0.0"
 DEVICE = "cpu"
 ACTION_SELECTION = "argmax_lowest_index"

@@ -24,7 +24,7 @@ FROZEN_FILES = (
     "tools/mutation_check.py",
 )
 SPEC_03 = "docs/SPEC_03_RL_TRAINING.md"
-SPEC_03_SHA256 = "863ac015efae5e080c100230cd559f7c30cbeea23d387a7e89f09742b4da8e24"  # Version 1.0.3
+SPEC_03_SHA256 = "15824814d965252bc50df81936fc38c382f28ea20ea2845f41e045297c0f7811"  # Version 1.0.4
 FROZEN_TEST_COUNT = 1070
 FORBIDDEN_PACKAGES = ("torch_geometric", "torch_scatter", "stable_baselines3", "kubernetes", "prometheus", "locust")
 
@@ -76,7 +76,7 @@ def test_at_frz_1_frozen_files_match_the_tag_and_the_frozen_suite_passes():
                if p.is_file() and "__pycache__" not in p.parts}
     assert present == tagged_tree
     assert hashlib.sha256((ROOT / SPEC_03).read_bytes()).hexdigest() == SPEC_03_SHA256
-    assert "Version 1.0.3." in (ROOT / SPEC_03).read_text(encoding="utf-8")
+    assert "Version 1.0.4." in (ROOT / SPEC_03).read_text(encoding="utf-8")
     result = frozen_pytest()
     assert result.returncode == 0, result.stdout[-2000:]
     assert f"{FROZEN_TEST_COUNT} passed" in result.stdout.splitlines()[-1]

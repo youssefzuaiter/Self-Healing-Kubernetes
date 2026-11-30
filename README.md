@@ -14,7 +14,7 @@ beyond smoke tests yet, and nothing here runs on a real Kubernetes cluster.**
 |---|---|---|
 | 1A | Simulator physics, safety shield, 500 tests | Done, audited, frozen |
 | 1B | Workloads, baselines, reproducible runner, 570 tests | Done, audited, frozen |
-| 2 | RL ablation ladder: [specification](docs/SPEC_03_RL_TRAINING.md) | Spec `1.0.3`, signed off |
+| 2 | RL ablation ladder: [specification](docs/SPEC_03_RL_TRAINING.md) | Spec `1.0.4`, signed off |
 | 2A | RL pipeline, 55 tests, mutation check, throughput benchmark | Done, audited |
 | 2B | Tuning: 80 runs, one configuration per model | Done, audited |
 | 2C | Final runs and held-out evaluation | Code done; runs not started |
@@ -321,7 +321,8 @@ choices belong in [SPEC_03 Section 7.1](docs/SPEC_03_RL_TRAINING.md).
    constant trajectory behind 33 checkpoints. SPEC_03 1.0.3 records the audit (RL-32), the
    `CONST-QUOTA` check (RL-33) and the Gate 2C scope (RL-34).
 10. **Gate 2C code:** built the final-run, held-out and analysis code with its tests and
-    mutants, before any final run.
+    mutants, before any final run. The choices it makes where SPEC_03 is silent were
+    approved and recorded in SPEC_03 1.0.4 (RL-35 to RL-43) before the runs.
 
 ## Stage 2 plan
 
@@ -367,7 +368,7 @@ On the M2's four performance cores alone the figures become 1.5 h, 1.7 h and 3.3
 - **Partial pinning:** `requirements.txt` and `requirements-rl.txt` pin only the direct
   dependencies, not the packages they pull in.
 - **Stale SPEC_03 header:** its opening lines still say no Stage 2 code exists. Versions
-  1.0.1 to 1.0.3 left them unchanged.
+  1.0.1 to 1.0.4 left them unchanged.
 - **Stale `CLAUDE.md`:** it still says the current stage is 1A and forbids PyTorch, but it
   is a frozen file. The Gate 2A authorization overrides it for `rl/` and
   `requirements-rl.txt`.
