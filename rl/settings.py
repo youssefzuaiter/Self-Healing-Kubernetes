@@ -9,7 +9,7 @@ from typing import Any, Optional
 
 from sim.config import SimulatorConfig
 
-SPEC_VERSION = "1.0.2"
+SPEC_VERSION = "1.0.3"
 ADAPTER_SCHEMA = "1.0.0"
 DEVICE = "cpu"
 ACTION_SELECTION = "argmax_lowest_index"
@@ -101,6 +101,34 @@ class Budget:
 
 TUNING = Budget("tuning", 120)
 FINAL = Budget("final", 360)
+
+# Run variants (Sections 3.2 and 3.3, RL-34). Primary runs use PPOSettings() unchanged; each
+# secondary analysis changes exactly one setting, and its runs carry a name suffix so they
+# never enter a primary table.
+VARIANTS = {
+    "primary": {"suffix": "", "settings": {}},
+    "trunc_boot": {"suffix": "_tb", "settings": {"horizon_mode": "trunc_boot"}},  # TRUNC-BOOT
+    "gamma_1": {"suffix": "_g1", "settings": {"gamma": 1.0}},  # GAMMA-1
+}
+
+
+def variant_settings(variant: str, **overrides: Any) -> PPOSettings:
+    """The PPO settings of a run variant; ``overrides`` (for tests) may not touch the variant's own keys."""
+    if variant not in VARIANTS:
+        raise ValueError(f"unknown run variant {variant!r}")
+    own = VARIANTS[variant]["settings"]
+    clash = sorted(set(own) & set(overrides))
+    if clash:
+        raise ValueError(f"overrides may not change the {variant} setting(s) {clash}")
+    return PPOSettings(**own, **overrides)
+
+
+def check_variant(variant: str, settings: PPOSettings) -> None:
+    """Refuse settings whose horizon handling or discount differ from the variant's."""
+    expected = variant_settings(variant)
+    if (settings.horizon_mode, settings.gamma) != (expected.horizon_mode, expected.gamma):
+        raise ValueError(f"settings (horizon_mode={settings.horizon_mode!r}, gamma={settings.gamma}) do not match "
+                         f"the {variant} variant (horizon_mode={expected.horizon_mode!r}, gamma={expected.gamma})")
 
 
 @dataclass(frozen=True)

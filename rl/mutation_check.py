@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Stage 2 mutation check (SPEC_03 Section 6.6): PPO, shield, masking, GAE and recurrent code,
-plus the Gate 2B configuration selection (RL-31) and run verification.
+the Gate 2B configuration selection (RL-31) and run verification, and the Gate 2C
+`CONST-QUOTA` check (RL-33), final checkpoint selection and held-out analysis.
 
     python -B rl/mutation_check.py              # every required mutant, 4 at a time
     python -B rl/mutation_check.py --jobs 1
@@ -31,6 +32,7 @@ from typing import NamedTuple, Optional
 ROOT = Path(__file__).resolve().parents[1]
 PPO, POLICY, COLLECTOR, CONTROLLERS = "rl/ppo.py", "rl/policy.py", "rl/collector.py", "rl/controllers.py"
 TUNE = "rl/tune.py"
+CONST_QUOTA, FINAL, ANALYSIS = "rl/const_quota.py", "rl/final.py", "rl/analysis.py"
 TIMEOUT_SECONDS = 1200
 
 
@@ -159,6 +161,20 @@ REQUIRED = [
            ' and summary["status"] != "numerical_failure"]'),
     Mutant("selection", "checkpoint hashes not verified", TUNE,
            'if checkpoint.file_sha256(weights) != record["checkpoint_sha256"]:', "if False:"),
+    # Gate 2C: CONST-QUOTA (RL-33), final checkpoint selection (Section 4.2) and the analysis (Section 5.3)
+    Mutant("gate2c", "CONST-QUOTA compares proposals, not approved", CONST_QUOTA,
+           "approved.append(tuple(int(value) for value in token.deltas))",
+           "approved.append(tuple(int(value) for value in raw))"),
+    Mutant("gate2c", "CONST-QUOTA replay guard skipped", CONST_QUOTA,
+           'valid = replay_total == frozen_total and ref["valid"]', 'valid = ref["valid"]'),
+    Mutant("gate2c", "final selection takes the last checkpoint", FINAL,
+           '"selected": checkpoint_entry(summary["selected_checkpoint"]),',
+           '"selected": checkpoint_entry(summary["last_finite_checkpoint"]),'),
+    Mutant("gate2c", "n counts seeds x workloads", ANALYSIS,
+           "d = [endpoints[a][s] - endpoints[b][s] for s in seeds]",
+           "d = [endpoints[a][s] - endpoints[b][s] for s in seeds for _ in range(7)]"),
+    Mutant("gate2c", "Holm over more than the two primary p-values", ANALYSIS,
+           "adjusted = holm_adjust(primary_p)", "adjusted = holm_adjust(primary_p + secondary_p)[:2]"),
 ]
 
 EQUIVALENT = [

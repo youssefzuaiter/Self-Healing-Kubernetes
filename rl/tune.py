@@ -31,7 +31,7 @@ from pathlib import Path
 from typing import Any, Callable, Optional, Sequence
 
 from rl import checkpoint, seeds
-from rl.settings import GRID, GRID_BY_ID, PRIMARY_MODELS, SPEC_VERSION, TUNING
+from rl.settings import GRID, GRID_BY_ID, PRIMARY_MODELS, SPEC_VERSION, TUNING, VARIANTS
 from rl.train import REPO_ROOT, git_commit, machine_info, require_outside_repo
 
 TUNING_SEEDS = seeds.TUNING_SEEDS
@@ -52,22 +52,28 @@ if sorted(LONGEST_FIRST) != sorted(PRIMARY_MODELS):
 
 @dataclass(frozen=True)
 class RunSpec:
-    """One tuning run."""
+    """One training run. Gate 2B runs are all ``primary``; Gate 2C adds the RL-34 variants."""
 
     model_id: str
     training_seed: int
     config_id: str
     iterations: int
+    variant: str = "primary"
+
+    def __post_init__(self) -> None:
+        if self.variant not in VARIANTS:
+            raise ValueError(f"unknown run variant {self.variant!r}")
 
     @property
     def name(self) -> str:
         """The directory ``rl.train`` creates for this run."""
-        return f"rl_{self.model_id}_s{self.training_seed}_{self.config_id}"
+        return f"rl_{self.model_id}_s{self.training_seed}_{self.config_id}{VARIANTS[self.variant]['suffix']}"
 
     def command(self, runs_root: Path) -> list[str]:
-        return [sys.executable, "-B", "-m", "rl.train", "run", "--model", self.model_id,
-                "--seed", str(self.training_seed), "--config", self.config_id,
-                "--iterations", str(self.iterations), "--output-dir", str(runs_root)]
+        command = [sys.executable, "-B", "-m", "rl.train", "run", "--model", self.model_id,
+                   "--seed", str(self.training_seed), "--config", self.config_id,
+                   "--iterations", str(self.iterations), "--output-dir", str(runs_root)]
+        return command if self.variant == "primary" else command + ["--variant", self.variant]
 
 
 # ---------------------------------------------------------------------------------- plan
@@ -123,6 +129,9 @@ def incomplete_reason(run_dir: Path, spec: RunSpec) -> Optional[str]:
     for key, value in expected.items():
         if summary.get(key) != value:
             return f"summary.json has {key} {summary.get(key)!r}, expected {value!r}"
+    variant = summary.get("variant", "primary")  # Gate 2B summaries predate the field: all primary
+    if variant != spec.variant:
+        return f"summary.json has variant {variant!r}, expected {spec.variant!r}"
     status = summary.get("status")
     if status not in STATUSES:
         return f"summary.json has unknown status {status!r}"

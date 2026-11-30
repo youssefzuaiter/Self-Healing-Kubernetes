@@ -29,8 +29,9 @@ from rl.collector import collect_rollout
 from rl.controllers import RLController
 from rl.models import build_agent
 from rl.settings import (ACTION_SELECTION, ADAPTER_SCHEMA, ALL_MODELS, DEVICE, EXPECTED_TORCH_RUNTIME, FINAL,
-                         GRID_BY_ID, PRIMARY_MODELS, SPEC_VERSION, STEP0_RULE, TUNING, Budget, HyperParams,
-                         ModelSpec, PPOSettings, configure_torch, model_spec, require_default_config, torch_runtime)
+                         GRID_BY_ID, PRIMARY_MODELS, SPEC_VERSION, STEP0_RULE, TUNING, VARIANTS, Budget, HyperParams,
+                         ModelSpec, PPOSettings, check_variant, configure_torch, model_spec, require_default_config,
+                         torch_runtime, variant_settings)
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 EVALUATE_EVERY = 20
@@ -86,17 +87,22 @@ def adapter_params(spec: ModelSpec, hp: HyperParams, settings: PPOSettings, trai
 def train(model_id: str, training_seed: int, hp: HyperParams, iterations: int, output_dir: Any, *,
           settings: Optional[PPOSettings] = None, evaluate_every: int = EVALUATE_EVERY, validate: bool = True,
           validation_entries: Optional[Sequence[evaluate.Entry]] = None, config: Any = None,
-          progress: Optional[Callable[[dict], None]] = None) -> dict:
-    """One training run. Checkpoints and validation happen at iteration 0 and every ``evaluate_every``."""
+          progress: Optional[Callable[[dict], None]] = None, variant: str = "primary") -> dict:
+    """One training run. Checkpoints and validation happen at iteration 0 and every ``evaluate_every``.
+
+    ``variant`` selects a secondary analysis (RL-34): its settings and a run-name suffix.
+    """
     configure_torch()
     runtime_start = torch_runtime()  # recorded in the summary: the settings this run trained under
     require_default_config(config)
-    settings = settings or PPOSettings()
+    settings = settings or variant_settings(variant)
+    check_variant(variant, settings)
     spec = model_spec(model_id)
     seeds.run_kind(training_seed)
     if iterations < 0 or evaluate_every < 1:
         raise ValueError("iterations must be >= 0 and evaluate_every >= 1")
-    run_dir = require_outside_repo(output_dir) / f"rl_{model_id}_s{training_seed}_{hp.config_id}"
+    suffix = VARIANTS[variant]["suffix"]
+    run_dir = require_outside_repo(output_dir) / f"rl_{model_id}_s{training_seed}_{hp.config_id}{suffix}"
     run_dir.mkdir(parents=True, exist_ok=False)
     wall_start = time.perf_counter()
     timings: dict[str, float] = defaultdict(float)
@@ -209,7 +215,8 @@ def train(model_id: str, training_seed: int, hp: HyperParams, iterations: int, o
     status = stats.run_status(status_failure, final_score, [row["entropy"] for row in history])
     timings["wall"] = time.perf_counter() - wall_start
     summary = {
-        "model_id": model_id, "training_seed": int(training_seed), "config_id": hp.config_id, "status": status,
+        "model_id": model_id, "training_seed": int(training_seed), "config_id": hp.config_id,
+        "variant": variant, "horizon_mode": settings.horizon_mode, "gamma": float(settings.gamma), "status": status,
         "failure": failure_message, "iterations_requested": iterations, "iterations_completed": completed,
         "adam_updates": adam_updates, "env_steps": completed * settings.steps_per_iteration,
         "final_parameters_sha256": checkpoint.parameters_sha256(agent), "checkpoints": saved,
@@ -388,6 +395,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     run.add_argument("--config", required=True, choices=sorted(GRID_BY_ID))
     run.add_argument("--iterations", required=True, type=int)
     run.add_argument("--output-dir", required=True)
+    run.add_argument("--variant", default="primary", choices=sorted(VARIANTS))
     smoke_cmd = commands.add_parser("smoke", help="2 iterations, 2 environments, every model")
     smoke_cmd.add_argument("--output-dir", required=True)
     bench = commands.add_parser("benchmark", help="AT-E2E-5 throughput benchmark")
@@ -401,7 +409,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     args = parser.parse_args(argv)
 
     if args.command == "run":
-        result = train(args.model, args.seed, GRID_BY_ID[args.config], args.iterations, args.output_dir)
+        result = train(args.model, args.seed, GRID_BY_ID[args.config], args.iterations, args.output_dir,
+                       variant=args.variant)
         print(json.dumps({k: result[k] for k in ("status", "iterations_completed", "adam_updates", "run_dir")}))
     elif args.command == "smoke":
         for result in smoke(args.output_dir):

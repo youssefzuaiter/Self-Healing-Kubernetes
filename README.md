@@ -14,9 +14,10 @@ beyond smoke tests yet, and nothing here runs on a real Kubernetes cluster.**
 |---|---|---|
 | 1A | Simulator physics, safety shield, 500 tests | Done, audited, frozen |
 | 1B | Workloads, baselines, reproducible runner, 570 tests | Done, audited, frozen |
-| 2 | RL ablation ladder: [specification](docs/SPEC_03_RL_TRAINING.md) | Spec `1.0.1`, signed off |
-| 2A | RL pipeline, 55 tests, mutation check, throughput benchmark | Done, awaiting audit |
-| 2B, 2C | Tuning runs; final runs and held-out evaluation | Not started; each needs approval |
+| 2 | RL ablation ladder: [specification](docs/SPEC_03_RL_TRAINING.md) | Spec `1.0.3`, signed off |
+| 2A | RL pipeline, 55 tests, mutation check, throughput benchmark | Done, audited |
+| 2B | Tuning: 80 runs, one configuration per model | Done, audited |
+| 2C | Final runs and held-out evaluation | Code done; runs not started |
 
 The frozen Stage 1A/1B code is tagged `stage-1b-frozen`. Stage 2 work happens on the
 `stage-2-rl` branch.
@@ -95,6 +96,36 @@ the final runs (Gate 2C) each need separate approval.
 - **Throughput:** the AT-E2E-5 benchmark times the full pipeline for each model on one CPU
   thread: 1,264 to 2,135 environment steps per second on an Apple M2.
 
+### Stage 2B: tuning
+
+Gate 2B trained each primary model with each of the 8 configurations on 2 tuning seeds: 80
+runs of 120 iterations, scored on validation traces only.
+
+- **Selected configurations (RL-31):** M1 H7, M2 H6, M3 H8, M3-self-loop H4 and M4 H1.
+  M3-complete inherits H8 from M3.
+- **Every selection is a near tie:** for each model, the margin to the runner-up is smaller
+  than the winner's own difference between the two seeds. Two seeds cannot estimate
+  variance, and the selections stand as the rule requires (RL-32).
+- **One trivial behaviour scores well:** 33 checkpoints, 9 of them selected, behave alike on
+  the validation suite. Each adds a replica to every service until the 28-pod quota binds,
+  then holds, and scores −0.263. Gate 2C checks every final checkpoint for this trajectory
+  (`CONST-QUOTA`, RL-33).
+- **Wall time:** the campaign took 1.92 h with 4 processes, 1.29 times the projection.
+
+### Stage 2C: final runs
+
+The Gate 2C code is in place; the final runs have not started.
+
+- **Scope (RL-34):** 10 seeds for the five primary models and M3-complete (60 runs). On top
+  of those come two secondary analyses, kept out of every primary table: `TRUNC-BOOT` for
+  M3 and M4 (20 runs) and `GAMMA-1` for the five primary models on 5 seeds (25 runs).
+- **Code:** `rl/final.py` runs and verifies the campaign with the Gate 2B launcher and
+  records each run's selected and last checkpoint. `rl/const_quota.py` is the RL-33 check.
+  `rl/heldout.py` runs the held-out suite, but refuses to start without a committed
+  test-open manifest. `rl/analysis.py` computes the Section 5.3 statistics.
+- **Held-out traces:** no policy sees them until the test-open commit, which needs its own
+  authorization.
+
 ## Results
 
 Total episode reward for each baseline on each workload. Higher is better; every value is
@@ -168,25 +199,25 @@ the tests catch every change. Exit code 0 means every mutant was caught. It take
 python tools/mutation_check.py
 ```
 
-### Stage 2 (Gate 2A)
+### Stage 2
 
 `requirements-rl.txt` repeats the frozen pins and adds `torch==2.15.0`, used on CPU only.
 It needs Python 3.11 or later: Python 3.10 is unsupported by its pinned NumPy versions.
-Gate 2A was verified only on macOS arm64 with Python 3.13.
+Stage 2 was verified only on macOS arm64 with Python 3.13.
 
 ```bash
 pip install -r requirements-rl.txt
 ```
 
-Run the 55 Stage 2 tests in their own process. Expected: `55 passed`, in about 2 minutes on
-an Apple M2.
+Run the 110 Stage 2 tests in their own process. Expected: `110 passed`, in about 4.5
+minutes on an Apple M2.
 
 ```bash
 python -B -m pytest -v -p no:cacheprovider -o python_files='check_*.py' rl/tests
 ```
 
-Run the Stage 2A mutation check. It edits a temporary copy of `sim/` and `rl/` 44 ways and
-takes about 15 minutes on an Apple M2 with 4 parallel jobs. Exit code 0 means every mutant
+Run the Stage 2 mutation check. It edits a temporary copy of `sim/` and `rl/` 54 ways and
+takes about 40 minutes on an Apple M2 with 4 parallel jobs. Exit code 0 means every mutant
 was caught.
 
 ```bash
@@ -236,8 +267,13 @@ rl/controllers.py                 adapter that runs a policy in sim/runner.py
 rl/train.py                       training, smoke run and AT-E2E-5 benchmark
 rl/evaluate.py                    validation score
 rl/stats.py                       statistical tests for the final comparison
-rl/mutation_check.py              Stage 2A mutation check
-rl/tests/check_*.py               the 55 Stage 2 acceptance tests
+rl/tune.py                        Gate 2B tuning launcher and configuration selection
+rl/final.py                       Gate 2C final-run launcher and final checkpoint selection
+rl/const_quota.py                 CONST-QUOTA check (RL-33)
+rl/heldout.py                     held-out evaluation, after the test-open commit only
+rl/analysis.py                    held-out statistics (Section 5.3)
+rl/mutation_check.py              Stage 2 mutation check
+rl/tests/check_*.py               the 110 Stage 2 tests
 requirements.txt                  pinned direct dependencies
 requirements-rl.txt               Stage 2 pins: the frozen three plus torch
 .github/workflows/tests.yml       CI: the test suite on Python 3.11 to 3.13
@@ -278,6 +314,14 @@ choices belong in [SPEC_03 Section 7.1](docs/SPEC_03_RL_TRAINING.md).
    PyTorch was installed, and all Stage 2 checks were re-run on the final code. The
    choices Gate 2A made where SPEC_03 was silent were then recorded in SPEC_03 1.0.1
    (RL-16 to RL-30).
+8. **Gate 2B:** recorded the tuning score and selection rule in SPEC_03 1.0.2 (RL-31), then
+   ran the 80 tuning runs from a clean commit. One stop and restart is logged as 4
+   infrastructure incidents.
+9. **Gate 2B audit:** a read-only diagnostic of the repeated −0.263 score found one
+   constant trajectory behind 33 checkpoints. SPEC_03 1.0.3 records the audit (RL-32), the
+   `CONST-QUOTA` check (RL-33) and the Gate 2C scope (RL-34).
+10. **Gate 2C code:** built the final-run, held-out and analysis code with its tests and
+    mutants, before any final run.
 
 ## Stage 2 plan
 
@@ -313,8 +357,8 @@ On the M2's four performance cores alone the figures become 1.5 h, 1.7 h and 3.3
 
 - **Simulation only:** there is no Kubernetes integration, and latency and failure are
   modeled proxies.
-- **No RL results yet:** models have run only in smoke tests and the 10-iteration
-  benchmark, so nothing here says how well any of them autoscales.
+- **No held-out RL results yet:** only the tuning runs have trained, on training and
+  validation traces, so nothing here says how well any model autoscales on unseen traffic.
 - **Default config:** results and the Stage 2 analysis assume the default configuration.
 - **Untested platforms:** only macOS was tested, and Stage 2 only on macOS arm64 with
   Python 3.13. Python 3.10 is not supported by the pinned NumPy versions.
@@ -322,8 +366,8 @@ On the M2's four performance cores alone the figures become 1.5 h, 1.7 h and 3.3
   or either mutation check.
 - **Partial pinning:** `requirements.txt` and `requirements-rl.txt` pin only the direct
   dependencies, not the packages they pull in.
-- **Stale SPEC_03 header:** its opening lines still say no Stage 2 code exists. Version
-  1.0.1 changed only the version line and the decision register.
+- **Stale SPEC_03 header:** its opening lines still say no Stage 2 code exists. Versions
+  1.0.1 to 1.0.3 left them unchanged.
 - **Stale `CLAUDE.md`:** it still says the current stage is 1A and forbids PyTorch, but it
   is a frozen file. The Gate 2A authorization overrides it for `rl/` and
   `requirements-rl.txt`.

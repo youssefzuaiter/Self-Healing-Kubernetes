@@ -7,7 +7,7 @@ Inference is CPU, float32, ``torch.inference_mode()``, one thread, per-head ``ar
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any, Mapping, Optional
 
 import numpy as np
 import torch
@@ -46,7 +46,8 @@ def check_params(params: Mapping[str, Any]) -> dict[str, Any]:
 class RLController(BaseController):
     """Deterministic evaluation policy for one trained model and training seed."""
 
-    def __init__(self, agent: Agent, params: Mapping[str, Any], config: Any = None) -> None:
+    def __init__(self, agent: Agent, params: Mapping[str, Any], config: Any = None,
+                 name: Optional[str] = None) -> None:
         configure_torch()
         self.config = require_default_config(config)
         checked = check_params(params)
@@ -54,15 +55,18 @@ class RLController(BaseController):
             raise ValueError(f"params are for {checked['model_id']}, the agent is {agent.model_id}")
         super().__init__(checked)
         self.agent = agent.eval()
-        self.controller_name = f"rl_{agent.model_id}_s{checked['training_seed']}"
+        if name is not None and (not isinstance(name, str) or not name.startswith(f"rl_{agent.model_id}_s")):
+            raise ValueError(f"a controller name must start with rl_{agent.model_id}_s, got {name!r}")
+        # Held-out evaluation names every checkpoint uniquely (run variant, selected or last finite).
+        self.controller_name = name or f"rl_{agent.model_id}_s{checked['training_seed']}"
         self.windows = None if agent.recurrent else FrameWindows(1, agent.window)
         self.hidden = agent.zero_state(1) if agent.recurrent else None
         self.expected_step = 0
 
     @classmethod
-    def from_checkpoint(cls, weights_path: Path) -> "RLController":
+    def from_checkpoint(cls, weights_path: Path, name: Optional[str] = None) -> "RLController":
         agent, sidecar = load_checkpoint(weights_path)
-        return cls(agent, sidecar["params"])
+        return cls(agent, sidecar["params"], name=name)
 
     @property
     def name(self) -> str:

@@ -33,6 +33,15 @@ releases; milestones are git tags.
   Gates 2B and 2C (`d7ef155`).
 - `requirements-rl.txt` adding `torch==2.15.0`, used on CPU only, to the frozen pins
   (`d7ef155`).
+- Gate 2B tuning launcher and RL-31 configuration selection, `python -m rl.tune`, with 23
+  tests and 5 more mutants (`bbf1289`). The 80 tuning runs selected M1 H7, M2 H6, M3 H8,
+  M3-self-loop H4 and M4 H1; Model 3-complete inherits H8.
+- Gate 2C code, before any final run: the final-run launcher and final checkpoint selection
+  `python -m rl.final`, run variants for `TRUNC-BOOT` and `GAMMA-1` in `rl/train.py`, the
+  `CONST-QUOTA` check `rl/const_quota.py` (RL-33), the guarded held-out evaluation
+  `rl/heldout.py`, which refuses to run without a committed test-open manifest, and the
+  held-out analysis `rl/analysis.py`. 32 more tests, among them `AT-CQ-1` to `AT-CQ-3`, and
+  5 more mutants.
 
 ### Changed
 
@@ -47,6 +56,16 @@ releases; milestones are git tags.
   where the spec was silent, RL-16 to RL-30, including which checkpoints a run keeps
   after a numerical failure (RL-26). No formula, budget or test changes. `rl/settings.py`
   reports spec version `1.0.1`, and `rl/tests/check_frozen.py` pins the new file hash.
+- `docs/SPEC_03_RL_TRAINING.md` is bumped to `1.0.2` with the Gate 2B authorization. RL-31
+  defines a run's tuning score and the configuration selection (`bbf1289`).
+- `docs/SPEC_03_RL_TRAINING.md` is bumped to `1.0.3` after the Gate 2B audit. RL-32
+  records that the selections stand, with their findings. RL-33 adds the descriptive
+  `CONST-QUOTA` check and its acceptance tests `AT-CQ-1` to `AT-CQ-3`. RL-34 fixes the
+  Gate 2C scope, and Section 7.2 gains item 15. No formula, budget, selection or existing
+  test changes.
+- `RLController` accepts an optional name, so every held-out checkpoint has a unique
+  manifest name. The Gate 2B launcher's run spec carries a variant. Gate 2B behaviour is
+  unchanged.
 
 ## [stage-1b-frozen] - 2026-11-25
 
