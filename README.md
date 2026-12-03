@@ -5,8 +5,8 @@
 
 A deterministic simulator of a five-service microservice application, a safety shield,
 three non-RL autoscaling baselines, and a PPO training pipeline for comparing graph-based
-and non-graph reinforcement learning autoscalers on it. **No RL model has been trained
-beyond smoke tests yet, and nothing here runs on a real Kubernetes cluster.**
+and non-graph reinforcement learning autoscalers on it. **The RL models are trained and
+evaluated in simulation only, and nothing here runs on a real Kubernetes cluster.**
 
 ## Status
 
@@ -17,7 +17,7 @@ beyond smoke tests yet, and nothing here runs on a real Kubernetes cluster.**
 | 2 | RL ablation ladder: [specification](docs/SPEC_03_RL_TRAINING.md) | Spec `1.0.5`, signed off |
 | 2A | RL pipeline, 55 tests, mutation check, throughput benchmark | Done, audited |
 | 2B | Tuning: 80 runs, one configuration per model | Done, audited |
-| 2C | Final runs and held-out evaluation | 105 final runs done and audited; held-out evaluation not started |
+| 2C | Final runs and held-out evaluation | 105 final runs done and audited; held-out evaluation run once: [results](results/gate2c/GATE2C_RESULTS_REPORT.md) |
 
 The frozen Stage 1A/1B code is tagged `stage-1b-frozen`. Stage 2 work happens on the
 `stage-2-rl` branch.
@@ -114,8 +114,9 @@ runs of 120 iterations, scored on validation traces only.
 
 ### Stage 2C: final runs
 
-The 105 final runs are done and audited. The held-out evaluation has not started, so there
-is no result yet.
+The 105 final runs are done and audited. The held-out suite ran once, after the test-open
+commit. The findings are in [`results/gate2c/`](results/gate2c/), and the results are
+summarized under [Results](#stage-2-held-out-results-exploratory).
 
 - **Scope (RL-34):** 10 seeds for the five primary models and M3-complete (60 runs). On top
   of those come two secondary analyses, kept out of every primary table: `TRUNC-BOOT` for
@@ -131,10 +132,16 @@ is no result yet.
 - **`CONST-QUOTA` on validation (RL-45):** none of the 203 final checkpoints follows the
   constant scale-to-quota trajectory on every validation episode, unlike the 33 tuning
   checkpoints.
-- **Held-out traces:** no policy sees them until the test-open commit, which needs its own
-  authorization.
+- **Test-open commit (`4f9aa4f`):** `rl/test_open_manifest.json` lists every final
+  checkpoint's SHA-256, the selected configurations, the analysis code's SHA-256 and the 25
+  held-out traces. No held-out trace was run before it, and tuning closed with it.
+- **Held-out evaluation (RL-37):** the selected and last finite checkpoint of all 105 runs,
+  the three frozen baselines and the `CONST-QUOTA` reference, on 25 traces: 5,350 episodes in
+  one 46-minute run, none invalid, no rerun.
 
 ## Results
+
+### Stage 1B baselines
 
 Total episode reward for each baseline on each workload. Higher is better; every value is
 negative because it is a cost. Rewards come from `python -m sim.runner` at commit
@@ -158,6 +165,43 @@ negative because it is a cost. Rewards come from `python -m sim.runner` at commi
   beyond that changes where requests queue and fail, not how many are served.
 - Latency and failure are modeled proxies from the simulator, not measurements from a
   real system.
+
+### Stage 2 held-out results (exploratory)
+
+From the [Gate 2C results report](results/gate2c/GATE2C_RESULTS_REPORT.md). The campaign is
+exploratory: there is no power calculation, so nothing here is confirmatory, and no test
+asserts that one model beats another. The unit is the training seed (n = 10). The endpoint
+S is the mean over the 7 canonical traces of ln(cost / `static` cost), so **lower is
+better** and `static` scores 0.
+
+| Controller | Canonical S, mean over 10 seeds |
+|---|---:|
+| M1 flat MLP | +0.153 |
+| M2 flat MLP, 8 steps | +0.164 |
+| M3 GATv2 | +0.137 |
+| M3-self-loop | +0.090 |
+| M4 GATv2 + GRU | +0.088 |
+| M3-complete (secondary) | +0.107 |
+| `static` | 0 |
+| `sim_hpa` | −0.074 |
+| `tuned_reactive_threshold` | −0.077 |
+
+- **Primary family (Holm over two tests, α = 0.05).** `D_msg` = S(M3) − S(M3-self-loop) =
+  +0.047, 95% CI [+0.008, +0.086], Holm-adjusted p = 0.023. `D_rec` = S(M4) − S(M3) =
+  −0.049, 95% CI [−0.083, −0.015], Holm-adjusted p = 0.019. Holm rejects a zero mean
+  difference for both. M3, with message passing, had the higher S of the pair on 9 of 10
+  seeds; M4 had a lower S than M3 on 9 of 10 seeds. `D_rec` is not a pure test of
+  recurrence: fusion order and hidden width also differ.
+- **Baselines (descriptive).** On the canonical suite every learned model's S was higher
+  than every frozen baseline's: all 18 one-sample intervals lie above 0. The learned models
+  kept far more pods running, about 41,000 to 50,000 pod-seconds per episode against about
+  16,000 for `static` and 28,000 to 29,000 for the scaling baselines. The baselines were not
+  tuned on the RL training distribution.
+- **Generalization suite (18 traces, descriptive).** Learned means range from +0.005 to
+  −0.021; `sim_hpa` scores −0.045 and `tuned_reactive_threshold` −0.049.
+- **`CONST-QUOTA`.** No learned checkpoint follows the constant scale-to-quota trajectory on
+  every held-out episode; 202 of 210 entries match it on none. The reference itself scores
+  +0.154 on the canonical suite.
 
 ## How to run
 
@@ -253,6 +297,7 @@ docs/SPEC_01_SIMULATOR.md         Stage 1A simulator specification
 docs/SPEC_02_BASELINES.md         Stage 1B workloads, baselines and runner
 docs/DECISIONS.md                 48 implementation decisions (IMPL-01 to IMPL-48)
 docs/SPEC_03_RL_TRAINING.md       Stage 2 specification
+results/gate2c/                   Gate 2C reports, held-out results and analysis
 sim/config.py                     frozen, validated SimulatorConfig
 sim/env.py                        MicroserviceMeshEnv: physics, lifecycle, reward
 sim/shield.py                     action conversion, arbitration, ApprovedAction tokens
@@ -335,6 +380,9 @@ choices belong in [SPEC_03 Section 7.1](docs/SPEC_03_RL_TRAINING.md).
     interrupted 8 runs, which restarted from scratch and reproduced their interrupted
     attempts exactly. SPEC_03 1.0.5 records the runs (RL-44) and the validation `CONST-QUOTA`
     check (RL-45) before the test-open commit.
+12. **Gate 2C held-out evaluation:** committed the test-open manifest, then ran the held-out
+    suite once from that clean commit and the Section 5.3 analysis on its results. The
+    reports and result files are in `results/gate2c/`.
 
 ## Stage 2 plan
 
@@ -370,8 +418,14 @@ On the M2's four performance cores alone the figures become 1.5 h, 1.7 h and 3.3
 
 - **Simulation only:** there is no Kubernetes integration, and latency and failure are
   modeled proxies.
-- **No held-out RL results yet:** the tuning and final runs used training and validation
-  traces only, so nothing here says how well any model autoscales on unseen traffic.
+- **Exploratory, one evaluation:** the held-out results come from one run of 25 traces with
+  10 training seeds per model and no power calculation. They describe this simulator and
+  its default configuration only.
+- **Learned models cost more than the baselines:** on the canonical suite every learned
+  model had a higher S (cost relative to `static`) than all three frozen baselines, so
+  nothing here shows an RL controller autoscaling better than the simple rules.
+- **Large outputs kept outside:** checkpoints and per-episode manifests are not in the
+  repository; `results/gate2c/README.md` lists what is.
 - **Default config:** results and the Stage 2 analysis assume the default configuration.
 - **Untested platforms:** only macOS was tested, and Stage 2 only on macOS arm64 with
   Python 3.13. Python 3.10 is not supported by the pinned NumPy versions.

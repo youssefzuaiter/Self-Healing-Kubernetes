@@ -44,6 +44,14 @@ releases; milestones are git tags.
   5 more mutants.
 - The 105 Gate 2C final runs, trained at `f648251` and audited. Their outputs stay outside
   the repository; the held-out evaluation has not run.
+- The Gate 2C test-open manifest `rl/test_open_manifest.json`, which closes tuning
+  (`4f9aa4f`).
+- The Gate 2C findings in `results/gate2c/`: the Phase 3 report on the final runs, the
+  results report on the held-out evaluation, and the result files both cite, with their
+  SHA-256. The held-out suite ran once at `4f9aa4f`: 5,350 episodes, none invalid, no rerun.
+  The exploratory primary family rejects a zero mean for both `D_msg` and `D_rec` under Holm.
+  On the canonical suite every learned model's cost relative to `static` was higher than
+  each frozen baseline's.
 
 ### Changed
 
@@ -75,6 +83,8 @@ releases; milestones are git tags.
   runs restarted after them. RL-45 records that no final checkpoint matches `CONST-QUOTA` on
   every validation episode. No formula, budget, selection, check or test changes.
   `rl/settings.py` reports `1.0.5`, and `rl/tests/check_frozen.py` pins the new file hash.
+- `README.md` reports the Gate 2C held-out results, separately from the Stage 1B baseline
+  results, and its limitations now cover them.
 - `RLController` accepts an optional name, so every held-out checkpoint has a unique
   manifest name. The Gate 2B launcher's run spec carries a variant. Gate 2B behaviour is
   unchanged.

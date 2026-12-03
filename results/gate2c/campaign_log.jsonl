@@ -1,0 +1,318 @@
+{"event": "start", "git_commit": "f648251287fcfded899cea9182e88e90c170414f", "machine": {"available_ram_bytes": 2039955456, "cpu": "Apple M2", "device": "cpu", "efficiency_cores": 4, "git_commit": "f648251287fcfded899cea9182e88e90c170414f", "gymnasium": "1.4.0", "logical_cores": 8, "machine": "arm64", "macos": "27.2.1", "numpy": "2.5.5", "performance_cores": 4, "physical_cores": 8, "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O", "python": "3.13.0", "torch": "2.15.0", "total_ram_bytes": 8589934592}, "processes": 4, "runs_planned": 105, "spec_version": "1.0.4", "time": "2026-11-30T17:16:06+0300"}
+{"event": "launch", "pid": 84803, "run": "rl_m4_gatv2_gru_s10000_H1", "time": "2026-11-30T17:16:06+0300"}
+{"event": "launch", "pid": 84804, "run": "rl_m4_gatv2_gru_s10002_H1", "time": "2026-11-30T17:16:06+0300"}
+{"event": "launch", "pid": 84805, "run": "rl_m4_gatv2_gru_s10003_H1", "time": "2026-11-30T17:16:06+0300"}
+{"event": "launch", "pid": 84806, "run": "rl_m4_gatv2_gru_s10001_H1", "time": "2026-11-30T17:16:06+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 304365568, "problem": null, "run": "rl_m4_gatv2_gru_s10001_H1", "seconds": 1454.3636904999985, "started": true, "time": "2026-11-30T17:40:20+0300"}
+{"event": "launch", "pid": 95466, "run": "rl_m4_gatv2_gru_s10004_H1", "time": "2026-11-30T17:40:20+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 293240832, "problem": null, "run": "rl_m4_gatv2_gru_s10002_H1", "seconds": 1454.7569267499966, "started": true, "time": "2026-11-30T17:40:21+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 297893888, "problem": null, "run": "rl_m4_gatv2_gru_s10003_H1", "seconds": 1454.754452541998, "started": true, "time": "2026-11-30T17:40:21+0300"}
+{"event": "launch", "pid": 95467, "run": "rl_m4_gatv2_gru_s10005_H1", "time": "2026-11-30T17:40:21+0300"}
+{"event": "launch", "pid": 95468, "run": "rl_m4_gatv2_gru_s10006_H1", "time": "2026-11-30T17:40:21+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 296992768, "problem": null, "run": "rl_m4_gatv2_gru_s10000_H1", "seconds": 1463.0242129580001, "started": true, "time": "2026-11-30T17:40:29+0300"}
+{"event": "launch", "pid": 95732, "run": "rl_m4_gatv2_gru_s10007_H1", "time": "2026-11-30T17:40:29+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 293470208, "problem": null, "run": "rl_m4_gatv2_gru_s10004_H1", "seconds": 1526.2237338330015, "started": true, "time": "2026-11-30T18:05:47+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 290291712, "problem": null, "run": "rl_m4_gatv2_gru_s10005_H1", "seconds": 1525.835478459001, "started": true, "time": "2026-11-30T18:05:47+0300"}
+{"event": "launch", "pid": 5494, "run": "rl_m4_gatv2_gru_s10009_H1", "time": "2026-11-30T18:05:47+0300"}
+{"event": "launch", "pid": 5493, "run": "rl_m4_gatv2_gru_s10008_H1", "time": "2026-11-30T18:05:47+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 300056576, "problem": null, "run": "rl_m4_gatv2_gru_s10007_H1", "seconds": 1522.6692278340015, "started": true, "time": "2026-11-30T18:05:52+0300"}
+{"event": "launch", "pid": 5572, "run": "rl_m3_gatv2_w8_s10000_H8", "time": "2026-11-30T18:05:52+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 300269568, "problem": null, "run": "rl_m4_gatv2_gru_s10006_H1", "seconds": 1543.2530516660008, "started": true, "time": "2026-11-30T18:06:04+0300"}
+{"event": "launch", "pid": 5938, "run": "rl_m3_gatv2_w8_s10001_H8", "time": "2026-11-30T18:06:04+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 318767104, "problem": null, "run": "rl_m3_gatv2_w8_s10001_H8", "seconds": 1389.6580560839975, "started": true, "time": "2026-11-30T18:29:14+0300"}
+{"event": "launch", "pid": 13016, "run": "rl_m3_gatv2_w8_s10002_H8", "time": "2026-11-30T18:29:14+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 343523328, "problem": null, "run": "rl_m3_gatv2_w8_s10000_H8", "seconds": 1409.516813667, "started": true, "time": "2026-11-30T18:29:21+0300"}
+{"event": "launch", "pid": 13142, "run": "rl_m3_gatv2_w8_s10003_H8", "time": "2026-11-30T18:29:21+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 294502400, "problem": null, "run": "rl_m4_gatv2_gru_s10009_H1", "seconds": 1499.112374291999, "started": true, "time": "2026-11-30T18:30:46+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 294305792, "problem": null, "run": "rl_m4_gatv2_gru_s10008_H1", "seconds": 1499.1199153339985, "started": true, "time": "2026-11-30T18:30:46+0300"}
+{"event": "launch", "pid": 13727, "run": "rl_m3_gatv2_w8_s10004_H8", "time": "2026-11-30T18:30:46+0300"}
+{"event": "launch", "pid": 13728, "run": "rl_m3_gatv2_w8_s10005_H8", "time": "2026-11-30T18:30:46+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 334479360, "problem": null, "run": "rl_m3_gatv2_w8_s10002_H8", "seconds": 1226.4022868329994, "started": true, "time": "2026-11-30T18:49:40+0300"}
+{"event": "launch", "pid": 19056, "run": "rl_m3_gatv2_w8_s10006_H8", "time": "2026-11-30T18:49:40+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 342425600, "problem": null, "run": "rl_m3_gatv2_w8_s10003_H8", "seconds": 1234.4654814999994, "started": true, "time": "2026-11-30T18:49:56+0300"}
+{"event": "launch", "pid": 19362, "run": "rl_m3_gatv2_w8_s10007_H8", "time": "2026-11-30T18:49:56+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 358432768, "problem": null, "run": "rl_m3_gatv2_w8_s10005_H8", "seconds": 1217.300430667001, "started": true, "time": "2026-11-30T18:51:03+0300"}
+{"event": "launch", "pid": 19716, "run": "rl_m3_gatv2_w8_s10008_H8", "time": "2026-11-30T18:51:03+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 345882624, "problem": null, "run": "rl_m3_gatv2_w8_s10004_H8", "seconds": 1220.7619955419977, "started": true, "time": "2026-11-30T18:51:06+0300"}
+{"event": "launch", "pid": 19771, "run": "rl_m3_gatv2_w8_s10009_H8", "time": "2026-11-30T18:51:06+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 321208320, "problem": null, "run": "rl_m3_gatv2_w8_s10006_H8", "seconds": 1089.4052935420004, "started": true, "time": "2026-11-30T19:07:50+0300"}
+{"event": "launch", "pid": 24467, "run": "rl_m3_gatv2_w8_complete_s10000_H8", "time": "2026-11-30T19:07:50+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 325369856, "problem": null, "run": "rl_m3_gatv2_w8_s10007_H8", "seconds": 1084.9915314160025, "started": true, "time": "2026-11-30T19:08:01+0300"}
+{"event": "launch", "pid": 24732, "run": "rl_m3_gatv2_w8_complete_s10001_H8", "time": "2026-11-30T19:08:01+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 405504000, "problem": null, "run": "rl_m3_gatv2_w8_s10009_H8", "seconds": 1075.057490375002, "started": true, "time": "2026-11-30T19:09:02+0300"}
+{"event": "launch", "pid": 25118, "run": "rl_m3_gatv2_w8_complete_s10002_H8", "time": "2026-11-30T19:09:02+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 386334720, "problem": null, "run": "rl_m3_gatv2_w8_s10008_H8", "seconds": 1078.7323381250026, "started": true, "time": "2026-11-30T19:09:02+0300"}
+{"event": "launch", "pid": 25119, "run": "rl_m3_gatv2_w8_complete_s10003_H8", "time": "2026-11-30T19:09:02+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 358858752, "problem": null, "run": "rl_m3_gatv2_w8_complete_s10001_H8", "seconds": 1095.6455169580004, "started": true, "time": "2026-11-30T19:26:16+0300"}
+{"event": "launch", "pid": 30069, "run": "rl_m3_gatv2_w8_complete_s10004_H8", "time": "2026-11-30T19:26:16+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 360153088, "problem": null, "run": "rl_m3_gatv2_w8_complete_s10000_H8", "seconds": 1108.1173622500028, "started": true, "time": "2026-11-30T19:26:18+0300"}
+{"event": "launch", "pid": 30092, "run": "rl_m3_gatv2_w8_complete_s10005_H8", "time": "2026-11-30T19:26:18+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 375799808, "problem": null, "run": "rl_m3_gatv2_w8_complete_s10002_H8", "seconds": 1095.768121166002, "started": true, "time": "2026-11-30T19:27:17+0300"}
+{"event": "launch", "pid": 30493, "run": "rl_m3_gatv2_w8_complete_s10006_H8", "time": "2026-11-30T19:27:17+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 377126912, "problem": null, "run": "rl_m3_gatv2_w8_complete_s10003_H8", "seconds": 1097.7701684999993, "started": true, "time": "2026-11-30T19:27:20+0300"}
+{"event": "launch", "pid": 30514, "run": "rl_m3_gatv2_w8_complete_s10007_H8", "time": "2026-11-30T19:27:20+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 371015680, "problem": null, "run": "rl_m3_gatv2_w8_complete_s10005_H8", "seconds": 1083.365413083, "started": true, "time": "2026-11-30T19:44:21+0300"}
+{"event": "launch", "pid": 35346, "run": "rl_m3_gatv2_w8_complete_s10008_H8", "time": "2026-11-30T19:44:21+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 334200832, "problem": null, "run": "rl_m3_gatv2_w8_complete_s10004_H8", "seconds": 1089.8530586669985, "started": true, "time": "2026-11-30T19:44:26+0300"}
+{"event": "launch", "pid": 35467, "run": "rl_m3_gatv2_w8_complete_s10009_H8", "time": "2026-11-30T19:44:26+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 438337536, "problem": null, "run": "rl_m3_gatv2_w8_complete_s10006_H8", "seconds": 1080.240565666998, "started": true, "time": "2026-11-30T19:45:18+0300"}
+{"event": "launch", "pid": 35780, "run": "rl_m3_gatv2_w8_selfloop_s10000_H4", "time": "2026-11-30T19:45:18+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 369049600, "problem": null, "run": "rl_m3_gatv2_w8_complete_s10007_H8", "seconds": 1088.136723624997, "started": true, "time": "2026-11-30T19:45:28+0300"}
+{"event": "launch", "pid": 35940, "run": "rl_m3_gatv2_w8_selfloop_s10001_H4", "time": "2026-11-30T19:45:28+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 387727360, "problem": null, "run": "rl_m3_gatv2_w8_complete_s10008_H8", "seconds": 1088.3044683750013, "started": true, "time": "2026-11-30T20:02:29+0300"}
+{"event": "launch", "pid": 40600, "run": "rl_m3_gatv2_w8_selfloop_s10002_H4", "time": "2026-11-30T20:02:29+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 388874240, "problem": null, "run": "rl_m3_gatv2_w8_complete_s10009_H8", "seconds": 1088.1588398329986, "started": true, "time": "2026-11-30T20:02:34+0300"}
+{"event": "launch", "pid": 40716, "run": "rl_m3_gatv2_w8_selfloop_s10003_H4", "time": "2026-11-30T20:02:34+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 376143872, "problem": null, "run": "rl_m3_gatv2_w8_selfloop_s10001_H4", "seconds": 1089.8294318330009, "started": true, "time": "2026-11-30T20:03:38+0300"}
+{"event": "launch", "pid": 41148, "run": "rl_m3_gatv2_w8_selfloop_s10004_H4", "time": "2026-11-30T20:03:38+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 377667584, "problem": null, "run": "rl_m3_gatv2_w8_selfloop_s10000_H4", "seconds": 1104.878399666999, "started": true, "time": "2026-11-30T20:03:42+0300"}
+{"event": "launch", "pid": 41254, "run": "rl_m3_gatv2_w8_selfloop_s10005_H4", "time": "2026-11-30T20:03:42+0300"}
+{"event": "start", "git_commit": "f648251287fcfded899cea9182e88e90c170414f", "machine": {"available_ram_bytes": 1688731648, "cpu": "Apple M2", "device": "cpu", "efficiency_cores": 4, "git_commit": "f648251287fcfded899cea9182e88e90c170414f", "gymnasium": "1.4.0", "logical_cores": 8, "machine": "arm64", "macos": "27.2.1", "numpy": "2.5.5", "performance_cores": 4, "physical_cores": 8, "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O", "python": "3.13.0", "torch": "2.15.0", "total_ram_bytes": 8589934592}, "processes": 4, "runs_planned": 105, "spec_version": "1.0.4", "time": "2026-12-01T12:58:33+0300"}
+{"event": "skip_complete", "run": "rl_m4_gatv2_gru_s10000_H1", "time": "2026-12-01T12:58:33+0300"}
+{"event": "skip_complete", "run": "rl_m4_gatv2_gru_s10001_H1", "time": "2026-12-01T12:58:33+0300"}
+{"event": "skip_complete", "run": "rl_m4_gatv2_gru_s10002_H1", "time": "2026-12-01T12:58:33+0300"}
+{"event": "skip_complete", "run": "rl_m4_gatv2_gru_s10003_H1", "time": "2026-12-01T12:58:33+0300"}
+{"event": "skip_complete", "run": "rl_m4_gatv2_gru_s10004_H1", "time": "2026-12-01T12:58:33+0300"}
+{"event": "skip_complete", "run": "rl_m4_gatv2_gru_s10005_H1", "time": "2026-12-01T12:58:33+0300"}
+{"event": "skip_complete", "run": "rl_m4_gatv2_gru_s10006_H1", "time": "2026-12-01T12:58:33+0300"}
+{"event": "skip_complete", "run": "rl_m4_gatv2_gru_s10007_H1", "time": "2026-12-01T12:58:33+0300"}
+{"event": "skip_complete", "run": "rl_m4_gatv2_gru_s10008_H1", "time": "2026-12-01T12:58:33+0300"}
+{"event": "skip_complete", "run": "rl_m4_gatv2_gru_s10009_H1", "time": "2026-12-01T12:58:33+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_s10000_H8", "time": "2026-12-01T12:58:33+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_s10001_H8", "time": "2026-12-01T12:58:33+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_s10002_H8", "time": "2026-12-01T12:58:33+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_s10003_H8", "time": "2026-12-01T12:58:33+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_s10004_H8", "time": "2026-12-01T12:58:33+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_s10005_H8", "time": "2026-12-01T12:58:33+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_s10006_H8", "time": "2026-12-01T12:58:33+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_s10007_H8", "time": "2026-12-01T12:58:33+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_s10008_H8", "time": "2026-12-01T12:58:33+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_s10009_H8", "time": "2026-12-01T12:58:33+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_complete_s10000_H8", "time": "2026-12-01T12:58:33+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_complete_s10001_H8", "time": "2026-12-01T12:58:33+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_complete_s10002_H8", "time": "2026-12-01T12:58:33+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_complete_s10003_H8", "time": "2026-12-01T12:58:33+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_complete_s10004_H8", "time": "2026-12-01T12:58:33+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_complete_s10005_H8", "time": "2026-12-01T12:58:33+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_complete_s10006_H8", "time": "2026-12-01T12:58:33+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_complete_s10007_H8", "time": "2026-12-01T12:58:33+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_complete_s10008_H8", "time": "2026-12-01T12:58:33+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_complete_s10009_H8", "time": "2026-12-01T12:58:33+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_selfloop_s10000_H4", "time": "2026-12-01T12:58:33+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_selfloop_s10001_H4", "time": "2026-12-01T12:58:33+0300"}
+{"action": "restart from scratch (Section 5.5)", "event": "infrastructure_incident", "moved_to": "/Users/youssefzuaiter/rl_autoscaler_artifacts/gate2c/campaign/incomplete/rl_m3_gatv2_w8_selfloop_s10002_H4.attempt1", "reason": "no summary.json: the run did not finish", "run": "rl_m3_gatv2_w8_selfloop_s10002_H4", "time": "2026-12-01T12:58:33+0300"}
+{"action": "restart from scratch (Section 5.5)", "event": "infrastructure_incident", "moved_to": "/Users/youssefzuaiter/rl_autoscaler_artifacts/gate2c/campaign/incomplete/rl_m3_gatv2_w8_selfloop_s10003_H4.attempt1", "reason": "no summary.json: the run did not finish", "run": "rl_m3_gatv2_w8_selfloop_s10003_H4", "time": "2026-12-01T12:58:33+0300"}
+{"action": "restart from scratch (Section 5.5)", "event": "infrastructure_incident", "moved_to": "/Users/youssefzuaiter/rl_autoscaler_artifacts/gate2c/campaign/incomplete/rl_m3_gatv2_w8_selfloop_s10004_H4.attempt1", "reason": "no summary.json: the run did not finish", "run": "rl_m3_gatv2_w8_selfloop_s10004_H4", "time": "2026-12-01T12:58:33+0300"}
+{"action": "restart from scratch (Section 5.5)", "event": "infrastructure_incident", "moved_to": "/Users/youssefzuaiter/rl_autoscaler_artifacts/gate2c/campaign/incomplete/rl_m3_gatv2_w8_selfloop_s10005_H4.attempt1", "reason": "no summary.json: the run did not finish", "run": "rl_m3_gatv2_w8_selfloop_s10005_H4", "time": "2026-12-01T12:58:33+0300"}
+{"event": "launch", "pid": 6085, "run": "rl_m3_gatv2_w8_selfloop_s10002_H4", "time": "2026-12-01T12:58:33+0300"}
+{"event": "launch", "pid": 6086, "run": "rl_m3_gatv2_w8_selfloop_s10003_H4", "time": "2026-12-01T12:58:33+0300"}
+{"event": "launch", "pid": 6087, "run": "rl_m3_gatv2_w8_selfloop_s10004_H4", "time": "2026-12-01T12:58:33+0300"}
+{"event": "launch", "pid": 6088, "run": "rl_m3_gatv2_w8_selfloop_s10005_H4", "time": "2026-12-01T12:58:33+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 373194752, "problem": null, "run": "rl_m3_gatv2_w8_selfloop_s10004_H4", "seconds": 1093.7176586669998, "started": true, "time": "2026-12-01T13:16:47+0300"}
+{"event": "launch", "pid": 11511, "run": "rl_m3_gatv2_w8_selfloop_s10006_H4", "time": "2026-12-01T13:16:47+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 330399744, "problem": null, "run": "rl_m3_gatv2_w8_selfloop_s10002_H4", "seconds": 1095.3724366669999, "started": true, "time": "2026-12-01T13:16:49+0300"}
+{"event": "launch", "pid": 11545, "run": "rl_m3_gatv2_w8_selfloop_s10007_H4", "time": "2026-12-01T13:16:49+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 334200832, "problem": null, "run": "rl_m3_gatv2_w8_selfloop_s10003_H4", "seconds": 1096.8488499169994, "started": true, "time": "2026-12-01T13:16:50+0300"}
+{"event": "launch", "pid": 11585, "run": "rl_m3_gatv2_w8_selfloop_s10008_H4", "time": "2026-12-01T13:16:50+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 339787776, "problem": null, "run": "rl_m3_gatv2_w8_selfloop_s10005_H4", "seconds": 1099.5318724579997, "started": true, "time": "2026-12-01T13:16:53+0300"}
+{"event": "launch", "pid": 11693, "run": "rl_m3_gatv2_w8_selfloop_s10009_H4", "time": "2026-12-01T13:16:53+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 409255936, "problem": null, "run": "rl_m3_gatv2_w8_selfloop_s10008_H4", "seconds": 1098.1013209170005, "started": true, "time": "2026-12-01T13:35:08+0300"}
+{"event": "launch", "pid": 17979, "run": "rl_m1_mlp_w1_s10000_H7", "time": "2026-12-01T13:35:08+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 412794880, "problem": null, "run": "rl_m3_gatv2_w8_selfloop_s10006_H4", "seconds": 1104.7237525, "started": true, "time": "2026-12-01T13:35:12+0300"}
+{"event": "launch", "pid": 18069, "run": "rl_m1_mlp_w1_s10001_H7", "time": "2026-12-01T13:35:12+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 400539648, "problem": null, "run": "rl_m3_gatv2_w8_selfloop_s10007_H4", "seconds": 1107.51762125, "started": true, "time": "2026-12-01T13:35:16+0300"}
+{"event": "launch", "pid": 18238, "run": "rl_m1_mlp_w1_s10002_H7", "time": "2026-12-01T13:35:16+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 367951872, "problem": null, "run": "rl_m3_gatv2_w8_selfloop_s10009_H4", "seconds": 1104.7215688340002, "started": true, "time": "2026-12-01T13:35:18+0300"}
+{"event": "launch", "pid": 18283, "run": "rl_m1_mlp_w1_s10003_H7", "time": "2026-12-01T13:35:18+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 299565056, "problem": null, "run": "rl_m1_mlp_w1_s10000_H7", "seconds": 680.1999449579998, "started": true, "time": "2026-12-01T13:46:28+0300"}
+{"event": "launch", "pid": 23303, "run": "rl_m1_mlp_w1_s10004_H7", "time": "2026-12-01T13:46:28+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 317767680, "problem": null, "run": "rl_m1_mlp_w1_s10001_H7", "seconds": 681.1063664169997, "started": true, "time": "2026-12-01T13:46:33+0300"}
+{"event": "launch", "pid": 23435, "run": "rl_m1_mlp_w1_s10005_H7", "time": "2026-12-01T13:46:33+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 329531392, "problem": null, "run": "rl_m1_mlp_w1_s10002_H7", "seconds": 677.3499659580002, "started": true, "time": "2026-12-01T13:46:34+0300"}
+{"event": "launch", "pid": 23448, "run": "rl_m1_mlp_w1_s10006_H7", "time": "2026-12-01T13:46:34+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 330498048, "problem": null, "run": "rl_m1_mlp_w1_s10003_H7", "seconds": 683.7951564999994, "started": true, "time": "2026-12-01T13:46:41+0300"}
+{"event": "launch", "pid": 23779, "run": "rl_m1_mlp_w1_s10007_H7", "time": "2026-12-01T13:46:41+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 318160896, "problem": null, "run": "rl_m1_mlp_w1_s10004_H7", "seconds": 713.4147697500002, "started": true, "time": "2026-12-01T13:58:22+0300"}
+{"event": "launch", "pid": 28680, "run": "rl_m1_mlp_w1_s10008_H7", "time": "2026-12-01T13:58:22+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 301760512, "problem": null, "run": "rl_m1_mlp_w1_s10005_H7", "seconds": 712.7037795420001, "started": true, "time": "2026-12-01T13:58:26+0300"}
+{"event": "launch", "pid": 28779, "run": "rl_m1_mlp_w1_s10009_H7", "time": "2026-12-01T13:58:26+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 301875200, "problem": null, "run": "rl_m1_mlp_w1_s10006_H7", "seconds": 714.9814007089999, "started": true, "time": "2026-12-01T13:58:29+0300"}
+{"event": "launch", "pid": 28875, "run": "rl_m2_mlp_w8_s10000_H6", "time": "2026-12-01T13:58:29+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 298418176, "problem": null, "run": "rl_m1_mlp_w1_s10007_H7", "seconds": 714.3317945419994, "started": true, "time": "2026-12-01T13:58:36+0300"}
+{"event": "launch", "pid": 29170, "run": "rl_m2_mlp_w8_s10001_H6", "time": "2026-12-01T13:58:36+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 299499520, "problem": null, "run": "rl_m1_mlp_w1_s10008_H7", "seconds": 696.6522270000005, "started": true, "time": "2026-12-01T14:09:59+0300"}
+{"event": "launch", "pid": 33972, "run": "rl_m2_mlp_w8_s10002_H6", "time": "2026-12-01T14:09:59+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 299204608, "problem": null, "run": "rl_m2_mlp_w8_s10000_H6", "seconds": 692.5118535419997, "started": true, "time": "2026-12-01T14:10:01+0300"}
+{"event": "launch", "pid": 34047, "run": "rl_m2_mlp_w8_s10003_H6", "time": "2026-12-01T14:10:01+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 299499520, "problem": null, "run": "rl_m2_mlp_w8_s10001_H6", "seconds": 688.3985516659995, "started": true, "time": "2026-12-01T14:10:04+0300"}
+{"event": "launch", "pid": 34166, "run": "rl_m2_mlp_w8_s10004_H6", "time": "2026-12-01T14:10:04+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 301039616, "problem": null, "run": "rl_m1_mlp_w1_s10009_H7", "seconds": 699.0106380830002, "started": true, "time": "2026-12-01T14:10:05+0300"}
+{"event": "launch", "pid": 34179, "run": "rl_m2_mlp_w8_s10005_H6", "time": "2026-12-01T14:10:05+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 292077568, "problem": null, "run": "rl_m2_mlp_w8_s10002_H6", "seconds": 689.6394437500003, "started": true, "time": "2026-12-01T14:21:28+0300"}
+{"event": "launch", "pid": 39255, "run": "rl_m2_mlp_w8_s10006_H6", "time": "2026-12-01T14:21:28+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 298565632, "problem": null, "run": "rl_m2_mlp_w8_s10003_H6", "seconds": 689.6528882499997, "started": true, "time": "2026-12-01T14:21:31+0300"}
+{"event": "launch", "pid": 39335, "run": "rl_m2_mlp_w8_s10007_H6", "time": "2026-12-01T14:21:31+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 295010304, "problem": null, "run": "rl_m2_mlp_w8_s10004_H6", "seconds": 686.7433436669999, "started": true, "time": "2026-12-01T14:21:31+0300"}
+{"event": "launch", "pid": 39342, "run": "rl_m2_mlp_w8_s10008_H6", "time": "2026-12-01T14:21:31+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 293650432, "problem": null, "run": "rl_m2_mlp_w8_s10005_H6", "seconds": 688.8649561250004, "started": true, "time": "2026-12-01T14:21:33+0300"}
+{"event": "launch", "pid": 39443, "run": "rl_m2_mlp_w8_s10009_H6", "time": "2026-12-01T14:21:33+0300"}
+{"event": "start", "git_commit": "f648251287fcfded899cea9182e88e90c170414f", "machine": {"available_ram_bytes": 1893875712, "cpu": "Apple M2", "device": "cpu", "efficiency_cores": 4, "git_commit": "f648251287fcfded899cea9182e88e90c170414f", "gymnasium": "1.4.0", "logical_cores": 8, "machine": "arm64", "macos": "27.2.1", "numpy": "2.5.5", "performance_cores": 4, "physical_cores": 8, "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O", "python": "3.13.0", "torch": "2.15.0", "total_ram_bytes": 8589934592}, "processes": 4, "runs_planned": 105, "spec_version": "1.0.4", "time": "2026-12-02T11:25:04+0300"}
+{"event": "skip_complete", "run": "rl_m4_gatv2_gru_s10000_H1", "time": "2026-12-02T11:25:04+0300"}
+{"event": "skip_complete", "run": "rl_m4_gatv2_gru_s10001_H1", "time": "2026-12-02T11:25:04+0300"}
+{"event": "skip_complete", "run": "rl_m4_gatv2_gru_s10002_H1", "time": "2026-12-02T11:25:04+0300"}
+{"event": "skip_complete", "run": "rl_m4_gatv2_gru_s10003_H1", "time": "2026-12-02T11:25:04+0300"}
+{"event": "skip_complete", "run": "rl_m4_gatv2_gru_s10004_H1", "time": "2026-12-02T11:25:04+0300"}
+{"event": "skip_complete", "run": "rl_m4_gatv2_gru_s10005_H1", "time": "2026-12-02T11:25:04+0300"}
+{"event": "skip_complete", "run": "rl_m4_gatv2_gru_s10006_H1", "time": "2026-12-02T11:25:04+0300"}
+{"event": "skip_complete", "run": "rl_m4_gatv2_gru_s10007_H1", "time": "2026-12-02T11:25:04+0300"}
+{"event": "skip_complete", "run": "rl_m4_gatv2_gru_s10008_H1", "time": "2026-12-02T11:25:04+0300"}
+{"event": "skip_complete", "run": "rl_m4_gatv2_gru_s10009_H1", "time": "2026-12-02T11:25:04+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_s10000_H8", "time": "2026-12-02T11:25:04+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_s10001_H8", "time": "2026-12-02T11:25:04+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_s10002_H8", "time": "2026-12-02T11:25:04+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_s10003_H8", "time": "2026-12-02T11:25:04+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_s10004_H8", "time": "2026-12-02T11:25:04+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_s10005_H8", "time": "2026-12-02T11:25:04+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_s10006_H8", "time": "2026-12-02T11:25:04+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_s10007_H8", "time": "2026-12-02T11:25:04+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_s10008_H8", "time": "2026-12-02T11:25:04+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_s10009_H8", "time": "2026-12-02T11:25:04+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_complete_s10000_H8", "time": "2026-12-02T11:25:04+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_complete_s10001_H8", "time": "2026-12-02T11:25:04+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_complete_s10002_H8", "time": "2026-12-02T11:25:04+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_complete_s10003_H8", "time": "2026-12-02T11:25:04+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_complete_s10004_H8", "time": "2026-12-02T11:25:04+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_complete_s10005_H8", "time": "2026-12-02T11:25:04+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_complete_s10006_H8", "time": "2026-12-02T11:25:04+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_complete_s10007_H8", "time": "2026-12-02T11:25:04+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_complete_s10008_H8", "time": "2026-12-02T11:25:04+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_complete_s10009_H8", "time": "2026-12-02T11:25:05+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_selfloop_s10000_H4", "time": "2026-12-02T11:25:05+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_selfloop_s10001_H4", "time": "2026-12-02T11:25:05+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_selfloop_s10002_H4", "time": "2026-12-02T11:25:05+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_selfloop_s10003_H4", "time": "2026-12-02T11:25:05+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_selfloop_s10004_H4", "time": "2026-12-02T11:25:05+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_selfloop_s10005_H4", "time": "2026-12-02T11:25:05+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_selfloop_s10006_H4", "time": "2026-12-02T11:25:05+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_selfloop_s10007_H4", "time": "2026-12-02T11:25:05+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_selfloop_s10008_H4", "time": "2026-12-02T11:25:05+0300"}
+{"event": "skip_complete", "run": "rl_m3_gatv2_w8_selfloop_s10009_H4", "time": "2026-12-02T11:25:05+0300"}
+{"event": "skip_complete", "run": "rl_m1_mlp_w1_s10000_H7", "time": "2026-12-02T11:25:05+0300"}
+{"event": "skip_complete", "run": "rl_m1_mlp_w1_s10001_H7", "time": "2026-12-02T11:25:05+0300"}
+{"event": "skip_complete", "run": "rl_m1_mlp_w1_s10002_H7", "time": "2026-12-02T11:25:05+0300"}
+{"event": "skip_complete", "run": "rl_m1_mlp_w1_s10003_H7", "time": "2026-12-02T11:25:05+0300"}
+{"event": "skip_complete", "run": "rl_m1_mlp_w1_s10004_H7", "time": "2026-12-02T11:25:05+0300"}
+{"event": "skip_complete", "run": "rl_m1_mlp_w1_s10005_H7", "time": "2026-12-02T11:25:05+0300"}
+{"event": "skip_complete", "run": "rl_m1_mlp_w1_s10006_H7", "time": "2026-12-02T11:25:05+0300"}
+{"event": "skip_complete", "run": "rl_m1_mlp_w1_s10007_H7", "time": "2026-12-02T11:25:05+0300"}
+{"event": "skip_complete", "run": "rl_m1_mlp_w1_s10008_H7", "time": "2026-12-02T11:25:05+0300"}
+{"event": "skip_complete", "run": "rl_m1_mlp_w1_s10009_H7", "time": "2026-12-02T11:25:05+0300"}
+{"event": "skip_complete", "run": "rl_m2_mlp_w8_s10000_H6", "time": "2026-12-02T11:25:05+0300"}
+{"event": "skip_complete", "run": "rl_m2_mlp_w8_s10001_H6", "time": "2026-12-02T11:25:05+0300"}
+{"event": "skip_complete", "run": "rl_m2_mlp_w8_s10002_H6", "time": "2026-12-02T11:25:05+0300"}
+{"event": "skip_complete", "run": "rl_m2_mlp_w8_s10003_H6", "time": "2026-12-02T11:25:05+0300"}
+{"event": "skip_complete", "run": "rl_m2_mlp_w8_s10004_H6", "time": "2026-12-02T11:25:05+0300"}
+{"event": "skip_complete", "run": "rl_m2_mlp_w8_s10005_H6", "time": "2026-12-02T11:25:05+0300"}
+{"action": "restart from scratch (Section 5.5)", "event": "infrastructure_incident", "moved_to": "/Users/youssefzuaiter/rl_autoscaler_artifacts/gate2c/campaign/incomplete/rl_m2_mlp_w8_s10006_H6.attempt1", "reason": "no summary.json: the run did not finish", "run": "rl_m2_mlp_w8_s10006_H6", "time": "2026-12-02T11:25:05+0300"}
+{"action": "restart from scratch (Section 5.5)", "event": "infrastructure_incident", "moved_to": "/Users/youssefzuaiter/rl_autoscaler_artifacts/gate2c/campaign/incomplete/rl_m2_mlp_w8_s10007_H6.attempt1", "reason": "no summary.json: the run did not finish", "run": "rl_m2_mlp_w8_s10007_H6", "time": "2026-12-02T11:25:05+0300"}
+{"action": "restart from scratch (Section 5.5)", "event": "infrastructure_incident", "moved_to": "/Users/youssefzuaiter/rl_autoscaler_artifacts/gate2c/campaign/incomplete/rl_m2_mlp_w8_s10008_H6.attempt1", "reason": "no summary.json: the run did not finish", "run": "rl_m2_mlp_w8_s10008_H6", "time": "2026-12-02T11:25:05+0300"}
+{"action": "restart from scratch (Section 5.5)", "event": "infrastructure_incident", "moved_to": "/Users/youssefzuaiter/rl_autoscaler_artifacts/gate2c/campaign/incomplete/rl_m2_mlp_w8_s10009_H6.attempt1", "reason": "no summary.json: the run did not finish", "run": "rl_m2_mlp_w8_s10009_H6", "time": "2026-12-02T11:25:05+0300"}
+{"event": "launch", "pid": 5040, "run": "rl_m2_mlp_w8_s10007_H6", "time": "2026-12-02T11:25:05+0300"}
+{"event": "launch", "pid": 5041, "run": "rl_m2_mlp_w8_s10008_H6", "time": "2026-12-02T11:25:05+0300"}
+{"event": "launch", "pid": 5042, "run": "rl_m2_mlp_w8_s10006_H6", "time": "2026-12-02T11:25:05+0300"}
+{"event": "launch", "pid": 5043, "run": "rl_m2_mlp_w8_s10009_H6", "time": "2026-12-02T11:25:05+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 311558144, "problem": null, "run": "rl_m2_mlp_w8_s10006_H6", "seconds": 685.4034157079996, "started": true, "time": "2026-12-02T11:36:30+0300"}
+{"event": "launch", "pid": 10227, "run": "rl_m4_gatv2_gru_s10000_H1_tb", "time": "2026-12-02T11:36:30+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 311492608, "problem": null, "run": "rl_m2_mlp_w8_s10007_H6", "seconds": 690.3817054170004, "started": true, "time": "2026-12-02T11:36:35+0300"}
+{"event": "launch", "pid": 10399, "run": "rl_m4_gatv2_gru_s10001_H1_tb", "time": "2026-12-02T11:36:35+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 314802176, "problem": null, "run": "rl_m2_mlp_w8_s10008_H6", "seconds": 691.7344429579998, "started": true, "time": "2026-12-02T11:36:37+0300"}
+{"event": "launch", "pid": 10442, "run": "rl_m4_gatv2_gru_s10002_H1_tb", "time": "2026-12-02T11:36:37+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 314392576, "problem": null, "run": "rl_m2_mlp_w8_s10009_H6", "seconds": 692.7273587909999, "started": true, "time": "2026-12-02T11:36:38+0300"}
+{"event": "launch", "pid": 10474, "run": "rl_m4_gatv2_gru_s10003_H1_tb", "time": "2026-12-02T11:36:38+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 361627648, "problem": null, "run": "rl_m4_gatv2_gru_s10000_H1_tb", "seconds": 1246.319532042, "started": true, "time": "2026-12-02T11:57:17+0300"}
+{"event": "launch", "pid": 15693, "run": "rl_m4_gatv2_gru_s10004_H1_tb", "time": "2026-12-02T11:57:17+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 345423872, "problem": null, "run": "rl_m4_gatv2_gru_s10003_H1_tb", "seconds": 1243.2243270830004, "started": true, "time": "2026-12-02T11:57:21+0300"}
+{"event": "launch", "pid": 15818, "run": "rl_m4_gatv2_gru_s10005_H1_tb", "time": "2026-12-02T11:57:21+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 351305728, "problem": null, "run": "rl_m4_gatv2_gru_s10001_H1_tb", "seconds": 1245.7075527499992, "started": true, "time": "2026-12-02T11:57:21+0300"}
+{"event": "launch", "pid": 15820, "run": "rl_m4_gatv2_gru_s10006_H1_tb", "time": "2026-12-02T11:57:21+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 357646336, "problem": null, "run": "rl_m4_gatv2_gru_s10002_H1_tb", "seconds": 1246.598478374999, "started": true, "time": "2026-12-02T11:57:23+0300"}
+{"event": "launch", "pid": 15897, "run": "rl_m4_gatv2_gru_s10007_H1_tb", "time": "2026-12-02T11:57:23+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 342327296, "problem": null, "run": "rl_m4_gatv2_gru_s10007_H1_tb", "seconds": 1299.385844042, "started": true, "time": "2026-12-02T12:19:03+0300"}
+{"event": "launch", "pid": 21450, "run": "rl_m4_gatv2_gru_s10008_H1_tb", "time": "2026-12-02T12:19:03+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 340590592, "problem": null, "run": "rl_m4_gatv2_gru_s10004_H1_tb", "seconds": 1310.4680008329997, "started": true, "time": "2026-12-02T12:19:07+0300"}
+{"event": "launch", "pid": 21537, "run": "rl_m4_gatv2_gru_s10009_H1_tb", "time": "2026-12-02T12:19:07+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 390987776, "problem": null, "run": "rl_m4_gatv2_gru_s10006_H1_tb", "seconds": 1312.6352715410003, "started": true, "time": "2026-12-02T12:19:14+0300"}
+{"event": "launch", "pid": 21782, "run": "rl_m3_gatv2_w8_s10000_H8_tb", "time": "2026-12-02T12:19:14+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 391659520, "problem": null, "run": "rl_m4_gatv2_gru_s10005_H1_tb", "seconds": 1313.4856674169996, "started": true, "time": "2026-12-02T12:19:14+0300"}
+{"event": "launch", "pid": 21800, "run": "rl_m3_gatv2_w8_s10001_H8_tb", "time": "2026-12-02T12:19:14+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 366346240, "problem": null, "run": "rl_m3_gatv2_w8_s10001_H8_tb", "seconds": 1162.697469584, "started": true, "time": "2026-12-02T12:38:37+0300"}
+{"event": "launch", "pid": 26970, "run": "rl_m3_gatv2_w8_s10002_H8_tb", "time": "2026-12-02T12:38:37+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 389824512, "problem": null, "run": "rl_m3_gatv2_w8_s10000_H8_tb", "seconds": 1176.784825875, "started": true, "time": "2026-12-02T12:38:51+0300"}
+{"event": "launch", "pid": 27138, "run": "rl_m3_gatv2_w8_s10003_H8_tb", "time": "2026-12-02T12:38:51+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 328105984, "problem": null, "run": "rl_m4_gatv2_gru_s10008_H1_tb", "seconds": 1267.8824712080004, "started": true, "time": "2026-12-02T12:40:11+0300"}
+{"event": "launch", "pid": 27725, "run": "rl_m3_gatv2_w8_s10004_H8_tb", "time": "2026-12-02T12:40:11+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 357203968, "problem": null, "run": "rl_m4_gatv2_gru_s10009_H1_tb", "seconds": 1265.4036634589993, "started": true, "time": "2026-12-02T12:40:13+0300"}
+{"event": "launch", "pid": 27753, "run": "rl_m3_gatv2_w8_s10005_H8_tb", "time": "2026-12-02T12:40:13+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 356483072, "problem": null, "run": "rl_m3_gatv2_w8_s10002_H8_tb", "seconds": 1127.9066308750007, "started": true, "time": "2026-12-02T12:57:25+0300"}
+{"event": "launch", "pid": 32555, "run": "rl_m3_gatv2_w8_s10006_H8_tb", "time": "2026-12-02T12:57:25+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 391233536, "problem": null, "run": "rl_m3_gatv2_w8_s10003_H8_tb", "seconds": 1119.903397917, "started": true, "time": "2026-12-02T12:57:30+0300"}
+{"event": "launch", "pid": 32644, "run": "rl_m3_gatv2_w8_s10007_H8_tb", "time": "2026-12-02T12:57:30+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 378716160, "problem": null, "run": "rl_m3_gatv2_w8_s10004_H8_tb", "seconds": 1113.401344709, "started": true, "time": "2026-12-02T12:58:44+0300"}
+{"event": "launch", "pid": 33220, "run": "rl_m3_gatv2_w8_s10008_H8_tb", "time": "2026-12-02T12:58:44+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 364544000, "problem": null, "run": "rl_m3_gatv2_w8_s10005_H8_tb", "seconds": 1114.7464413750004, "started": true, "time": "2026-12-02T12:58:47+0300"}
+{"event": "launch", "pid": 33269, "run": "rl_m3_gatv2_w8_s10009_H8_tb", "time": "2026-12-02T12:58:47+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 443105280, "problem": null, "run": "rl_m3_gatv2_w8_s10006_H8_tb", "seconds": 1138.3447742080007, "started": true, "time": "2026-12-02T13:16:23+0300"}
+{"event": "launch", "pid": 38308, "run": "rl_m4_gatv2_gru_s10000_H1_g1", "time": "2026-12-02T13:16:23+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 418856960, "problem": null, "run": "rl_m3_gatv2_w8_s10007_H8_tb", "seconds": 1136.86978275, "started": true, "time": "2026-12-02T13:16:27+0300"}
+{"event": "launch", "pid": 38360, "run": "rl_m4_gatv2_gru_s10001_H1_g1", "time": "2026-12-02T13:16:27+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 370311168, "problem": null, "run": "rl_m3_gatv2_w8_s10008_H8_tb", "seconds": 1134.012874084001, "started": true, "time": "2026-12-02T13:17:38+0300"}
+{"event": "launch", "pid": 38884, "run": "rl_m4_gatv2_gru_s10002_H1_g1", "time": "2026-12-02T13:17:38+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 383369216, "problem": null, "run": "rl_m3_gatv2_w8_s10009_H8_tb", "seconds": 1131.6150017090004, "started": true, "time": "2026-12-02T13:17:39+0300"}
+{"event": "launch", "pid": 38906, "run": "rl_m4_gatv2_gru_s10003_H1_g1", "time": "2026-12-02T13:17:39+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 367607808, "problem": null, "run": "rl_m4_gatv2_gru_s10000_H1_g1", "seconds": 1242.1473731660008, "started": true, "time": "2026-12-02T13:37:06+0300"}
+{"event": "launch", "pid": 43825, "run": "rl_m4_gatv2_gru_s10004_H1_g1", "time": "2026-12-02T13:37:06+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 387710976, "problem": null, "run": "rl_m4_gatv2_gru_s10001_H1_g1", "seconds": 1244.2568241249992, "started": true, "time": "2026-12-02T13:37:12+0300"}
+{"event": "launch", "pid": 43935, "run": "rl_m3_gatv2_w8_s10000_H8_g1", "time": "2026-12-02T13:37:12+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 347586560, "problem": null, "run": "rl_m4_gatv2_gru_s10002_H1_g1", "seconds": 1257.826407208, "started": true, "time": "2026-12-02T13:38:36+0300"}
+{"event": "launch", "pid": 44489, "run": "rl_m3_gatv2_w8_s10001_H8_g1", "time": "2026-12-02T13:38:36+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 347471872, "problem": null, "run": "rl_m4_gatv2_gru_s10003_H1_g1", "seconds": 1264.5726035830012, "started": true, "time": "2026-12-02T13:38:44+0300"}
+{"event": "launch", "pid": 44647, "run": "rl_m3_gatv2_w8_s10002_H8_g1", "time": "2026-12-02T13:38:44+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 318275584, "problem": null, "run": "rl_m3_gatv2_w8_s10000_H8_g1", "seconds": 1184.5374245830008, "started": true, "time": "2026-12-02T13:56:56+0300"}
+{"event": "launch", "pid": 49561, "run": "rl_m3_gatv2_w8_s10003_H8_g1", "time": "2026-12-02T13:56:56+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 335822848, "problem": null, "run": "rl_m3_gatv2_w8_s10002_H8_g1", "seconds": 1176.9291511660012, "started": true, "time": "2026-12-02T13:58:21+0300"}
+{"event": "launch", "pid": 50033, "run": "rl_m3_gatv2_w8_s10004_H8_g1", "time": "2026-12-02T13:58:21+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 328007680, "problem": null, "run": "rl_m3_gatv2_w8_s10001_H8_g1", "seconds": 1198.4576340830008, "started": true, "time": "2026-12-02T13:58:34+0300"}
+{"event": "launch", "pid": 50203, "run": "rl_m3_gatv2_w8_selfloop_s10000_H4_g1", "time": "2026-12-02T13:58:34+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 302891008, "problem": null, "run": "rl_m4_gatv2_gru_s10004_H1_g1", "seconds": 1298.8872119169991, "started": true, "time": "2026-12-02T13:58:45+0300"}
+{"event": "launch", "pid": 50375, "run": "rl_m3_gatv2_w8_selfloop_s10001_H4_g1", "time": "2026-12-02T13:58:45+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 324485120, "problem": null, "run": "rl_m3_gatv2_w8_s10003_H8_g1", "seconds": 1220.4098512090004, "started": true, "time": "2026-12-02T14:17:17+0300"}
+{"event": "launch", "pid": 55185, "run": "rl_m3_gatv2_w8_selfloop_s10002_H4_g1", "time": "2026-12-02T14:17:17+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 341475328, "problem": null, "run": "rl_m3_gatv2_w8_s10004_H8_g1", "seconds": 1221.048614457999, "started": true, "time": "2026-12-02T14:18:42+0300"}
+{"event": "launch", "pid": 55757, "run": "rl_m3_gatv2_w8_selfloop_s10003_H4_g1", "time": "2026-12-02T14:18:42+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 326549504, "problem": null, "run": "rl_m3_gatv2_w8_selfloop_s10000_H4_g1", "seconds": 1215.3746983750007, "started": true, "time": "2026-12-02T14:18:50+0300"}
+{"event": "launch", "pid": 55879, "run": "rl_m3_gatv2_w8_selfloop_s10004_H4_g1", "time": "2026-12-02T14:18:50+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 339017728, "problem": null, "run": "rl_m3_gatv2_w8_selfloop_s10001_H4_g1", "seconds": 1216.8927470420003, "started": true, "time": "2026-12-02T14:19:01+0300"}
+{"event": "launch", "pid": 56109, "run": "rl_m1_mlp_w1_s10000_H7_g1", "time": "2026-12-02T14:19:01+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 284524544, "problem": null, "run": "rl_m1_mlp_w1_s10000_H7_g1", "seconds": 784.9148197080012, "started": true, "time": "2026-12-02T14:32:06+0300"}
+{"event": "launch", "pid": 60905, "run": "rl_m1_mlp_w1_s10001_H7_g1", "time": "2026-12-02T14:32:06+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 344522752, "problem": null, "run": "rl_m3_gatv2_w8_selfloop_s10002_H4_g1", "seconds": 1135.5624722499997, "started": true, "time": "2026-12-02T14:36:12+0300"}
+{"event": "launch", "pid": 62254, "run": "rl_m1_mlp_w1_s10002_H7_g1", "time": "2026-12-02T14:36:12+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 328613888, "problem": null, "run": "rl_m3_gatv2_w8_selfloop_s10004_H4_g1", "seconds": 1123.7064013750005, "started": true, "time": "2026-12-02T14:37:34+0300"}
+{"event": "launch", "pid": 62868, "run": "rl_m1_mlp_w1_s10003_H7_g1", "time": "2026-12-02T14:37:34+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 324026368, "problem": null, "run": "rl_m3_gatv2_w8_selfloop_s10003_H4_g1", "seconds": 1132.2991150830003, "started": true, "time": "2026-12-02T14:37:34+0300"}
+{"event": "launch", "pid": 62873, "run": "rl_m1_mlp_w1_s10004_H7_g1", "time": "2026-12-02T14:37:34+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 287588352, "problem": null, "run": "rl_m1_mlp_w1_s10001_H7_g1", "seconds": 846.6091084589989, "started": true, "time": "2026-12-02T14:46:13+0300"}
+{"event": "launch", "pid": 67637, "run": "rl_m2_mlp_w8_s10000_H6_g1", "time": "2026-12-02T14:46:13+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 295256064, "problem": null, "run": "rl_m1_mlp_w1_s10002_H7_g1", "seconds": 868.9509829159997, "started": true, "time": "2026-12-02T14:50:41+0300"}
+{"event": "launch", "pid": 69342, "run": "rl_m2_mlp_w8_s10001_H6_g1", "time": "2026-12-02T14:50:41+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 281968640, "problem": null, "run": "rl_m1_mlp_w1_s10003_H7_g1", "seconds": 867.9394608750008, "started": true, "time": "2026-12-02T14:52:01+0300"}
+{"event": "launch", "pid": 70203, "run": "rl_m2_mlp_w8_s10002_H6_g1", "time": "2026-12-02T14:52:01+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 280035328, "problem": null, "run": "rl_m1_mlp_w1_s10004_H7_g1", "seconds": 868.2373297499998, "started": true, "time": "2026-12-02T14:52:02+0300"}
+{"event": "launch", "pid": 70214, "run": "rl_m2_mlp_w8_s10003_H6_g1", "time": "2026-12-02T14:52:02+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 271908864, "problem": null, "run": "rl_m2_mlp_w8_s10000_H6_g1", "seconds": 781.9209348329987, "started": true, "time": "2026-12-02T14:59:15+0300"}
+{"event": "launch", "pid": 73313, "run": "rl_m2_mlp_w8_s10004_H6_g1", "time": "2026-12-02T14:59:15+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 275513344, "problem": null, "run": "rl_m2_mlp_w8_s10001_H6_g1", "seconds": 754.9763365000017, "started": true, "time": "2026-12-02T15:03:16+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 278986752, "problem": null, "run": "rl_m2_mlp_w8_s10003_H6_g1", "seconds": 766.8520685409985, "started": true, "time": "2026-12-02T15:04:49+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 278806528, "problem": null, "run": "rl_m2_mlp_w8_s10002_H6_g1", "seconds": 767.5694926249998, "started": true, "time": "2026-12-02T15:04:49+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 280281088, "problem": null, "run": "rl_m2_mlp_w8_s10004_H6_g1", "seconds": 733.0655050839996, "started": true, "time": "2026-12-02T15:11:28+0300"}
+{"event": "end", "failed": [], "finished": ["rl_m2_mlp_w8_s10006_H6", "rl_m2_mlp_w8_s10007_H6", "rl_m2_mlp_w8_s10008_H6", "rl_m2_mlp_w8_s10009_H6", "rl_m4_gatv2_gru_s10000_H1_tb", "rl_m4_gatv2_gru_s10001_H1_tb", "rl_m4_gatv2_gru_s10002_H1_tb", "rl_m4_gatv2_gru_s10003_H1_tb", "rl_m4_gatv2_gru_s10004_H1_tb", "rl_m4_gatv2_gru_s10005_H1_tb", "rl_m4_gatv2_gru_s10006_H1_tb", "rl_m4_gatv2_gru_s10007_H1_tb", "rl_m4_gatv2_gru_s10008_H1_tb", "rl_m4_gatv2_gru_s10009_H1_tb", "rl_m3_gatv2_w8_s10000_H8_tb", "rl_m3_gatv2_w8_s10001_H8_tb", "rl_m3_gatv2_w8_s10002_H8_tb", "rl_m3_gatv2_w8_s10003_H8_tb", "rl_m3_gatv2_w8_s10004_H8_tb", "rl_m3_gatv2_w8_s10005_H8_tb", "rl_m3_gatv2_w8_s10006_H8_tb", "rl_m3_gatv2_w8_s10007_H8_tb", "rl_m3_gatv2_w8_s10008_H8_tb", "rl_m3_gatv2_w8_s10009_H8_tb", "rl_m4_gatv2_gru_s10000_H1_g1", "rl_m4_gatv2_gru_s10001_H1_g1", "rl_m4_gatv2_gru_s10002_H1_g1", "rl_m4_gatv2_gru_s10003_H1_g1", "rl_m4_gatv2_gru_s10004_H1_g1", "rl_m3_gatv2_w8_s10000_H8_g1", "rl_m3_gatv2_w8_s10001_H8_g1", "rl_m3_gatv2_w8_s10002_H8_g1", "rl_m3_gatv2_w8_s10003_H8_g1", "rl_m3_gatv2_w8_s10004_H8_g1", "rl_m3_gatv2_w8_selfloop_s10000_H4_g1", "rl_m3_gatv2_w8_selfloop_s10001_H4_g1", "rl_m3_gatv2_w8_selfloop_s10002_H4_g1", "rl_m3_gatv2_w8_selfloop_s10003_H4_g1", "rl_m3_gatv2_w8_selfloop_s10004_H4_g1", "rl_m1_mlp_w1_s10000_H7_g1", "rl_m1_mlp_w1_s10001_H7_g1", "rl_m1_mlp_w1_s10002_H7_g1", "rl_m1_mlp_w1_s10003_H7_g1", "rl_m1_mlp_w1_s10004_H7_g1", "rl_m2_mlp_w8_s10000_H6_g1", "rl_m2_mlp_w8_s10001_H6_g1", "rl_m2_mlp_w8_s10002_H6_g1", "rl_m2_mlp_w8_s10003_H6_g1", "rl_m2_mlp_w8_s10004_H6_g1"], "not_started": [], "skipped_complete": ["rl_m4_gatv2_gru_s10000_H1", "rl_m4_gatv2_gru_s10001_H1", "rl_m4_gatv2_gru_s10002_H1", "rl_m4_gatv2_gru_s10003_H1", "rl_m4_gatv2_gru_s10004_H1", "rl_m4_gatv2_gru_s10005_H1", "rl_m4_gatv2_gru_s10006_H1", "rl_m4_gatv2_gru_s10007_H1", "rl_m4_gatv2_gru_s10008_H1", "rl_m4_gatv2_gru_s10009_H1", "rl_m3_gatv2_w8_s10000_H8", "rl_m3_gatv2_w8_s10001_H8", "rl_m3_gatv2_w8_s10002_H8", "rl_m3_gatv2_w8_s10003_H8", "rl_m3_gatv2_w8_s10004_H8", "rl_m3_gatv2_w8_s10005_H8", "rl_m3_gatv2_w8_s10006_H8", "rl_m3_gatv2_w8_s10007_H8", "rl_m3_gatv2_w8_s10008_H8", "rl_m3_gatv2_w8_s10009_H8", "rl_m3_gatv2_w8_complete_s10000_H8", "rl_m3_gatv2_w8_complete_s10001_H8", "rl_m3_gatv2_w8_complete_s10002_H8", "rl_m3_gatv2_w8_complete_s10003_H8", "rl_m3_gatv2_w8_complete_s10004_H8", "rl_m3_gatv2_w8_complete_s10005_H8", "rl_m3_gatv2_w8_complete_s10006_H8", "rl_m3_gatv2_w8_complete_s10007_H8", "rl_m3_gatv2_w8_complete_s10008_H8", "rl_m3_gatv2_w8_complete_s10009_H8", "rl_m3_gatv2_w8_selfloop_s10000_H4", "rl_m3_gatv2_w8_selfloop_s10001_H4", "rl_m3_gatv2_w8_selfloop_s10002_H4", "rl_m3_gatv2_w8_selfloop_s10003_H4", "rl_m3_gatv2_w8_selfloop_s10004_H4", "rl_m3_gatv2_w8_selfloop_s10005_H4", "rl_m3_gatv2_w8_selfloop_s10006_H4", "rl_m3_gatv2_w8_selfloop_s10007_H4", "rl_m3_gatv2_w8_selfloop_s10008_H4", "rl_m3_gatv2_w8_selfloop_s10009_H4", "rl_m1_mlp_w1_s10000_H7", "rl_m1_mlp_w1_s10001_H7", "rl_m1_mlp_w1_s10002_H7", "rl_m1_mlp_w1_s10003_H7", "rl_m1_mlp_w1_s10004_H7", "rl_m1_mlp_w1_s10005_H7", "rl_m1_mlp_w1_s10006_H7", "rl_m1_mlp_w1_s10007_H7", "rl_m1_mlp_w1_s10008_H7", "rl_m1_mlp_w1_s10009_H7", "rl_m2_mlp_w8_s10000_H6", "rl_m2_mlp_w8_s10001_H6", "rl_m2_mlp_w8_s10002_H6", "rl_m2_mlp_w8_s10003_H6", "rl_m2_mlp_w8_s10004_H6", "rl_m2_mlp_w8_s10005_H6"], "time": "2026-12-02T15:11:28+0300"}
