@@ -42,6 +42,8 @@ releases; milestones are git tags.
   `rl/heldout.py`, which refuses to run without a committed test-open manifest, and the
   held-out analysis `rl/analysis.py`. 32 more tests, among them `AT-CQ-1` to `AT-CQ-3`, and
   5 more mutants.
+- The 105 Gate 2C final runs, trained at `f648251` and audited. Their outputs stay outside
+  the repository; the held-out evaluation has not run.
 
 ### Changed
 
@@ -68,6 +70,11 @@ releases; milestones are git tags.
   `GAMMA-1`, which checkpoints the held-out evaluation covers, the secondary-analysis
   tables, the test-open manifest and the run order. No formula, budget, selection or test
   changes.
+- `docs/SPEC_03_RL_TRAINING.md` is bumped to `1.0.5` after the Gate 2C final runs and before
+  the test-open commit. RL-44 records the runs, including two machine shutdowns and the 8
+  runs restarted after them. RL-45 records that no final checkpoint matches `CONST-QUOTA` on
+  every validation episode. No formula, budget, selection, check or test changes.
+  `rl/settings.py` reports `1.0.5`, and `rl/tests/check_frozen.py` pins the new file hash.
 - `RLController` accepts an optional name, so every held-out checkpoint has a unique
   manifest name. The Gate 2B launcher's run spec carries a variant. Gate 2B behaviour is
   unchanged.

@@ -14,10 +14,10 @@ beyond smoke tests yet, and nothing here runs on a real Kubernetes cluster.**
 |---|---|---|
 | 1A | Simulator physics, safety shield, 500 tests | Done, audited, frozen |
 | 1B | Workloads, baselines, reproducible runner, 570 tests | Done, audited, frozen |
-| 2 | RL ablation ladder: [specification](docs/SPEC_03_RL_TRAINING.md) | Spec `1.0.4`, signed off |
+| 2 | RL ablation ladder: [specification](docs/SPEC_03_RL_TRAINING.md) | Spec `1.0.5`, signed off |
 | 2A | RL pipeline, 55 tests, mutation check, throughput benchmark | Done, audited |
 | 2B | Tuning: 80 runs, one configuration per model | Done, audited |
-| 2C | Final runs and held-out evaluation | Code done; runs not started |
+| 2C | Final runs and held-out evaluation | 105 final runs done and audited; held-out evaluation not started |
 
 The frozen Stage 1A/1B code is tagged `stage-1b-frozen`. Stage 2 work happens on the
 `stage-2-rl` branch.
@@ -114,7 +114,8 @@ runs of 120 iterations, scored on validation traces only.
 
 ### Stage 2C: final runs
 
-The Gate 2C code is in place; the final runs have not started.
+The 105 final runs are done and audited. The held-out evaluation has not started, so there
+is no result yet.
 
 - **Scope (RL-34):** 10 seeds for the five primary models and M3-complete (60 runs). On top
   of those come two secondary analyses, kept out of every primary table: `TRUNC-BOOT` for
@@ -123,6 +124,13 @@ The Gate 2C code is in place; the final runs have not started.
   records each run's selected and last checkpoint. `rl/const_quota.py` is the RL-33 check.
   `rl/heldout.py` runs the held-out suite, but refuses to start without a committed
   test-open manifest. `rl/analysis.py` computes the Section 5.3 statistics.
+- **Runs (RL-44):** all 105 trained at one commit for 360 iterations. 104 ended `completed`
+  and 1 `collapsed`; none failed numerically. Two machine shutdowns interrupted 8 runs, which
+  restarted from scratch; every checkpoint the interrupted attempts saved matches the rerun's
+  byte for byte. Run time was 1.02 times the projection.
+- **`CONST-QUOTA` on validation (RL-45):** none of the 203 final checkpoints follows the
+  constant scale-to-quota trajectory on every validation episode, unlike the 33 tuning
+  checkpoints.
 - **Held-out traces:** no policy sees them until the test-open commit, which needs its own
   authorization.
 
@@ -323,6 +331,10 @@ choices belong in [SPEC_03 Section 7.1](docs/SPEC_03_RL_TRAINING.md).
 10. **Gate 2C code:** built the final-run, held-out and analysis code with its tests and
     mutants, before any final run. The choices it makes where SPEC_03 is silent were
     approved and recorded in SPEC_03 1.0.4 (RL-35 to RL-43) before the runs.
+11. **Gate 2C final runs:** ran the 105 runs from a clean commit. Two machine shutdowns
+    interrupted 8 runs, which restarted from scratch and reproduced their interrupted
+    attempts exactly. SPEC_03 1.0.5 records the runs (RL-44) and the validation `CONST-QUOTA`
+    check (RL-45) before the test-open commit.
 
 ## Stage 2 plan
 
@@ -358,8 +370,8 @@ On the M2's four performance cores alone the figures become 1.5 h, 1.7 h and 3.3
 
 - **Simulation only:** there is no Kubernetes integration, and latency and failure are
   modeled proxies.
-- **No held-out RL results yet:** only the tuning runs have trained, on training and
-  validation traces, so nothing here says how well any model autoscales on unseen traffic.
+- **No held-out RL results yet:** the tuning and final runs used training and validation
+  traces only, so nothing here says how well any model autoscales on unseen traffic.
 - **Default config:** results and the Stage 2 analysis assume the default configuration.
 - **Untested platforms:** only macOS was tested, and Stage 2 only on macOS arm64 with
   Python 3.13. Python 3.10 is not supported by the pinned NumPy versions.
@@ -368,7 +380,7 @@ On the M2's four performance cores alone the figures become 1.5 h, 1.7 h and 3.3
 - **Partial pinning:** `requirements.txt` and `requirements-rl.txt` pin only the direct
   dependencies, not the packages they pull in.
 - **Stale SPEC_03 header:** its opening lines still say no Stage 2 code exists. Versions
-  1.0.1 to 1.0.4 left them unchanged.
+  1.0.1 to 1.0.5 left them unchanged.
 - **Stale `CLAUDE.md`:** it still says the current stage is 1A and forbids PyTorch, but it
   is a frozen file. The Gate 2A authorization overrides it for `rl/` and
   `requirements-rl.txt`.

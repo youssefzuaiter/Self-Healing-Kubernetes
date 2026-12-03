@@ -2,7 +2,7 @@
 
 Topology-Aware Spatio-Temporal Graph RL Autoscaler for Kubernetes Microservices.
 
-Version 1.0.4. **Specification only: no Stage 2 code exists and none is
+Version 1.0.5. **Specification only: no Stage 2 code exists and none is
 authorized.** Stage 2 builds on Git tag `stage-1b-frozen`, commit
 `be743262fe2d4372ee3abcef5f95512ca998d200`, and modifies none of its 14 files.
 Section 7 is this document's decision register, because `docs/DECISIONS.md` is frozen.
@@ -1174,6 +1174,8 @@ mutation check of the PPO, shield, masking and GAE code.
 | RL-41 | `CONST-QUOTA` on the validation suite covers the selected and the last finite checkpoint of every run of RL-34 |
 | RL-42 | The test-open manifest is `rl/test_open_manifest.json`. It lists every final checkpoint's SHA-256 (selected and last finite), the RL-32 configurations, the SHA-256 of the analysis code, and the held-out trace IDs and SHA-256. A ledger in the campaign directory records every held-out evaluation; a rerun needs the written authorization, whose text is recorded with the results |
 | RL-43 | Final runs start group by group as RL-34 lists them (final runs, `TRUNC-BOOT`, `GAMMA-1`), longest first within each. Model 3-complete runs right after Model 3, because `AT-E2E-5` projects it with Model 3's timing. Order changes only the wall-clock time, never a result |
+| RL-44 | Gate 2C final runs, as run. All 105 runs of RL-34 trained at commit `f648251` for 360 iterations, with 19 validation scores each, on CPU with one thread and deterministic algorithms. Status (Section 5.5): 104 `completed`, 1 `collapsed` (`rl_m4_gatv2_gru_s10000_H1_g1`, final `S_val` 0.40580 above ln 1.5), no numerical failure. Two machine shutdowns, on 2026-11-30 at 20:15 and 2026-12-01 at 14:31, interrupted 8 runs (`m3_gatv2_w8_selfloop` seeds 10_002..10_005, `m2_mlp_w8` seeds 10_006..10_009). Each was an infrastructure failure: the attempt was moved aside, never deleted, and the run restarted from scratch. All 114 checkpoints the interrupted attempts saved are byte-identical to the reruns', with the same `S_val`. Every training seed saw an identical trace sequence across all models and variants. Docker Desktop ran from 17:18 to 20:15 on 2026-11-30, so the machine was not idle then; this changes wall time only. Run time was 1.02 times the corrected projection. Checkpoints record spec version 1.0.4; this version changes no code path they use |
+| RL-45 | `CONST-QUOTA` on the validation suite (RL-41), descriptive. Of the 203 distinct final checkpoints (each run's selected and last finite), none matches the reference trajectory on every episode. 200 of the 210 run-and-role entries match on no episode, and 10 match on 1 to 14 of 21 episodes. Every replay passed the exact total-reward guard. This differs from RL-32 (c), where all 33 tuning checkpoints produced the reference trajectory. It changes no selection, statistic or claim. The held-out evaluation reports `CONST-QUOTA` as RL-33 and RL-37 fix it |
 
 RL-16 to RL-30 were added in version 1.0.1. They record choices Gate 2A made where this
 document was silent or, for RL-26, inconsistent. None changes a formula, budget or test
@@ -1183,6 +1185,8 @@ version 1.0.3 after the Gate 2B audit. RL-33 adds one descriptive check and its 
 RL-35 to RL-43 were added in version 1.0.4, before any final run. They record choices the
 Gate 2C code makes where this document is silent. None changes a formula, budget, selection
 or test.
+RL-44 and RL-45 were added in version 1.0.5, after the Gate 2C final runs and before the
+test-open commit. They record results. None changes a formula, budget, selection, check or test.
 
 ### 7.2 Open trade-offs for independent audit
 
