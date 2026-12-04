@@ -1,0 +1,12 @@
+{
+  "cached_seconds": 0.00026233399967168225,
+  "costs_identical": true,
+  "diagnostic": "D5",
+  "git_commit": "c4ea160840024607c92cbce0eb2e317aa40847b7",
+  "seconds": 21.3905648330001,
+  "seconds_per_cached_lookup": 2.6233399967168226e-06,
+  "seconds_per_replay": 0.21368882207999376,
+  "spec_version": "SPEC_04 1.0.0",
+  "traces": 100,
+  "uncached_seconds": 21.368882207999377
+}

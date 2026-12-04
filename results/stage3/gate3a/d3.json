@@ -1,0 +1,35 @@
+{
+  "diagnostic": "D3",
+  "git_commit": "c4ea160840024607c92cbce0eb2e317aa40847b7",
+  "iterations": 2,
+  "models": {
+    "m3_gatv2_w8_selfloop": {
+      "checkpoints": 3,
+      "parameters_identical": true,
+      "pass": true,
+      "validation_scores": [
+        0.6118198500156709,
+        0.6544287546191199,
+        0.4119342513759683
+      ],
+      "validation_scores_identical": true
+    },
+    "m4_gatv2_gru": {
+      "checkpoints": 3,
+      "parameters_identical": true,
+      "pass": true,
+      "validation_scores": [
+        0.5988999730672177,
+        -0.2635460161618773,
+        -0.25559341981908684
+      ],
+      "validation_scores_identical": true
+    }
+  },
+  "n_envs": 2,
+  "pass": true,
+  "seconds": 85.660482667,
+  "spec_version": "SPEC_04 1.0.0",
+  "training_seed": 12000,
+  "validation_traces": 21
+}

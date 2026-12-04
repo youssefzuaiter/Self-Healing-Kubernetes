@@ -1,0 +1,576 @@
+{
+  "diagnostic": "D6",
+  "iterations_per_run": 2,
+  "machine": {
+    "available_ram_bytes": 1836417024,
+    "cpu": "Apple M2",
+    "device": "cpu",
+    "efficiency_cores": 4,
+    "git_commit": "c4ea160840024607c92cbce0eb2e317aa40847b7",
+    "gymnasium": "1.4.0",
+    "logical_cores": 8,
+    "machine": "arm64",
+    "macos": "27.2.1",
+    "numpy": "2.5.5",
+    "performance_cores": 4,
+    "physical_cores": 8,
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.13.0",
+    "torch": "2.15.0",
+    "total_ram_bytes": 8589934592
+  },
+  "n_envs": 8,
+  "orchestrator_torch_runtime": {
+    "default_device": "cpu",
+    "deterministic": true,
+    "interop_threads": 1,
+    "threads": 1
+  },
+  "pass": true,
+  "peak_rss_bytes_max": 376291328,
+  "projections": {
+    "episodes_per_seed": 2880,
+    "gate_3b": {
+      "makespan_hours": 2.716406907178272,
+      "precompute_hours": 0.512853172991985,
+      "runs": 30,
+      "serial_hours": 8.311443476213901
+    },
+    "gate_3c": {
+      "10": {
+        "makespan_hours_max": 3.178552167857171,
+        "makespan_hours_min": 1.3490019651333183,
+        "runs": 20
+      },
+      "12": {
+        "makespan_hours_max": 3.791723643342082,
+        "makespan_hours_min": 1.6033349845600369,
+        "runs": 22
+      },
+      "15": {
+        "makespan_hours_max": 4.5758461764909875,
+        "makespan_hours_min": 1.867335112486721,
+        "runs": 25
+      },
+      "20": {
+        "makespan_hours_max": 5.7770006852562945,
+        "makespan_hours_min": 2.131335240413405,
+        "runs": 30
+      },
+      "25": {
+        "makespan_hours_max": 6.940590263877397,
+        "makespan_hours_min": 2.4050024768400555,
+        "runs": 35
+      }
+    },
+    "overrun_factor": 1.0,
+    "processes": 4
+  },
+  "projections_with_overrun": {
+    "episodes_per_seed": 2880,
+    "gate_3b": {
+      "makespan_hours": 3.5041649102599717,
+      "precompute_hours": 0.6615805931596607,
+      "runs": 30,
+      "serial_hours": 10.721762084315932
+    },
+    "gate_3c": {
+      "10": {
+        "makespan_hours_max": 4.1003322965357505,
+        "makespan_hours_min": 1.7402125350219806,
+        "runs": 20
+      },
+      "12": {
+        "makespan_hours_max": 4.891323499911286,
+        "makespan_hours_min": 2.0683021300824476,
+        "runs": 22
+      },
+      "15": {
+        "makespan_hours_max": 5.9028415676733745,
+        "makespan_hours_min": 2.40886229510787,
+        "runs": 25
+      },
+      "20": {
+        "makespan_hours_max": 7.45233088398062,
+        "makespan_hours_min": 2.749422460133293,
+        "runs": 30
+      },
+      "25": {
+        "makespan_hours_max": 8.953361440401842,
+        "makespan_hours_min": 3.1024531951236707,
+        "runs": 35
+      }
+    },
+    "overrun_factor": 1.29,
+    "processes": 4
+  },
+  "runs": {
+    "m3_gatv2_w8_selfloop__F0": {
+      "adam_updates": 40,
+      "arm": "F0",
+      "counts": {
+        "checkpoint": 1,
+        "validation": 1
+      },
+      "env_steps": 5760,
+      "in_process_seconds": 16.62952949999999,
+      "iterations": 2,
+      "losses_finite": true,
+      "model_id": "m3_gatv2_w8_selfloop",
+      "peak_rss_bytes": 337477632,
+      "process_overhead_seconds": 1.760121748999154,
+      "process_seconds": 17.735820582999622,
+      "run_dir": "/Users/youssefzuaiter/rl_autoscaler_artifacts/stage3/gate3a/d6/m3_gatv2_w8_selfloop__F0/rl3_m3_gatv2_w8_selfloop_F0_s15000",
+      "static_cache": null,
+      "status": "completed",
+      "timings": {
+        "checkpoint": 0.0053646660007871105,
+        "gae": 0.004759958000249753,
+        "optimize": 1.3947297079994314,
+        "reward_scaling": 1.4833000022917986e-05,
+        "rollout": 3.1270622510000976,
+        "static_reference": 4.744882291999602,
+        "trace_draw": 0.009513375000096858,
+        "training": 4.537345417000324,
+        "validation": 6.688106458999755,
+        "wall": 16.046319167000547
+      },
+      "torch_runtime_end": {
+        "default_device": "cpu",
+        "deterministic": true,
+        "interop_threads": 1,
+        "threads": 1
+      },
+      "torch_runtime_start": {
+        "default_device": "cpu",
+        "deterministic": true,
+        "interop_threads": 1,
+        "threads": 1
+      },
+      "validation_score_iteration0": -0.25619073482548677
+    },
+    "m3_gatv2_w8_selfloop__F1": {
+      "adam_updates": 40,
+      "arm": "F1",
+      "counts": {
+        "checkpoint": 1,
+        "validation": 1
+      },
+      "env_steps": 5760,
+      "in_process_seconds": 16.6579641670005,
+      "iterations": 2,
+      "losses_finite": true,
+      "model_id": "m3_gatv2_w8_selfloop",
+      "peak_rss_bytes": 290914304,
+      "process_overhead_seconds": 1.9015418740009409,
+      "process_seconds": 17.881809624999732,
+      "run_dir": "/Users/youssefzuaiter/rl_autoscaler_artifacts/stage3/gate3a/d6/m3_gatv2_w8_selfloop__F1/rl3_m3_gatv2_w8_selfloop_F1_s15000",
+      "static_cache": null,
+      "status": "completed",
+      "timings": {
+        "checkpoint": 0.005321416999322537,
+        "gae": 0.005367750000914384,
+        "optimize": 1.3682776249997914,
+        "reward_scaling": 1.6541999684704933e-05,
+        "rollout": 3.3054797079994387,
+        "static_reference": 4.671635042000162,
+        "trace_draw": 0.009654000000409724,
+        "training": 4.690282457999274,
+        "validation": 6.613028834000033,
+        "wall": 16.048710457999732
+      },
+      "torch_runtime_end": {
+        "default_device": "cpu",
+        "deterministic": true,
+        "interop_threads": 1,
+        "threads": 1
+      },
+      "torch_runtime_start": {
+        "default_device": "cpu",
+        "deterministic": true,
+        "interop_threads": 1,
+        "threads": 1
+      },
+      "validation_score_iteration0": 0.6936858263299461
+    },
+    "m3_gatv2_w8_selfloop__F12": {
+      "adam_updates": 40,
+      "arm": "F12",
+      "counts": {
+        "checkpoint": 1,
+        "validation": 1
+      },
+      "env_steps": 5760,
+      "in_process_seconds": 20.05287020800006,
+      "iterations": 2,
+      "losses_finite": true,
+      "model_id": "m3_gatv2_w8_selfloop",
+      "peak_rss_bytes": 326189056,
+      "process_overhead_seconds": 1.7849134589996538,
+      "process_seconds": 21.171570374999646,
+      "run_dir": "/Users/youssefzuaiter/rl_autoscaler_artifacts/stage3/gate3a/d6/m3_gatv2_w8_selfloop__F12/rl3_m3_gatv2_w8_selfloop_F12_s15000",
+      "static_cache": {
+        "computed": 16,
+        "hits": 0,
+        "path": null
+      },
+      "status": "completed",
+      "timings": {
+        "checkpoint": 0.005784832000244933,
+        "gae": 0.005131666999659501,
+        "optimize": 1.4535806659996524,
+        "reward_scaling": 3.540410624999822,
+        "rollout": 3.0727248750008584,
+        "static_reference": 4.5696736669997335,
+        "trace_draw": 0.00953874999868276,
+        "training": 8.082754584000213,
+        "validation": 6.728443832999801,
+        "wall": 19.444768708000083
+      },
+      "torch_runtime_end": {
+        "default_device": "cpu",
+        "deterministic": true,
+        "interop_threads": 1,
+        "threads": 1
+      },
+      "torch_runtime_start": {
+        "default_device": "cpu",
+        "deterministic": true,
+        "interop_threads": 1,
+        "threads": 1
+      },
+      "validation_score_iteration0": 0.6936858263299461
+    },
+    "m3_gatv2_w8_selfloop__F123": {
+      "adam_updates": 40,
+      "arm": "F123",
+      "counts": {
+        "checkpoint": 1,
+        "validation": 1
+      },
+      "env_steps": 5760,
+      "in_process_seconds": 19.836363084000368,
+      "iterations": 2,
+      "losses_finite": true,
+      "model_id": "m3_gatv2_w8_selfloop",
+      "peak_rss_bytes": 363315200,
+      "process_overhead_seconds": 1.754833332999624,
+      "process_seconds": 20.923078417000397,
+      "run_dir": "/Users/youssefzuaiter/rl_autoscaler_artifacts/stage3/gate3a/d6/m3_gatv2_w8_selfloop__F123/rl3_m3_gatv2_w8_selfloop_F123_s15000",
+      "static_cache": {
+        "computed": 16,
+        "hits": 0,
+        "path": null
+      },
+      "status": "completed",
+      "timings": {
+        "checkpoint": 0.005834708000293176,
+        "gae": 0.005349375000150758,
+        "optimize": 1.3718857089997982,
+        "reward_scaling": 3.5155861249995723,
+        "rollout": 3.0645206250010233,
+        "static_reference": 4.565789291999863,
+        "trace_draw": 0.009272166999835463,
+        "training": 7.967861666999852,
+        "validation": 6.628759417000765,
+        "wall": 19.238688667000133
+      },
+      "torch_runtime_end": {
+        "default_device": "cpu",
+        "deterministic": true,
+        "interop_threads": 1,
+        "threads": 1
+      },
+      "torch_runtime_start": {
+        "default_device": "cpu",
+        "deterministic": true,
+        "interop_threads": 1,
+        "threads": 1
+      },
+      "validation_score_iteration0": 0.0
+    },
+    "m3_gatv2_w8_selfloop__F2": {
+      "adam_updates": 40,
+      "arm": "F2",
+      "counts": {
+        "checkpoint": 1,
+        "validation": 1
+      },
+      "env_steps": 5760,
+      "in_process_seconds": 19.60853712500011,
+      "iterations": 2,
+      "losses_finite": true,
+      "model_id": "m3_gatv2_w8_selfloop",
+      "peak_rss_bytes": 376291328,
+      "process_overhead_seconds": 1.7450263739992806,
+      "process_seconds": 20.70027433299947,
+      "run_dir": "/Users/youssefzuaiter/rl_autoscaler_artifacts/stage3/gate3a/d6/m3_gatv2_w8_selfloop__F2/rl3_m3_gatv2_w8_selfloop_F2_s15000",
+      "static_cache": {
+        "computed": 16,
+        "hits": 0,
+        "path": null
+      },
+      "status": "completed",
+      "timings": {
+        "checkpoint": 0.005569541999648209,
+        "gae": 0.005241167001258873,
+        "optimize": 1.3704926669988708,
+        "reward_scaling": 3.504600541999025,
+        "rollout": 2.997395666000557,
+        "static_reference": 4.589648708999448,
+        "trace_draw": 0.00957391700012522,
+        "training": 7.888631750000968,
+        "validation": 6.471397958000125,
+        "wall": 19.01922608299992
+      },
+      "torch_runtime_end": {
+        "default_device": "cpu",
+        "deterministic": true,
+        "interop_threads": 1,
+        "threads": 1
+      },
+      "torch_runtime_start": {
+        "default_device": "cpu",
+        "deterministic": true,
+        "interop_threads": 1,
+        "threads": 1
+      },
+      "validation_score_iteration0": -0.25619073482548677
+    },
+    "m4_gatv2_gru__F0": {
+      "adam_updates": 40,
+      "arm": "F0",
+      "counts": {
+        "checkpoint": 1,
+        "validation": 1
+      },
+      "env_steps": 5760,
+      "in_process_seconds": 17.387877874999504,
+      "iterations": 2,
+      "losses_finite": true,
+      "model_id": "m4_gatv2_gru",
+      "peak_rss_bytes": 314933248,
+      "process_overhead_seconds": 1.630222876001426,
+      "process_seconds": 18.39497562500037,
+      "run_dir": "/Users/youssefzuaiter/rl_autoscaler_artifacts/stage3/gate3a/d6/m4_gatv2_gru__F0/rl3_m4_gatv2_gru_F0_s15000",
+      "static_cache": null,
+      "status": "completed",
+      "timings": {
+        "checkpoint": 0.005966790999991645,
+        "gae": 0.004174333001174091,
+        "optimize": 1.7726609999990615,
+        "reward_scaling": 1.4707999071106315e-05,
+        "rollout": 3.12645645900011,
+        "static_reference": 4.906192833000205,
+        "trace_draw": 0.0094644579994565,
+        "training": 4.914243957999133,
+        "validation": 6.938349166999615,
+        "wall": 16.864168750000317
+      },
+      "torch_runtime_end": {
+        "default_device": "cpu",
+        "deterministic": true,
+        "interop_threads": 1,
+        "threads": 1
+      },
+      "torch_runtime_start": {
+        "default_device": "cpu",
+        "deterministic": true,
+        "interop_threads": 1,
+        "threads": 1
+      },
+      "validation_score_iteration0": 0.024272372471574342
+    },
+    "m4_gatv2_gru__F1": {
+      "adam_updates": 40,
+      "arm": "F1",
+      "counts": {
+        "checkpoint": 1,
+        "validation": 1
+      },
+      "env_steps": 5760,
+      "in_process_seconds": 16.998577874999683,
+      "iterations": 2,
+      "losses_finite": true,
+      "model_id": "m4_gatv2_gru",
+      "peak_rss_bytes": 297926656,
+      "process_overhead_seconds": 1.8527161669990164,
+      "process_seconds": 18.11342912500004,
+      "run_dir": "/Users/youssefzuaiter/rl_autoscaler_artifacts/stage3/gate3a/d6/m4_gatv2_gru__F1/rl3_m4_gatv2_gru_F1_s15000",
+      "static_cache": null,
+      "status": "completed",
+      "timings": {
+        "checkpoint": 0.0050300419998166035,
+        "gae": 0.003959333000238985,
+        "optimize": 1.668085749999591,
+        "reward_scaling": 1.4709000424772967e-05,
+        "rollout": 3.041299208000055,
+        "static_reference": 4.791538541000591,
+        "trace_draw": 0.009918083999764349,
+        "training": 4.724510125000052,
+        "validation": 6.739634250000563,
+        "wall": 16.320364625000366
+      },
+      "torch_runtime_end": {
+        "default_device": "cpu",
+        "deterministic": true,
+        "interop_threads": 1,
+        "threads": 1
+      },
+      "torch_runtime_start": {
+        "default_device": "cpu",
+        "deterministic": true,
+        "interop_threads": 1,
+        "threads": 1
+      },
+      "validation_score_iteration0": 0.019504482416152862
+    },
+    "m4_gatv2_gru__F12": {
+      "adam_updates": 40,
+      "arm": "F12",
+      "counts": {
+        "checkpoint": 1,
+        "validation": 1
+      },
+      "env_steps": 5760,
+      "in_process_seconds": 22.460507166999378,
+      "iterations": 2,
+      "losses_finite": true,
+      "model_id": "m4_gatv2_gru",
+      "peak_rss_bytes": 251019264,
+      "process_overhead_seconds": 2.338282707999497,
+      "process_seconds": 23.804591957999946,
+      "run_dir": "/Users/youssefzuaiter/rl_autoscaler_artifacts/stage3/gate3a/d6/m4_gatv2_gru__F12/rl3_m4_gatv2_gru_F12_s15000",
+      "static_cache": {
+        "computed": 16,
+        "hits": 0,
+        "path": null
+      },
+      "status": "completed",
+      "timings": {
+        "checkpoint": 0.008422959000199626,
+        "gae": 0.004446291999556706,
+        "optimize": 2.0128293329998996,
+        "reward_scaling": 3.7455972910001947,
+        "rollout": 3.3475373749997743,
+        "static_reference": 5.16234995800005,
+        "trace_draw": 0.010406959000647475,
+        "training": 9.122578250000515,
+        "validation": 7.172958082999685,
+        "wall": 21.65165445799994
+      },
+      "torch_runtime_end": {
+        "default_device": "cpu",
+        "deterministic": true,
+        "interop_threads": 1,
+        "threads": 1
+      },
+      "torch_runtime_start": {
+        "default_device": "cpu",
+        "deterministic": true,
+        "interop_threads": 1,
+        "threads": 1
+      },
+      "validation_score_iteration0": 0.019504482416152862
+    },
+    "m4_gatv2_gru__F123": {
+      "adam_updates": 40,
+      "arm": "F123",
+      "counts": {
+        "checkpoint": 1,
+        "validation": 1
+      },
+      "env_steps": 5760,
+      "in_process_seconds": 21.48533233299986,
+      "iterations": 2,
+      "losses_finite": true,
+      "model_id": "m4_gatv2_gru",
+      "peak_rss_bytes": 284704768,
+      "process_overhead_seconds": 1.938293166999756,
+      "process_seconds": 22.767028666999977,
+      "run_dir": "/Users/youssefzuaiter/rl_autoscaler_artifacts/stage3/gate3a/d6/m4_gatv2_gru__F123/rl3_m4_gatv2_gru_F123_s15000",
+      "static_cache": {
+        "computed": 16,
+        "hits": 0,
+        "path": null
+      },
+      "status": "completed",
+      "timings": {
+        "checkpoint": 0.007084457999553706,
+        "gae": 0.005127583999637864,
+        "optimize": 1.802494375000606,
+        "reward_scaling": 3.5896089589996336,
+        "rollout": 3.292927666000651,
+        "static_reference": 4.807653792000565,
+        "trace_draw": 0.009498249999523978,
+        "training": 8.7011088750005,
+        "validation": 7.312888374999602,
+        "wall": 20.898197999999866
+      },
+      "torch_runtime_end": {
+        "default_device": "cpu",
+        "deterministic": true,
+        "interop_threads": 1,
+        "threads": 1
+      },
+      "torch_runtime_start": {
+        "default_device": "cpu",
+        "deterministic": true,
+        "interop_threads": 1,
+        "threads": 1
+      },
+      "validation_score_iteration0": 0.0
+    },
+    "m4_gatv2_gru__F2": {
+      "adam_updates": 40,
+      "arm": "F2",
+      "counts": {
+        "checkpoint": 1,
+        "validation": 1
+      },
+      "env_steps": 5760,
+      "in_process_seconds": 20.848567500000172,
+      "iterations": 2,
+      "losses_finite": true,
+      "model_id": "m4_gatv2_gru",
+      "peak_rss_bytes": 287440896,
+      "process_overhead_seconds": 1.7893789999980072,
+      "process_seconds": 21.963115624999773,
+      "run_dir": "/Users/youssefzuaiter/rl_autoscaler_artifacts/stage3/gate3a/d6/m4_gatv2_gru__F2/rl3_m4_gatv2_gru_F2_s15000",
+      "static_cache": {
+        "computed": 16,
+        "hits": 0,
+        "path": null
+      },
+      "status": "completed",
+      "timings": {
+        "checkpoint": 0.004993166000531346,
+        "gae": 0.004765165998833254,
+        "optimize": 1.9507837500004825,
+        "reward_scaling": 3.5777843759997268,
+        "rollout": 3.1481542080009604,
+        "static_reference": 4.66663462500037,
+        "trace_draw": 0.009471667000070738,
+        "training": 8.692513209000026,
+        "validation": 6.8095956250008385,
+        "wall": 20.237369333999595
+      },
+      "torch_runtime_end": {
+        "default_device": "cpu",
+        "deterministic": true,
+        "interop_threads": 1,
+        "threads": 1
+      },
+      "torch_runtime_start": {
+        "default_device": "cpu",
+        "deterministic": true,
+        "interop_threads": 1,
+        "threads": 1
+      },
+      "validation_score_iteration0": 0.024272372471574342
+    }
+  },
+  "seconds_per_static_replay": 0.21368882207999376,
+  "spec_version": "SPEC_04 1.0.0",
+  "training_seed": 15000
+}

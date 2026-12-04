@@ -52,6 +52,19 @@ releases; milestones are git tags.
   The exploratory primary family rejects a zero mean for both `D_msg` and `D_rec` under Holm.
   On the canonical suite every learned model's cost relative to `static` was higher than
   each frozen baseline's.
+- Local tag `stage-2-frozen` at `8404789`, freezing Stage 2 for Stage 3.
+- Stage 3 specification `docs/SPEC_04_STAGE3.md`, version `1.0.0`, signed off together with
+  the Stage 3 plan. It tests three training fixes for over-provisioning (F1 symmetric
+  choices, F2 endpoint-aligned reward, F3 hold-biased start) in screening, then one
+  confirmatory test on a new sealed suite.
+- Gate 3A of Stage 3 in `rl3/`: the training loop with the `STAGE2` and `STAGE3` seed
+  schemes, the five arms, the static-cost cache, the sealed-suite builder, the Stage 3
+  adapter, the screening and final-run launchers, the selection and exit rules, the power
+  calculation, the test-open manifest, the guarded sealed evaluation, the analysis and the
+  diagnostics D1 to D6. 108 tests in `rl3/tests/check_*.py`, run in their own process, and
+  the mutation check `rl3/mutation_check.py` with 23 mutants. No screening or final run,
+  and nothing run on a sealed trace.
+- The Gate 3A report and diagnostics D1 to D6 in `results/stage3/gate3a/`.
 
 ### Changed
 

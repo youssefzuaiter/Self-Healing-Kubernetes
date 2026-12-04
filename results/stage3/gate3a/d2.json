@@ -1,0 +1,375 @@
+{
+  "diagnostic": "D2",
+  "git_commit": "c4ea160840024607c92cbce0eb2e317aa40847b7",
+  "per_regime": {
+    "burst_and_drop": {
+      "static": {
+        "mean_reward_raw": -2.8183922210053507,
+        "mean_reward_scaled": -0.9999999999999997
+      },
+      "uniform4": {
+        "mean_reward_raw": -3.4133109383494116,
+        "mean_reward_scaled": -1.213706900755429
+      }
+    },
+    "constant": {
+      "static": {
+        "mean_reward_raw": -3.425925603514248,
+        "mean_reward_scaled": -1.0
+      },
+      "uniform4": {
+        "mean_reward_raw": -1.409584564344746,
+        "mean_reward_scaled": -4.414479358688998
+      }
+    },
+    "db_bottleneck": {
+      "static": {
+        "mean_reward_raw": -4.369457052008005,
+        "mean_reward_scaled": -0.9999999999999999
+      },
+      "uniform4": {
+        "mean_reward_raw": -4.613282337524864,
+        "mean_reward_scaled": -1.0566587483574115
+      }
+    },
+    "flash_crowd": {
+      "static": {
+        "mean_reward_raw": -1.8418501774343372,
+        "mean_reward_scaled": -1.0000000000000002
+      },
+      "uniform4": {
+        "mean_reward_raw": -2.3099039878175174,
+        "mean_reward_scaled": -1.2782207964171077
+      }
+    },
+    "gradual_ramp": {
+      "static": {
+        "mean_reward_raw": -11.163406348348682,
+        "mean_reward_scaled": -1.0
+      },
+      "uniform4": {
+        "mean_reward_raw": -8.577247400082433,
+        "mean_reward_scaled": -0.7603545737828855
+      }
+    },
+    "seeded_bursty_poisson": {
+      "static": {
+        "mean_reward_raw": -10.157684758107328,
+        "mean_reward_scaled": -1.0
+      },
+      "uniform4": {
+        "mean_reward_raw": -8.421526653698482,
+        "mean_reward_scaled": -0.8538304986584325
+      }
+    },
+    "step_jump": {
+      "static": {
+        "mean_reward_raw": -7.638767543850548,
+        "mean_reward_scaled": -1.0
+      },
+      "uniform4": {
+        "mean_reward_raw": -5.566752464223281,
+        "mean_reward_scaled": -0.6177710338271725
+      }
+    }
+  },
+  "rows": [
+    {
+      "controller": "static",
+      "mean_reward_raw": -0.16071428571428575,
+      "mean_reward_scaled": -0.9999999999999999,
+      "regime": "constant",
+      "static_cost": 57.85714285714287
+    },
+    {
+      "controller": "uniform4",
+      "mean_reward_raw": -1.3232147126785145,
+      "mean_reward_scaled": -8.233335989999643,
+      "regime": "constant",
+      "static_cost": 57.85714285714287
+    },
+    {
+      "controller": "static",
+      "mean_reward_raw": -12.018546356327862,
+      "mean_reward_scaled": -1.0000000000000002,
+      "regime": "step_jump",
+      "static_cost": 4326.67668827803
+    },
+    {
+      "controller": "uniform4",
+      "mean_reward_raw": -12.183638564379226,
+      "mean_reward_scaled": -1.0137364539068772,
+      "regime": "step_jump",
+      "static_cost": 4326.67668827803
+    },
+    {
+      "controller": "static",
+      "mean_reward_raw": -11.42169541479007,
+      "mean_reward_scaled": -1.0,
+      "regime": "gradual_ramp",
+      "static_cost": 4111.810349324425
+    },
+    {
+      "controller": "uniform4",
+      "mean_reward_raw": -9.765666387762803,
+      "mean_reward_scaled": -0.8550102268632677,
+      "regime": "gradual_ramp",
+      "static_cost": 4111.810349324425
+    },
+    {
+      "controller": "static",
+      "mean_reward_raw": -2.006645251065817,
+      "mean_reward_scaled": -1.0000000000000002,
+      "regime": "flash_crowd",
+      "static_cost": 722.3922903836941
+    },
+    {
+      "controller": "uniform4",
+      "mean_reward_raw": -2.6267668967077165,
+      "mean_reward_scaled": -1.3090340185005425,
+      "regime": "flash_crowd",
+      "static_cost": 722.3922903836941
+    },
+    {
+      "controller": "static",
+      "mean_reward_raw": -3.136583595431339,
+      "mean_reward_scaled": -0.9999999999999996,
+      "regime": "burst_and_drop",
+      "static_cost": 1129.170094355282
+    },
+    {
+      "controller": "uniform4",
+      "mean_reward_raw": -4.517917037200419,
+      "mean_reward_scaled": -1.4403942696700616,
+      "regime": "burst_and_drop",
+      "static_cost": 1129.170094355282
+    },
+    {
+      "controller": "static",
+      "mean_reward_raw": -4.864672464563058,
+      "mean_reward_scaled": -0.9999999999999997,
+      "regime": "db_bottleneck",
+      "static_cost": 1751.2820872427008
+    },
+    {
+      "controller": "uniform4",
+      "mean_reward_raw": -5.604468486525656,
+      "mean_reward_scaled": -1.1520751967068037,
+      "regime": "db_bottleneck",
+      "static_cost": 1751.2820872427008
+    },
+    {
+      "controller": "static",
+      "mean_reward_raw": -7.3326657866751965,
+      "mean_reward_scaled": -1.0,
+      "regime": "seeded_bursty_poisson",
+      "static_cost": 2639.759683203071
+    },
+    {
+      "controller": "uniform4",
+      "mean_reward_raw": -7.851587849657292,
+      "mean_reward_scaled": -1.0707685414934731,
+      "regime": "seeded_bursty_poisson",
+      "static_cost": 2639.759683203071
+    },
+    {
+      "controller": "static",
+      "mean_reward_raw": -9.95634823911417,
+      "mean_reward_scaled": -1.0,
+      "regime": "constant",
+      "static_cost": 3584.2853660811015
+    },
+    {
+      "controller": "uniform4",
+      "mean_reward_raw": -2.1348037715267845,
+      "mean_reward_scaled": -0.2144163422428383,
+      "regime": "constant",
+      "static_cost": 3584.2853660811015
+    },
+    {
+      "controller": "static",
+      "mean_reward_raw": -6.213553389960339,
+      "mean_reward_scaled": -0.9999999999999999,
+      "regime": "step_jump",
+      "static_cost": 2236.879220385722
+    },
+    {
+      "controller": "uniform4",
+      "mean_reward_raw": -2.372194314656505,
+      "mean_reward_scaled": -0.3817774091213927,
+      "regime": "step_jump",
+      "static_cost": 2236.879220385722
+    },
+    {
+      "controller": "static",
+      "mean_reward_raw": -10.188243316452077,
+      "mean_reward_scaled": -1.0,
+      "regime": "gradual_ramp",
+      "static_cost": 3667.7675939227474
+    },
+    {
+      "controller": "uniform4",
+      "mean_reward_raw": -5.87581105716333,
+      "mean_reward_scaled": -0.5767246496434779,
+      "regime": "gradual_ramp",
+      "static_cost": 3667.7675939227474
+    },
+    {
+      "controller": "static",
+      "mean_reward_raw": -1.0504439606767206,
+      "mean_reward_scaled": -1.0000000000000007,
+      "regime": "flash_crowd",
+      "static_cost": 378.15982584361944
+    },
+    {
+      "controller": "uniform4",
+      "mean_reward_raw": -1.4308018892487808,
+      "mean_reward_scaled": -1.3620925464001192,
+      "regime": "flash_crowd",
+      "static_cost": 378.15982584361944
+    },
+    {
+      "controller": "static",
+      "mean_reward_raw": -1.820959871517063,
+      "mean_reward_scaled": -1.0,
+      "regime": "burst_and_drop",
+      "static_cost": 655.5455537461427
+    },
+    {
+      "controller": "uniform4",
+      "mean_reward_raw": -2.1453045424556922,
+      "mean_reward_scaled": -1.1781174181880316,
+      "regime": "burst_and_drop",
+      "static_cost": 655.5455537461427
+    },
+    {
+      "controller": "static",
+      "mean_reward_raw": -6.048321577817753,
+      "mean_reward_scaled": -1.0000000000000002,
+      "regime": "db_bottleneck",
+      "static_cost": 2177.3957680143913
+    },
+    {
+      "controller": "uniform4",
+      "mean_reward_raw": -5.973568524308766,
+      "mean_reward_scaled": -0.9876406946047407,
+      "regime": "db_bottleneck",
+      "static_cost": 2177.3957680143913
+    },
+    {
+      "controller": "static",
+      "mean_reward_raw": -10.563846740310705,
+      "mean_reward_scaled": -1.0,
+      "regime": "seeded_bursty_poisson",
+      "static_cost": 3802.984826511854
+    },
+    {
+      "controller": "uniform4",
+      "mean_reward_raw": -7.007664862435464,
+      "mean_reward_scaled": -0.6633629808064929,
+      "regime": "seeded_bursty_poisson",
+      "static_cost": 3802.984826511854
+    },
+    {
+      "controller": "static",
+      "mean_reward_raw": -0.16071428571428575,
+      "mean_reward_scaled": -0.9999999999999999,
+      "regime": "constant",
+      "static_cost": 57.85714285714287
+    },
+    {
+      "controller": "uniform4",
+      "mean_reward_raw": -0.7707352088289395,
+      "mean_reward_scaled": -4.795685743824513,
+      "regime": "constant",
+      "static_cost": 57.85714285714287
+    },
+    {
+      "controller": "static",
+      "mean_reward_raw": -4.684202885263447,
+      "mean_reward_scaled": -1.0,
+      "regime": "step_jump",
+      "static_cost": 1686.313038694841
+    },
+    {
+      "controller": "uniform4",
+      "mean_reward_raw": -2.1444245136341107,
+      "mean_reward_scaled": -0.45779923845324755,
+      "regime": "step_jump",
+      "static_cost": 1686.313038694841
+    },
+    {
+      "controller": "static",
+      "mean_reward_raw": -11.880280313803905,
+      "mean_reward_scaled": -1.0,
+      "regime": "gradual_ramp",
+      "static_cost": 4276.900912969406
+    },
+    {
+      "controller": "uniform4",
+      "mean_reward_raw": -10.090264755321167,
+      "mean_reward_scaled": -0.849328844841911,
+      "regime": "gradual_ramp",
+      "static_cost": 4276.900912969406
+    },
+    {
+      "controller": "static",
+      "mean_reward_raw": -2.468461320560474,
+      "mean_reward_scaled": -1.0000000000000002,
+      "regime": "flash_crowd",
+      "static_cost": 888.6460754017708
+    },
+    {
+      "controller": "uniform4",
+      "mean_reward_raw": -2.8721431774960555,
+      "mean_reward_scaled": -1.1635358243506622,
+      "regime": "flash_crowd",
+      "static_cost": 888.6460754017708
+    },
+    {
+      "controller": "static",
+      "mean_reward_raw": -3.4976331960676506,
+      "mean_reward_scaled": -0.9999999999999997,
+      "regime": "burst_and_drop",
+      "static_cost": 1259.1479505843542
+    },
+    {
+      "controller": "uniform4",
+      "mean_reward_raw": -3.576711235392123,
+      "mean_reward_scaled": -1.0226090144081943,
+      "regime": "burst_and_drop",
+      "static_cost": 1259.1479505843542
+    },
+    {
+      "controller": "static",
+      "mean_reward_raw": -2.195377113643202,
+      "mean_reward_scaled": -0.9999999999999996,
+      "regime": "db_bottleneck",
+      "static_cost": 790.3357609115527
+    },
+    {
+      "controller": "uniform4",
+      "mean_reward_raw": -2.261810001740169,
+      "mean_reward_scaled": -1.0302603537606905,
+      "regime": "db_bottleneck",
+      "static_cost": 790.3357609115527
+    },
+    {
+      "controller": "static",
+      "mean_reward_raw": -12.576541747336082,
+      "mean_reward_scaled": -1.0,
+      "regime": "seeded_bursty_poisson",
+      "static_cost": 4527.555029040989
+    },
+    {
+      "controller": "uniform4",
+      "mean_reward_raw": -10.40532724900269,
+      "mean_reward_scaled": -0.8273599736753317,
+      "regime": "seeded_bursty_poisson",
+      "static_cost": 4527.555029040989
+    }
+  ],
+  "seconds": 11.278871708999759,
+  "spec_version": "SPEC_04 1.0.0",
+  "traces": 21
+}
