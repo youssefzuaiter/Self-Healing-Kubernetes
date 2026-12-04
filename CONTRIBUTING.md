@@ -62,9 +62,9 @@ It takes about 9 minutes on an Apple M2, and exit code 0 means every mutant was 
 python tools/mutation_check.py
 ```
 
-If you changed `rl/`, also run the Stage 2 tests (see below) and the Stage 2A mutation
-check. It takes about 15 minutes on an Apple M2 with 4 parallel jobs, and exit code 0 means
-all 44 mutants were caught.
+If you changed `rl/`, also run the Stage 2 tests (see below) and the Stage 2 mutation
+check. It takes about 40 minutes on an Apple M2 with 4 parallel jobs, and exit code 0 means
+all 54 mutants were caught.
 
 ```bash
 python -B rl/mutation_check.py

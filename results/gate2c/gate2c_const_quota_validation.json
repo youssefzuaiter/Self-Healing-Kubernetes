@@ -1,0 +1,2717 @@
+{
+  "check": "CONST-QUOTA (RL-33), validation suite",
+  "generated": "2026-12-02T16:55:39+0300",
+  "per_model": [
+    {
+      "model_id": "m1_mlp_w1",
+      "role": "last_finite",
+      "seeds": 5,
+      "seeds_matching_on_every_episode": 0,
+      "variant": "gamma_1"
+    },
+    {
+      "model_id": "m1_mlp_w1",
+      "role": "selected",
+      "seeds": 5,
+      "seeds_matching_on_every_episode": 0,
+      "variant": "gamma_1"
+    },
+    {
+      "model_id": "m1_mlp_w1",
+      "role": "last_finite",
+      "seeds": 10,
+      "seeds_matching_on_every_episode": 0,
+      "variant": "primary"
+    },
+    {
+      "model_id": "m1_mlp_w1",
+      "role": "selected",
+      "seeds": 10,
+      "seeds_matching_on_every_episode": 0,
+      "variant": "primary"
+    },
+    {
+      "model_id": "m2_mlp_w8",
+      "role": "last_finite",
+      "seeds": 5,
+      "seeds_matching_on_every_episode": 0,
+      "variant": "gamma_1"
+    },
+    {
+      "model_id": "m2_mlp_w8",
+      "role": "selected",
+      "seeds": 5,
+      "seeds_matching_on_every_episode": 0,
+      "variant": "gamma_1"
+    },
+    {
+      "model_id": "m2_mlp_w8",
+      "role": "last_finite",
+      "seeds": 10,
+      "seeds_matching_on_every_episode": 0,
+      "variant": "primary"
+    },
+    {
+      "model_id": "m2_mlp_w8",
+      "role": "selected",
+      "seeds": 10,
+      "seeds_matching_on_every_episode": 0,
+      "variant": "primary"
+    },
+    {
+      "model_id": "m3_gatv2_w8_complete",
+      "role": "last_finite",
+      "seeds": 10,
+      "seeds_matching_on_every_episode": 0,
+      "variant": "primary"
+    },
+    {
+      "model_id": "m3_gatv2_w8_complete",
+      "role": "selected",
+      "seeds": 10,
+      "seeds_matching_on_every_episode": 0,
+      "variant": "primary"
+    },
+    {
+      "model_id": "m3_gatv2_w8_selfloop",
+      "role": "last_finite",
+      "seeds": 5,
+      "seeds_matching_on_every_episode": 0,
+      "variant": "gamma_1"
+    },
+    {
+      "model_id": "m3_gatv2_w8_selfloop",
+      "role": "selected",
+      "seeds": 5,
+      "seeds_matching_on_every_episode": 0,
+      "variant": "gamma_1"
+    },
+    {
+      "model_id": "m3_gatv2_w8_selfloop",
+      "role": "last_finite",
+      "seeds": 10,
+      "seeds_matching_on_every_episode": 0,
+      "variant": "primary"
+    },
+    {
+      "model_id": "m3_gatv2_w8_selfloop",
+      "role": "selected",
+      "seeds": 10,
+      "seeds_matching_on_every_episode": 0,
+      "variant": "primary"
+    },
+    {
+      "model_id": "m3_gatv2_w8",
+      "role": "last_finite",
+      "seeds": 5,
+      "seeds_matching_on_every_episode": 0,
+      "variant": "gamma_1"
+    },
+    {
+      "model_id": "m3_gatv2_w8",
+      "role": "selected",
+      "seeds": 5,
+      "seeds_matching_on_every_episode": 0,
+      "variant": "gamma_1"
+    },
+    {
+      "model_id": "m3_gatv2_w8",
+      "role": "last_finite",
+      "seeds": 10,
+      "seeds_matching_on_every_episode": 0,
+      "variant": "primary"
+    },
+    {
+      "model_id": "m3_gatv2_w8",
+      "role": "selected",
+      "seeds": 10,
+      "seeds_matching_on_every_episode": 0,
+      "variant": "primary"
+    },
+    {
+      "model_id": "m3_gatv2_w8",
+      "role": "last_finite",
+      "seeds": 10,
+      "seeds_matching_on_every_episode": 0,
+      "variant": "trunc_boot"
+    },
+    {
+      "model_id": "m3_gatv2_w8",
+      "role": "selected",
+      "seeds": 10,
+      "seeds_matching_on_every_episode": 0,
+      "variant": "trunc_boot"
+    },
+    {
+      "model_id": "m4_gatv2_gru",
+      "role": "last_finite",
+      "seeds": 5,
+      "seeds_matching_on_every_episode": 0,
+      "variant": "gamma_1"
+    },
+    {
+      "model_id": "m4_gatv2_gru",
+      "role": "selected",
+      "seeds": 5,
+      "seeds_matching_on_every_episode": 0,
+      "variant": "gamma_1"
+    },
+    {
+      "model_id": "m4_gatv2_gru",
+      "role": "last_finite",
+      "seeds": 10,
+      "seeds_matching_on_every_episode": 0,
+      "variant": "primary"
+    },
+    {
+      "model_id": "m4_gatv2_gru",
+      "role": "selected",
+      "seeds": 10,
+      "seeds_matching_on_every_episode": 0,
+      "variant": "primary"
+    },
+    {
+      "model_id": "m4_gatv2_gru",
+      "role": "last_finite",
+      "seeds": 10,
+      "seeds_matching_on_every_episode": 0,
+      "variant": "trunc_boot"
+    },
+    {
+      "model_id": "m4_gatv2_gru",
+      "role": "selected",
+      "seeds": 10,
+      "seeds_matching_on_every_episode": 0,
+      "variant": "trunc_boot"
+    }
+  ],
+  "reference": {
+    "episodes": 21,
+    "matching_episodes": 21,
+    "valid_episodes": 21,
+    "validation_score": -0.2631164871082077
+  },
+  "runs": [
+    {
+      "last_finite": {
+        "checkpoint_sha256": "bcb65ab1d55d3aaa2600894a6c94862435072e3d3581d6b593584023665fadb3",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2841628348786969
+      },
+      "model_id": "m4_gatv2_gru",
+      "run": "rl_m4_gatv2_gru_s10000_H1",
+      "selected": {
+        "checkpoint_sha256": "bcb65ab1d55d3aaa2600894a6c94862435072e3d3581d6b593584023665fadb3",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2841628348786969
+      },
+      "training_seed": 10000,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "d462a2d7ef1b80cd024308c8d39ee07b884a3daa6d004c6a7769dbe3ef25c859",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.25060142258829743
+      },
+      "model_id": "m4_gatv2_gru",
+      "run": "rl_m4_gatv2_gru_s10001_H1",
+      "selected": {
+        "checkpoint_sha256": "583f069bcc88c6c6abbd50a86b17c36d3a5e6b0a7966eebb412246b87dbcd5a1",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.31640782061585676
+      },
+      "training_seed": 10001,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "b4d147701caf81e7c079def1eb0e3695f0c541d789f41df24acb6d2afeafd383",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.26206012249782973
+      },
+      "model_id": "m4_gatv2_gru",
+      "run": "rl_m4_gatv2_gru_s10002_H1",
+      "selected": {
+        "checkpoint_sha256": "dbd3ffce4796e61a93027264cada199619d9a2cd8777d0df91d87cd76d373922",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.28966468645448595
+      },
+      "training_seed": 10002,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "ab30281e8b73bb5cb8268a8c3e83312bdaa74ea44826c052cca3f675ba77f128",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2571053323707199
+      },
+      "model_id": "m4_gatv2_gru",
+      "run": "rl_m4_gatv2_gru_s10003_H1",
+      "selected": {
+        "checkpoint_sha256": "6c8cb0a9e6598c997d24f6cc87628e1e3e2ef46b372c076bc099b6e8a6f34d03",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.26629136333743597
+      },
+      "training_seed": 10003,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "984c8ab3c309a5b70192199551d0a1b9479953e945e9ed41f9de5a7cd684d94c",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 5,
+        "valid_episodes": 21,
+        "validation_score": -0.2956408312905059
+      },
+      "model_id": "m4_gatv2_gru",
+      "run": "rl_m4_gatv2_gru_s10004_H1",
+      "selected": {
+        "checkpoint_sha256": "1925108ea69998b4b751c47aec50b4ec1bb7b35d126593a0208cc316cbc4c220",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.3073610203725006
+      },
+      "training_seed": 10004,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "c389523d454402dbf5aa27c431fafab577483c9921207458d8c51fa2532b5906",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.3287517609863956
+      },
+      "model_id": "m4_gatv2_gru",
+      "run": "rl_m4_gatv2_gru_s10005_H1",
+      "selected": {
+        "checkpoint_sha256": "c389523d454402dbf5aa27c431fafab577483c9921207458d8c51fa2532b5906",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.3287517609863956
+      },
+      "training_seed": 10005,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "1d6daca2f2d252979eef4453e459da13cf1ddd7c7cabb00218ebb7dd48610ddd",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2520423901507374
+      },
+      "model_id": "m4_gatv2_gru",
+      "run": "rl_m4_gatv2_gru_s10006_H1",
+      "selected": {
+        "checkpoint_sha256": "6cceaa516277f2f97bbe7ac9e7233083bd6844d3051754f01112e8c946216fd6",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2748201053127888
+      },
+      "training_seed": 10006,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "c166a5a068348824511daafddb8dd13eedca4f25788fb16c0e1f2d9a268dbee7",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": 0.0
+      },
+      "model_id": "m4_gatv2_gru",
+      "run": "rl_m4_gatv2_gru_s10007_H1",
+      "selected": {
+        "checkpoint_sha256": "82321d2c9f8bb9d9bc9135e0d6d4540dea49f0ee6896fa87ebca4f05f0b09770",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.27071194725573683
+      },
+      "training_seed": 10007,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "5275be00e9ca9432dc9ab51cd3d3d4dce17affcc271a8ea4e79134f0df79f059",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.007370150644670509
+      },
+      "model_id": "m4_gatv2_gru",
+      "run": "rl_m4_gatv2_gru_s10008_H1",
+      "selected": {
+        "checkpoint_sha256": "f3f6633287d2630a62c40815c8b55491ffffe147de8683a1aea22c9165870bdc",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2758540195246989
+      },
+      "training_seed": 10008,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "219eb47ce7c72a7fe4d3e3605492e67b36b4c4d920b95ba3e6ee69b161d5e54c",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2742588359072573
+      },
+      "model_id": "m4_gatv2_gru",
+      "run": "rl_m4_gatv2_gru_s10009_H1",
+      "selected": {
+        "checkpoint_sha256": "0ffd1269deca1c5e4fe56a83a3811a7cd8abd05637eaac2b2d5ceb7facd4a22a",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.32129960520240114
+      },
+      "training_seed": 10009,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "035b74c0b7a0b4e8b4e2255001e20ef0cf1f5fcbdd349b5509f7808ec70812ef",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.26392484709181957
+      },
+      "model_id": "m3_gatv2_w8",
+      "run": "rl_m3_gatv2_w8_s10000_H8",
+      "selected": {
+        "checkpoint_sha256": "da62bf8f491874fa6095f045aba974946c8cad853167489102557f0ad7905520",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.27140842485354927
+      },
+      "training_seed": 10000,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "9b09edf188c924fe406fa6345ce792ab88db90ea011f216583727ac59b4beb84",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2619860891263769
+      },
+      "model_id": "m3_gatv2_w8",
+      "run": "rl_m3_gatv2_w8_s10001_H8",
+      "selected": {
+        "checkpoint_sha256": "bb0e4de424e96b9749be56714bdbd756900ef8ca70f9d81bc82c838c378dc2c0",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.3245743954716742
+      },
+      "training_seed": 10001,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "2e09062c237442b859c486b8633190e88e4a68addceccbcc67002f05efbc161a",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2634934177190873
+      },
+      "model_id": "m3_gatv2_w8",
+      "run": "rl_m3_gatv2_w8_s10002_H8",
+      "selected": {
+        "checkpoint_sha256": "68529fe369f6a8be8536bd8184699f09bf5d18e12857a5e632c078ddf7242588",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.26731024887999444
+      },
+      "training_seed": 10002,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "c9f734738017bb6bcc976b0196dcc27bdb24a6411036f53efbffa950c4874140",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.21050213763564884
+      },
+      "model_id": "m3_gatv2_w8",
+      "run": "rl_m3_gatv2_w8_s10003_H8",
+      "selected": {
+        "checkpoint_sha256": "999f69d5bf9f0e4a08a9a45663ca599fe5c24fc3a34c6681a8f6f29021eca4dc",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.267862910073702
+      },
+      "training_seed": 10003,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "6d056461454f8aef1b6e23a95295da21c2fb1ba1b6adcc641c5fb3ad5d395455",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2596163027588573
+      },
+      "model_id": "m3_gatv2_w8",
+      "run": "rl_m3_gatv2_w8_s10004_H8",
+      "selected": {
+        "checkpoint_sha256": "ef583a2b596a7b5fc14ef1c66b8e34e9736b162a97d4d7602aaa8589a0bf394f",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2656671725364281
+      },
+      "training_seed": 10004,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "a7067c01deb9190af9ba5f8d1b5ae546b4227f8ef9558bbf34d54f86f291d5f7",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.25483631995201994
+      },
+      "model_id": "m3_gatv2_w8",
+      "run": "rl_m3_gatv2_w8_s10005_H8",
+      "selected": {
+        "checkpoint_sha256": "f62fde469c9d62f9cad0f537bb9fda9612d0c28a632c23d1821c96ff5c9bb5b8",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.27973311335235373
+      },
+      "training_seed": 10005,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "f70a8d63d5d7db3e18bd28f845dc103ce658337c974ac1abb7b74a0ec4ce42a4",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.26360963826466083
+      },
+      "model_id": "m3_gatv2_w8",
+      "run": "rl_m3_gatv2_w8_s10006_H8",
+      "selected": {
+        "checkpoint_sha256": "b556969658acaa3092dd1b18ca9b682a072001337c783e1eed34ba35089f95f9",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2652170740382608
+      },
+      "training_seed": 10006,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "21038126980761e4f5f7648a2f74e9b928f88434511c4ea95625913ba1a37d9f",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.1441722714291286
+      },
+      "model_id": "m3_gatv2_w8",
+      "run": "rl_m3_gatv2_w8_s10007_H8",
+      "selected": {
+        "checkpoint_sha256": "afa93cd3d4625fecfa532e97c7dd78f4a287f94528aaac302d5950649750ddda",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.26612326179508383
+      },
+      "training_seed": 10007,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "e297f0909f66cdd37c5012148b24a2f22ac98892183c4a5886d277a8c849ee5b",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2666018367175522
+      },
+      "model_id": "m3_gatv2_w8",
+      "run": "rl_m3_gatv2_w8_s10008_H8",
+      "selected": {
+        "checkpoint_sha256": "0a5e6a00dca26c89fb9826abce7d907894e5db8dfca2ab117e580b2b3e158ced",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2785480411813862
+      },
+      "training_seed": 10008,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "9e7a30f17590fbf1ff701fd3db29c4c395e93603db744feaecd1ec3889ad2fc2",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.26177418241136896
+      },
+      "model_id": "m3_gatv2_w8",
+      "run": "rl_m3_gatv2_w8_s10009_H8",
+      "selected": {
+        "checkpoint_sha256": "42662196187cf988419909663e46c0014106511fd4391a850651a96a2d9a0b02",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2703468475520453
+      },
+      "training_seed": 10009,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "8bbd9cb1e8fe51192db8befad8288b3b13b4497016b28693087c226786c7a9b9",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2631594603399493
+      },
+      "model_id": "m3_gatv2_w8_complete",
+      "run": "rl_m3_gatv2_w8_complete_s10000_H8",
+      "selected": {
+        "checkpoint_sha256": "c2e0e1dac1ffb043693fe10408e1c641fa63b292f30991f4dd55ca612930f8b4",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.27417531258055367
+      },
+      "training_seed": 10000,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "cadd43ad7153b9b02d9c5662b0cc20c09782d6f2accd28bcd348f50721bcd824",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.07502158505259882
+      },
+      "model_id": "m3_gatv2_w8_complete",
+      "run": "rl_m3_gatv2_w8_complete_s10001_H8",
+      "selected": {
+        "checkpoint_sha256": "2a2b930117d826cd4b26005556a7bda7cd2545ca259f86d504813f82f412eeec",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2939703706505418
+      },
+      "training_seed": 10001,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "b6d3480c99467316c28940e43632bf520a9a28068b5f55ef331d1f82deb3cfae",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.25543512540285745
+      },
+      "model_id": "m3_gatv2_w8_complete",
+      "run": "rl_m3_gatv2_w8_complete_s10002_H8",
+      "selected": {
+        "checkpoint_sha256": "b1096c96967068922f4b36f4cc252a3441ffa6d5822eeb476d3f9401936167ec",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.28489651088122475
+      },
+      "training_seed": 10002,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "aaffa43a1daf1c7ca0f6a2e49f041522dee60b6ff07fa6d30cb17fe9cca6ae24",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.24232293893729093
+      },
+      "model_id": "m3_gatv2_w8_complete",
+      "run": "rl_m3_gatv2_w8_complete_s10003_H8",
+      "selected": {
+        "checkpoint_sha256": "b156ecc0d7992a70c9112f1f00acaa0e7a0d27ac7bec4679d7e2656018159aa3",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2672036610580752
+      },
+      "training_seed": 10003,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "7719b08a443a81178583d585b8ed439284cdb1ad4156a1e5ccb06aafb22a47ab",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2512334487883745
+      },
+      "model_id": "m3_gatv2_w8_complete",
+      "run": "rl_m3_gatv2_w8_complete_s10004_H8",
+      "selected": {
+        "checkpoint_sha256": "76557396b17183eaad173f828b6f2b15367e7794ce642453e2cc77aa680f7768",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 7,
+        "valid_episodes": 21,
+        "validation_score": -0.2794041412812326
+      },
+      "training_seed": 10004,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "f58d8c21c458cfa37a2a074fa7c66e2c30b8a76c6f537822bfda83e4e2a2d93a",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.262708703980781
+      },
+      "model_id": "m3_gatv2_w8_complete",
+      "run": "rl_m3_gatv2_w8_complete_s10005_H8",
+      "selected": {
+        "checkpoint_sha256": "6c2b8c6eb0bd51554d96d7236a92c7f14ac6b0a28335ec25003941b5e8482a55",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.309932936634049
+      },
+      "training_seed": 10005,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "0b08c42daf942efd31771e297ea728c65caae067436886acd099a32e23a28658",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2523941396258195
+      },
+      "model_id": "m3_gatv2_w8_complete",
+      "run": "rl_m3_gatv2_w8_complete_s10006_H8",
+      "selected": {
+        "checkpoint_sha256": "2412286d18a2fb66683477ca9d0b83206aef5ec76812aa6749ae79a6a894c217",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.27008216335392554
+      },
+      "training_seed": 10006,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "0351585aabbd64c81015a8a97009bac650592bb5e79a7c13f186bbe6d449f45b",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.24134405820321514
+      },
+      "model_id": "m3_gatv2_w8_complete",
+      "run": "rl_m3_gatv2_w8_complete_s10007_H8",
+      "selected": {
+        "checkpoint_sha256": "4e81109d3ef7126c483cd7bc7af8f7ba84f210bd6d2457df335be498fe4d2202",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2722249072721293
+      },
+      "training_seed": 10007,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "bbfaaad833a39ed9746d31627df43b05e32b0fc1e82abe18502745e2679a4042",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2716330190801316
+      },
+      "model_id": "m3_gatv2_w8_complete",
+      "run": "rl_m3_gatv2_w8_complete_s10008_H8",
+      "selected": {
+        "checkpoint_sha256": "2ce32bfda1b1ad208b823628f138696d88d5849f1fed4c4ecb243057dc336bf2",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.31000124687165703
+      },
+      "training_seed": 10008,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "7d898a82244be7c41acd4477e35d3ffe31e5640eaea52387be3df8de3aca8483",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.28573949519242514
+      },
+      "model_id": "m3_gatv2_w8_complete",
+      "run": "rl_m3_gatv2_w8_complete_s10009_H8",
+      "selected": {
+        "checkpoint_sha256": "7d898a82244be7c41acd4477e35d3ffe31e5640eaea52387be3df8de3aca8483",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.28573949519242514
+      },
+      "training_seed": 10009,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "2f4e029fa74b3f60894e81717121dc9b0f07a678dff27edf890e43400f803228",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.259715519190147
+      },
+      "model_id": "m3_gatv2_w8_selfloop",
+      "run": "rl_m3_gatv2_w8_selfloop_s10000_H4",
+      "selected": {
+        "checkpoint_sha256": "58e89a414bdc5b92d41f9249d9bfa8292f28c13a21b67f67b49c9f41d7d6e246",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.3454256582686208
+      },
+      "training_seed": 10000,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "9579a37cd7ae3e35cb546c69cf3b145ce059c1524e6e8a893b8707419379b6dd",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2454269498478284
+      },
+      "model_id": "m3_gatv2_w8_selfloop",
+      "run": "rl_m3_gatv2_w8_selfloop_s10001_H4",
+      "selected": {
+        "checkpoint_sha256": "db916b4f4fff8301b25bb8db138b46f60029086d5055106447f4398053420e69",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.3203329301863423
+      },
+      "training_seed": 10001,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "978b8f6b102b6863d5e27353bbfd4fb9d38891b1c041a6f13832221492d18130",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.26843119965694967
+      },
+      "model_id": "m3_gatv2_w8_selfloop",
+      "run": "rl_m3_gatv2_w8_selfloop_s10002_H4",
+      "selected": {
+        "checkpoint_sha256": "978b8f6b102b6863d5e27353bbfd4fb9d38891b1c041a6f13832221492d18130",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.26843119965694967
+      },
+      "training_seed": 10002,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "8bd496f26ed7054a2002b02088eab8453972dcd2d49596014954a4174aacc5c5",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.25787756175483456
+      },
+      "model_id": "m3_gatv2_w8_selfloop",
+      "run": "rl_m3_gatv2_w8_selfloop_s10003_H4",
+      "selected": {
+        "checkpoint_sha256": "8a79ccc034fae19a0a84f912bab38c0d53979fb960958afb7c60059dcff9e7ef",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2734548586417861
+      },
+      "training_seed": 10003,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "268089f712724c8f5f53116971117f5cb84d227a10621f9b93237d76c42bdcc2",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.26289130867001925
+      },
+      "model_id": "m3_gatv2_w8_selfloop",
+      "run": "rl_m3_gatv2_w8_selfloop_s10004_H4",
+      "selected": {
+        "checkpoint_sha256": "7df05ec6180e14068a24844a2fea2cf7bf8e3e904c3800820a26dfbfbe812506",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.31805363854950613
+      },
+      "training_seed": 10004,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "f7d9506d917bee97dc3e8d64e13c417ab9778a60a24721ec4436b90b2c3ec1fb",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.20574334263033917
+      },
+      "model_id": "m3_gatv2_w8_selfloop",
+      "run": "rl_m3_gatv2_w8_selfloop_s10005_H4",
+      "selected": {
+        "checkpoint_sha256": "657f964b756674afbc32cd68d6d332972016203cdf62e87dea9ad5ed7c3475b0",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.3333430718929206
+      },
+      "training_seed": 10005,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "95488e09458d4d198149a726633e0531c7cdafa1fd1575ecd3636a8953f88e52",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.261221741353726
+      },
+      "model_id": "m3_gatv2_w8_selfloop",
+      "run": "rl_m3_gatv2_w8_selfloop_s10006_H4",
+      "selected": {
+        "checkpoint_sha256": "ec27fb2cfd4041a036e7fe8cec1c42fe77c1e25cd773dae4e0c62014ccea5959",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2641286167786608
+      },
+      "training_seed": 10006,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "bb191ad207e490c8281f618f3ff5b4fc15db09af989faffe2b0474c62e75e515",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.24866019759931132
+      },
+      "model_id": "m3_gatv2_w8_selfloop",
+      "run": "rl_m3_gatv2_w8_selfloop_s10007_H4",
+      "selected": {
+        "checkpoint_sha256": "49ce4c23f1ee03eac639e056ed73891e9ca2fabbcac3ca655394e73b996c6b6b",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2696680133046702
+      },
+      "training_seed": 10007,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "2a8555754f60a39ea4ef333489ed07b81a14147a1fa08e0db54ed56d0948bc72",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.28843192259620876
+      },
+      "model_id": "m3_gatv2_w8_selfloop",
+      "run": "rl_m3_gatv2_w8_selfloop_s10008_H4",
+      "selected": {
+        "checkpoint_sha256": "e38ea77a653d58f95fd3e18bacd24cd53e6870d058ed9d31ecfc613d6db4e347",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.33129844235242495
+      },
+      "training_seed": 10008,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "4c46e18c4d766ce243bfe9bd139b8611f367311371a6af54f49ff02d82419aa5",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": 0.0035912629514254215
+      },
+      "model_id": "m3_gatv2_w8_selfloop",
+      "run": "rl_m3_gatv2_w8_selfloop_s10009_H4",
+      "selected": {
+        "checkpoint_sha256": "f35e703753f6ba9947ca2b3f62d6419fc6931e99dbdac75db6cd3acea8cfa968",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.313733833717794
+      },
+      "training_seed": 10009,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "38435eac51144fd94e133f228cde5741caf62fb9422fe267bd60c018e7c28c9f",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 1,
+        "valid_episodes": 21,
+        "validation_score": -0.2597522728364121
+      },
+      "model_id": "m1_mlp_w1",
+      "run": "rl_m1_mlp_w1_s10000_H7",
+      "selected": {
+        "checkpoint_sha256": "523f95b4f1e0f6b448f557b8882a9b788f7b7b30cdd27ff552918a3e1959b162",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.267604321378177
+      },
+      "training_seed": 10000,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "2391c4d20da98cdfc72d9645150abf0e52ded9828801c7a70a8f6727ea7e7986",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2550949426859634
+      },
+      "model_id": "m1_mlp_w1",
+      "run": "rl_m1_mlp_w1_s10001_H7",
+      "selected": {
+        "checkpoint_sha256": "5d8d28000ac059e1c81412e17802bc46235db2bc20e70b701ad3069cc315c4f5",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2607457093147546
+      },
+      "training_seed": 10001,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "4c8cc2df46d3309bfa77e89a002069fb3b2e1c046212d5bb945b27a8600a9333",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.24682355216871224
+      },
+      "model_id": "m1_mlp_w1",
+      "run": "rl_m1_mlp_w1_s10002_H7",
+      "selected": {
+        "checkpoint_sha256": "4c2c97c3c3355827b0eba549fbfca36b782677e00e3d3dc6ef1497a4703819b0",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2730456605668603
+      },
+      "training_seed": 10002,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "7bf52f85d7e31e2e0b93343d7c43ab049b1d912dc9da385b5efa7b67d5d97372",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.25875060137022515
+      },
+      "model_id": "m1_mlp_w1",
+      "run": "rl_m1_mlp_w1_s10003_H7",
+      "selected": {
+        "checkpoint_sha256": "6ebca191bfdd107467a15c73bc1ebea92805f12830ba5fc834c98b2e74edcf66",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.27598361706043234
+      },
+      "training_seed": 10003,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "699acc6e87688537a850483b64ff85ef8bc173406c8c6bc5aac203a656310539",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2655755358367075
+      },
+      "model_id": "m1_mlp_w1",
+      "run": "rl_m1_mlp_w1_s10004_H7",
+      "selected": {
+        "checkpoint_sha256": "9f4688ebf44a1f8e0df3d8131754e1335fcc982ac201941b2c07efda858e7e05",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.26672464575516
+      },
+      "training_seed": 10004,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "8a4fcdf1990a112efa55c7f5370d81f315b98726fd2ce13581efb6441b93b0c7",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.23248999259296022
+      },
+      "model_id": "m1_mlp_w1",
+      "run": "rl_m1_mlp_w1_s10005_H7",
+      "selected": {
+        "checkpoint_sha256": "b69ba1b6dfdbba694892c1117493453b345163475ae8e70069f844444028eb91",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.26966619774662093
+      },
+      "training_seed": 10005,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "51fe5743e83fec6a5bb2dedb83281abdda03dae2be4409fe584ea172872222ef",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.1897693823141545
+      },
+      "model_id": "m1_mlp_w1",
+      "run": "rl_m1_mlp_w1_s10006_H7",
+      "selected": {
+        "checkpoint_sha256": "540e151b589e2211690ce3a944dc209d1854c97311498d507ee12ac24243063c",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2572293260908137
+      },
+      "training_seed": 10006,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "c669eeb087b4384abf31a3c5093205cea410e48e7b2ecb761198ec5991b1473e",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.25835487355372255
+      },
+      "model_id": "m1_mlp_w1",
+      "run": "rl_m1_mlp_w1_s10007_H7",
+      "selected": {
+        "checkpoint_sha256": "0d39653d2b4213204cab2464303778541c41fbf30f744c73f1bfabc4649ef8c9",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2636040755612831
+      },
+      "training_seed": 10007,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "66d420d44677c8b6b863afa2d14695bea533e5c3e5091e3f1fed9432daaa50cf",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2623291624034143
+      },
+      "model_id": "m1_mlp_w1",
+      "run": "rl_m1_mlp_w1_s10008_H7",
+      "selected": {
+        "checkpoint_sha256": "beeb1c9729ae64e5ad6fe2b5f5ec5a4a271813e84d43e7f56d924c15d173182b",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2658381347375219
+      },
+      "training_seed": 10008,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "a8adb0847ad4eda65579badacccd41433d39fb935e89c7890244d23d50a78f01",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.24531479096026237
+      },
+      "model_id": "m1_mlp_w1",
+      "run": "rl_m1_mlp_w1_s10009_H7",
+      "selected": {
+        "checkpoint_sha256": "bc732d17869013aa854e78f9c5bd96bf8662f3d4e2cd07c3455a97594924573d",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2601104758299613
+      },
+      "training_seed": 10009,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "c4f3469a729fde1b4b227641db2a0bd82e975ba68c3ed43e9ef588edc68cbb8d",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.06557156209428963
+      },
+      "model_id": "m2_mlp_w8",
+      "run": "rl_m2_mlp_w8_s10000_H6",
+      "selected": {
+        "checkpoint_sha256": "8641736602b0948e6e32e0323f247e10a91ee498f26a41a360da4ecec348a3a4",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.25038300446016165
+      },
+      "training_seed": 10000,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "269f6f468e1ea3470585fe4dca887e9a5034d92950253216f307c1539f7ca7ba",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2309617592261666
+      },
+      "model_id": "m2_mlp_w8",
+      "run": "rl_m2_mlp_w8_s10001_H6",
+      "selected": {
+        "checkpoint_sha256": "5374e2f998e3286bad8ee88e64b3bb604f2c022f42792b6197ef7ca6b12e992b",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.25960197105338184
+      },
+      "training_seed": 10001,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "9eed3d93ef7461527339be730420bdab5f37589ec42894746f16eb76f572463a",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.24554548904809131
+      },
+      "model_id": "m2_mlp_w8",
+      "run": "rl_m2_mlp_w8_s10002_H6",
+      "selected": {
+        "checkpoint_sha256": "6deb0b7dc0833d379d05012b87c19d8f08b7c31965823ee65255b09fb7856d60",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.25949256542479815
+      },
+      "training_seed": 10002,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "6a2528612d29b416e5cd4ee9f2bd27214788cef8dae695047ecf74c7d3619ea4",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.16175366057495466
+      },
+      "model_id": "m2_mlp_w8",
+      "run": "rl_m2_mlp_w8_s10003_H6",
+      "selected": {
+        "checkpoint_sha256": "4ad651a123ba6cad9b3cadaa0fa8356708570df7607bfd4df9e6b103e385779a",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.16204142768771942
+      },
+      "training_seed": 10003,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "928bbcc1f068f5dc689167b535fa7582ff484235cbf05fa0b22b54041f7a03cf",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.25539781613312723
+      },
+      "model_id": "m2_mlp_w8",
+      "run": "rl_m2_mlp_w8_s10004_H6",
+      "selected": {
+        "checkpoint_sha256": "548e65bc9367198fac5bfcbf62ef545955d0b1d01ae7766354607450db206170",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2646373264121999
+      },
+      "training_seed": 10004,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "af7a71cd48b0ce3dd37715801157ab10cee85ec652aa7271a099b4f525d77546",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.22444769152350086
+      },
+      "model_id": "m2_mlp_w8",
+      "run": "rl_m2_mlp_w8_s10005_H6",
+      "selected": {
+        "checkpoint_sha256": "d810499b936514c6ef4a2674a0294b59452234c6fece744bf3224be46f616825",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.25566073457176075
+      },
+      "training_seed": 10005,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "6cf49e7f469ea6a15e617eebb34ad0a0ca9d74b67abc157dbd3e1cee189a19bd",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.17117460318694966
+      },
+      "model_id": "m2_mlp_w8",
+      "run": "rl_m2_mlp_w8_s10006_H6",
+      "selected": {
+        "checkpoint_sha256": "6cf49e7f469ea6a15e617eebb34ad0a0ca9d74b67abc157dbd3e1cee189a19bd",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.17117460318694966
+      },
+      "training_seed": 10006,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "2e10f84dc02c79ee6bd25009b5d79d36b9be0553489e95949991de5595c7771f",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.257299086445837
+      },
+      "model_id": "m2_mlp_w8",
+      "run": "rl_m2_mlp_w8_s10007_H6",
+      "selected": {
+        "checkpoint_sha256": "2b84466e8aac8caaee74ff0101eaadbf6aad164c10b905e050c859881acd59ed",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.26644042497426135
+      },
+      "training_seed": 10007,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "77a7a85435c2a40521d60628b5d6451ceb716d3a6e593480c3c706346f39afde",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.10201285822691193
+      },
+      "model_id": "m2_mlp_w8",
+      "run": "rl_m2_mlp_w8_s10008_H6",
+      "selected": {
+        "checkpoint_sha256": "9f585e081fdd8824d4df90699bc6fc348e07011063be57bd46c36f0fe0c0698a",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2531796695919372
+      },
+      "training_seed": 10008,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "c1494e4e10a3725cd74e29d182af679c1388004ee5f68d17858112ac99d03858",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.24234327663688265
+      },
+      "model_id": "m2_mlp_w8",
+      "run": "rl_m2_mlp_w8_s10009_H6",
+      "selected": {
+        "checkpoint_sha256": "13c4280d20e3a7d84e1f556ac91efb318a2880f0217e59a79ca971bed5de61f1",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.264428005384612
+      },
+      "training_seed": 10009,
+      "variant": "primary"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "49d079fbe2d673c8545d8d13177f06eb3d47be5127ec5a0f42e5a331bd0a6b89",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2545491832791
+      },
+      "model_id": "m4_gatv2_gru",
+      "run": "rl_m4_gatv2_gru_s10000_H1_tb",
+      "selected": {
+        "checkpoint_sha256": "7ed3e95fdb0e71ac3d06134a44325b9b11185c6d95b0968866015b090e80191f",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2870743620179451
+      },
+      "training_seed": 10000,
+      "variant": "trunc_boot"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "c90acc31769b6ec6df4253c9767181c63dc54e251215cfcc7c17471e0550046d",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2705920243943205
+      },
+      "model_id": "m4_gatv2_gru",
+      "run": "rl_m4_gatv2_gru_s10001_H1_tb",
+      "selected": {
+        "checkpoint_sha256": "5c5918dac65001ea690189bfea67a2fc810254ad05e5b3a464d1b2922fb3a0a5",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.28334141987439576
+      },
+      "training_seed": 10001,
+      "variant": "trunc_boot"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "3d6283feacc8a2e04ea3cb830641b70b393121817f707c528aa7ee6186cfdfc3",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 11,
+        "valid_episodes": 21,
+        "validation_score": -0.2618635979697602
+      },
+      "model_id": "m4_gatv2_gru",
+      "run": "rl_m4_gatv2_gru_s10002_H1_tb",
+      "selected": {
+        "checkpoint_sha256": "539010bd2182422f0d5595635b77736ab05b8a1bed69ed5c2b75369909b40d47",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2925508452402924
+      },
+      "training_seed": 10002,
+      "variant": "trunc_boot"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "2b4383a6faca1473cf161412bc087b82934d78ee624e3d309273e5b5e33a0460",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.16575292085812734
+      },
+      "model_id": "m4_gatv2_gru",
+      "run": "rl_m4_gatv2_gru_s10003_H1_tb",
+      "selected": {
+        "checkpoint_sha256": "5503e275366b443a8f55c7931988578a02ed2e64d6a279075c3142b99f9e0ff9",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 14,
+        "valid_episodes": 21,
+        "validation_score": -0.27076634964231844
+      },
+      "training_seed": 10003,
+      "variant": "trunc_boot"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "b184e87e5bf4da42b0af4a96e50166f3379b5677d7bce02b6fdaaa76c3a1b23b",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 2,
+        "valid_episodes": 21,
+        "validation_score": -0.24410965960537065
+      },
+      "model_id": "m4_gatv2_gru",
+      "run": "rl_m4_gatv2_gru_s10004_H1_tb",
+      "selected": {
+        "checkpoint_sha256": "bd23fdaa7b54827ac9696082eb6058a12ded1228b7449858703b8e1628639aa3",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.26642555996031864
+      },
+      "training_seed": 10004,
+      "variant": "trunc_boot"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "08be1c2d14266fa7610d2bb87b27034c6ae0cf33d1117694e93030fafccf6921",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.24200003707823892
+      },
+      "model_id": "m4_gatv2_gru",
+      "run": "rl_m4_gatv2_gru_s10005_H1_tb",
+      "selected": {
+        "checkpoint_sha256": "aea6479a1e109206187f914828e3247cb17df98a6024ccff1ca2321ec0b7dc4c",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.33487639851016887
+      },
+      "training_seed": 10005,
+      "variant": "trunc_boot"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "8d42f9e29637bc8d8ce7c7b50487226171657ef82b0ac1ff8e456444af62c0fe",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.26058975728832784
+      },
+      "model_id": "m4_gatv2_gru",
+      "run": "rl_m4_gatv2_gru_s10006_H1_tb",
+      "selected": {
+        "checkpoint_sha256": "1ca3b84f30785ccdb722f55774ece6185e474c56b370f99b75fbe985aa5ae436",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 9,
+        "valid_episodes": 21,
+        "validation_score": -0.26478767169110967
+      },
+      "training_seed": 10006,
+      "variant": "trunc_boot"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "55892ee81c4150e4d998a8cb5f4a5d0d39f6afcfef9c837a9cefe0f4fcd951ea",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.26283615811605465
+      },
+      "model_id": "m4_gatv2_gru",
+      "run": "rl_m4_gatv2_gru_s10007_H1_tb",
+      "selected": {
+        "checkpoint_sha256": "a6f9e9c8492615ed9130069b02181a780aaa3e7903d4ad91dac9e57b87cdc0b4",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2635460161618773
+      },
+      "training_seed": 10007,
+      "variant": "trunc_boot"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "ccc839b5105b68c42dbd2aefbe106a85f27c07ce9784db9f37bb05cc0a7ba9fc",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.00015200217726088694
+      },
+      "model_id": "m4_gatv2_gru",
+      "run": "rl_m4_gatv2_gru_s10008_H1_tb",
+      "selected": {
+        "checkpoint_sha256": "d2fedf3d26973a0eab2e052fe9cc6c57ea5939879acf4bccd4b45046f107c355",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.29455174366558917
+      },
+      "training_seed": 10008,
+      "variant": "trunc_boot"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "7eb7cbf830d50e201c1b0a31f624d39f6b4ed4da6391c29f605372e8a3a44a35",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2605787939226011
+      },
+      "model_id": "m4_gatv2_gru",
+      "run": "rl_m4_gatv2_gru_s10009_H1_tb",
+      "selected": {
+        "checkpoint_sha256": "131687e2e6fe07b3ea4ff5f2dcf44d590ce5267be39de12d98cf456203ec7ea1",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2645313815931899
+      },
+      "training_seed": 10009,
+      "variant": "trunc_boot"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "8e7942d7acd107c2b1572529b28b0cc41dc6f04ed53b0c012a4988a25c188c8e",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.3215113341288132
+      },
+      "model_id": "m3_gatv2_w8",
+      "run": "rl_m3_gatv2_w8_s10000_H8_tb",
+      "selected": {
+        "checkpoint_sha256": "8e7942d7acd107c2b1572529b28b0cc41dc6f04ed53b0c012a4988a25c188c8e",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.3215113341288132
+      },
+      "training_seed": 10000,
+      "variant": "trunc_boot"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "cdae306a4de90d9ff95b58da46417f5be99904b7a9d19e056951113910197523",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2640231743871211
+      },
+      "model_id": "m3_gatv2_w8",
+      "run": "rl_m3_gatv2_w8_s10001_H8_tb",
+      "selected": {
+        "checkpoint_sha256": "7d3ec871daa2f385a1d965a00bc81af32e43f79f7ade9ef87c920331c5a7ba43",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.326676691210393
+      },
+      "training_seed": 10001,
+      "variant": "trunc_boot"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "e2be2da99687d64afd0992e98b980a809f46f6f3835beaac7383641ef6df47cd",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 9,
+        "valid_episodes": 21,
+        "validation_score": -0.25835039307454793
+      },
+      "model_id": "m3_gatv2_w8",
+      "run": "rl_m3_gatv2_w8_s10002_H8_tb",
+      "selected": {
+        "checkpoint_sha256": "af443607de3e63d144e86017666095f2d159bf1085fe4b7e703198f922be69b8",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2653689491460428
+      },
+      "training_seed": 10002,
+      "variant": "trunc_boot"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "991e106ef469798e8863df29e1c67ad6bc7cdc82a33f78734583a02b9c90a41f",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.26529371407698854
+      },
+      "model_id": "m3_gatv2_w8",
+      "run": "rl_m3_gatv2_w8_s10003_H8_tb",
+      "selected": {
+        "checkpoint_sha256": "8184e9643e3f8af201f5a30e15b925d09168a0ea9a02883e5d9bbf63f8669330",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.27091648226066883
+      },
+      "training_seed": 10003,
+      "variant": "trunc_boot"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "b7a23649f3b4aa9fded40a397816ce0c5c3badf683165e78ba2d3f67904244e2",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2668011611304128
+      },
+      "model_id": "m3_gatv2_w8",
+      "run": "rl_m3_gatv2_w8_s10004_H8_tb",
+      "selected": {
+        "checkpoint_sha256": "56189e0ecef13a35d6a1df007e6226ccd0adf13998c1dad4b2dbc3ec3978e3eb",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.28650079956990177
+      },
+      "training_seed": 10004,
+      "variant": "trunc_boot"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "85bdf88992dd39ff312ebce75473defd0d24a30ec10dd2cee1f66816b1a4decc",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.24761231923799967
+      },
+      "model_id": "m3_gatv2_w8",
+      "run": "rl_m3_gatv2_w8_s10005_H8_tb",
+      "selected": {
+        "checkpoint_sha256": "98af426d00e91857e3aae8883a7fc78e5adf731edb09ad6754843d3ec4002dd3",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.26851520056557227
+      },
+      "training_seed": 10005,
+      "variant": "trunc_boot"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "d0c1856224f48613ac0258924af328a6a5d5fc1743370fb1adcbd90e33ddc3a6",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.23759481002172173
+      },
+      "model_id": "m3_gatv2_w8",
+      "run": "rl_m3_gatv2_w8_s10006_H8_tb",
+      "selected": {
+        "checkpoint_sha256": "2500909120567a5cc3bdf19f1a8ab2c5e7178e35bcca0a37792bf273e046a58e",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2707639719666236
+      },
+      "training_seed": 10006,
+      "variant": "trunc_boot"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "fa5454fb79f976e82fafeee4fd93377bc3e9397637b129e1bf0eee2d7f8a744c",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2452492180019059
+      },
+      "model_id": "m3_gatv2_w8",
+      "run": "rl_m3_gatv2_w8_s10007_H8_tb",
+      "selected": {
+        "checkpoint_sha256": "6c25c9bf8ddb89fc3aa9458c10d25fa0a8002893e64f95da401fe1fc9fc0068b",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2816859992785334
+      },
+      "training_seed": 10007,
+      "variant": "trunc_boot"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "5be36367ca446ba1656ae73574ad588d2e537d6ee4717cbcff02a9a4400c6ec1",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.16673921524748678
+      },
+      "model_id": "m3_gatv2_w8",
+      "run": "rl_m3_gatv2_w8_s10008_H8_tb",
+      "selected": {
+        "checkpoint_sha256": "13a3ea13a76b9359efb728240acb4c0c1a7a9e5f4a5e418998942ea7d4cdf978",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.29573837722791874
+      },
+      "training_seed": 10008,
+      "variant": "trunc_boot"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "a547a673595b8c51405c1cdac55c9db355f92882c1a9868941addf5005ab4a41",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2596556119860357
+      },
+      "model_id": "m3_gatv2_w8",
+      "run": "rl_m3_gatv2_w8_s10009_H8_tb",
+      "selected": {
+        "checkpoint_sha256": "490ed5533d3593782af324204ae72a19138bb701ff146466d20d4ab26cdb8d4e",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2898207323501262
+      },
+      "training_seed": 10009,
+      "variant": "trunc_boot"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "05a4f63d05db75abe8425d1516db4372465741244762f4ac6f17617cad6727bf",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": 0.40580028128799883
+      },
+      "model_id": "m4_gatv2_gru",
+      "run": "rl_m4_gatv2_gru_s10000_H1_g1",
+      "selected": {
+        "checkpoint_sha256": "5bec4d736ff1cec032c7210b3034bda82445b37a39038195942e53ae2c1f658e",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 8,
+        "valid_episodes": 21,
+        "validation_score": -0.2648434684113782
+      },
+      "training_seed": 10000,
+      "variant": "gamma_1"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "88246fe0635744f08c40ce0c0226c798ca12548e0fd5135de743dc0cc84f15fc",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.16533724581118273
+      },
+      "model_id": "m4_gatv2_gru",
+      "run": "rl_m4_gatv2_gru_s10001_H1_g1",
+      "selected": {
+        "checkpoint_sha256": "ec79f45f8e5caf64c8155144fde0afa957bd2b2d2b6f186bc02914e586529641",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.30262090156278165
+      },
+      "training_seed": 10001,
+      "variant": "gamma_1"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "430b7c80b78b7ce951fa9fab340752157d1a95286e75279b65687545d278e6b9",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.11140453995931773
+      },
+      "model_id": "m4_gatv2_gru",
+      "run": "rl_m4_gatv2_gru_s10002_H1_g1",
+      "selected": {
+        "checkpoint_sha256": "c66d2309026bd03e0d9106496d1bef095497523d7080108f62e9f90ce424b428",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2776466968786712
+      },
+      "training_seed": 10002,
+      "variant": "gamma_1"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "6c07cdfe40febce728c533d1f7b3c394706c547bd9e68e029632f56e64e796bb",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.25822647298618684
+      },
+      "model_id": "m4_gatv2_gru",
+      "run": "rl_m4_gatv2_gru_s10003_H1_g1",
+      "selected": {
+        "checkpoint_sha256": "7b759affa4c7b6172f3c12d41f9d8c1e079b50188cb2df5d2f2d52d503bb8c72",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.26941332236091614
+      },
+      "training_seed": 10003,
+      "variant": "gamma_1"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "04211e9d6289769f8f73a652af85119d67866373b813e49fe30e856e3156f864",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 14,
+        "valid_episodes": 21,
+        "validation_score": -0.2631967362032569
+      },
+      "model_id": "m4_gatv2_gru",
+      "run": "rl_m4_gatv2_gru_s10004_H1_g1",
+      "selected": {
+        "checkpoint_sha256": "9341ff9c59d990ba87e79118673bc317069f7e9aab5bfe311e29e88183960692",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.30064802662926277
+      },
+      "training_seed": 10004,
+      "variant": "gamma_1"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "e8fbc3d70ce06160784a02ccf6b76e18c1d0322b3f85444635e916d1975fa013",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.16380143797038954
+      },
+      "model_id": "m3_gatv2_w8",
+      "run": "rl_m3_gatv2_w8_s10000_H8_g1",
+      "selected": {
+        "checkpoint_sha256": "e8966e3febadf382d904c7ca14f71995a9dad9aa639447e55e74ba88e6562625",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.26751219751525224
+      },
+      "training_seed": 10000,
+      "variant": "gamma_1"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "ab61bcbae1f9e016e4d1b5f7c077513a97240c88b10f59dc14ac4d601a8abf5d",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.10877275861040796
+      },
+      "model_id": "m3_gatv2_w8",
+      "run": "rl_m3_gatv2_w8_s10001_H8_g1",
+      "selected": {
+        "checkpoint_sha256": "d2ae0bdb51da307c219fabec76135654a630511bb20a3842aeff3ae143243a75",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.31696613254323097
+      },
+      "training_seed": 10001,
+      "variant": "gamma_1"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "8523e641a5089392b492a8a18487f1b9be15aafba04440035059787c0d3ca9a0",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.16299373147884855
+      },
+      "model_id": "m3_gatv2_w8",
+      "run": "rl_m3_gatv2_w8_s10002_H8_g1",
+      "selected": {
+        "checkpoint_sha256": "395be491c63937a1309299377c15849dd2827b5a5af8c47e598f379860f263a4",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.26253194219653186
+      },
+      "training_seed": 10002,
+      "variant": "gamma_1"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "8cb33e8adab6ac94d0c5789b9b33bff09b7cc403f7cbba6a249cd0062980efb9",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.1642828821837517
+      },
+      "model_id": "m3_gatv2_w8",
+      "run": "rl_m3_gatv2_w8_s10003_H8_g1",
+      "selected": {
+        "checkpoint_sha256": "ef939db1148a756a7dbc375f0f5879b26c9d9ac0559aadad252781754e8b141c",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2573724974689226
+      },
+      "training_seed": 10003,
+      "variant": "gamma_1"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "2a2cf98d34c6e7a6888dc660aed7fa1285ba97bcc6c797696ddd700f20b6b5ca",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.1464910779958164
+      },
+      "model_id": "m3_gatv2_w8",
+      "run": "rl_m3_gatv2_w8_s10004_H8_g1",
+      "selected": {
+        "checkpoint_sha256": "cb6fef9beab6fe21803139b15f932065b1c77f2a452fdb65662c3990f68c416f",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2644495810564642
+      },
+      "training_seed": 10004,
+      "variant": "gamma_1"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "2bdc0d655b68e2c4bd323e9fc01ccf12b207cd8381d94232e6fa8e77ea922ff4",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.25028214001336174
+      },
+      "model_id": "m3_gatv2_w8_selfloop",
+      "run": "rl_m3_gatv2_w8_selfloop_s10000_H4_g1",
+      "selected": {
+        "checkpoint_sha256": "706876ed1953839425e5b61743f37110ed1cc8fa23c105604ec083de55515a3f",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2662258307241425
+      },
+      "training_seed": 10000,
+      "variant": "gamma_1"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "b6cdff2299c43651933e47f3554cde59f8343497bac66e8169b80eeaee8f64b3",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.1452850581803004
+      },
+      "model_id": "m3_gatv2_w8_selfloop",
+      "run": "rl_m3_gatv2_w8_selfloop_s10001_H4_g1",
+      "selected": {
+        "checkpoint_sha256": "884df1f6ef3107564b22cdb4a559ad6316a8265c6e12f94dde040d1edbf72da9",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.28542068985209174
+      },
+      "training_seed": 10001,
+      "variant": "gamma_1"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "bca09679cbdda5ffddfec0a1525b6c31957250d11889ceb1154fdc89a6e673ad",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.1658235857062032
+      },
+      "model_id": "m3_gatv2_w8_selfloop",
+      "run": "rl_m3_gatv2_w8_selfloop_s10002_H4_g1",
+      "selected": {
+        "checkpoint_sha256": "6e755d1103d8b8ffb6e12418275ff279c5a69c85f853804627320128c6bc0e32",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.27718948151453005
+      },
+      "training_seed": 10002,
+      "variant": "gamma_1"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "764a8b9b9882af352e5e371da1137a6d5771f07f643162e3f4746fc5d2ebad4f",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.16369419242941538
+      },
+      "model_id": "m3_gatv2_w8_selfloop",
+      "run": "rl_m3_gatv2_w8_selfloop_s10003_H4_g1",
+      "selected": {
+        "checkpoint_sha256": "50bdaf14c82ad55b91654cfa65d76b2eb8a5643f2ce5def8f781bf3a3a9e1c71",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2690811884505949
+      },
+      "training_seed": 10003,
+      "variant": "gamma_1"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "17720063b707540537fb8772ae73783de154e01c278090582d9db6106da83997",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2589438632592706
+      },
+      "model_id": "m3_gatv2_w8_selfloop",
+      "run": "rl_m3_gatv2_w8_selfloop_s10004_H4_g1",
+      "selected": {
+        "checkpoint_sha256": "a81627d32270598a401e2402cd960de1c5cb852beb3a9e645fa6f0e54cd7453d",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2672537694214831
+      },
+      "training_seed": 10004,
+      "variant": "gamma_1"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "95ffcbe8502821e0ca9080fbd69e28e1df97563a9266b6e35a31f5e1b03aeee4",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.1629897622272517
+      },
+      "model_id": "m1_mlp_w1",
+      "run": "rl_m1_mlp_w1_s10000_H7_g1",
+      "selected": {
+        "checkpoint_sha256": "d75e5303e79cb5b572c9b1706d40339294a31929e9e4104927adb4757a459b1f",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.1775837072203258
+      },
+      "training_seed": 10000,
+      "variant": "gamma_1"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "d1534af6e4cdee90db0074ec4dbf8515e9ab37ab93796d2d741b7cba955e5c2f",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.22449812099036517
+      },
+      "model_id": "m1_mlp_w1",
+      "run": "rl_m1_mlp_w1_s10001_H7_g1",
+      "selected": {
+        "checkpoint_sha256": "9427262728e2aa84aa694fe1e6177b774528d8195b4b3c19c1d033f9a174b124",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2523017902498974
+      },
+      "training_seed": 10001,
+      "variant": "gamma_1"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "fe96d53884d5cf5f5492b6755c9b74992dffe351f47b4dfea815931106bd95a5",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.023946394597777212
+      },
+      "model_id": "m1_mlp_w1",
+      "run": "rl_m1_mlp_w1_s10002_H7_g1",
+      "selected": {
+        "checkpoint_sha256": "6b315da3370a1d07787e778268c6b3882152263c94f176653a80c7e42c2f7e52",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2060033798545653
+      },
+      "training_seed": 10002,
+      "variant": "gamma_1"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "44c277265d874dd98c9624ef63f20ed5c2394e545af4e97be20899e5e9982408",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.24238083852756342
+      },
+      "model_id": "m1_mlp_w1",
+      "run": "rl_m1_mlp_w1_s10003_H7_g1",
+      "selected": {
+        "checkpoint_sha256": "44c277265d874dd98c9624ef63f20ed5c2394e545af4e97be20899e5e9982408",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.24238083852756342
+      },
+      "training_seed": 10003,
+      "variant": "gamma_1"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "27a6e6748b84078582046e75914eb003b73c5b350d443cf2ab16e6d697376d88",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.26612254845188776
+      },
+      "model_id": "m1_mlp_w1",
+      "run": "rl_m1_mlp_w1_s10004_H7_g1",
+      "selected": {
+        "checkpoint_sha256": "0b64afad0a6361d09687399b8fff8db2d16931eaea88ade10cd7bc0e18643763",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.2685332115908413
+      },
+      "training_seed": 10004,
+      "variant": "gamma_1"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "1b606dbc8bc808aad6d0ad1958c28835bad3ba99be6be37842d2eff09361a47b",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.15763731686710725
+      },
+      "model_id": "m2_mlp_w8",
+      "run": "rl_m2_mlp_w8_s10000_H6_g1",
+      "selected": {
+        "checkpoint_sha256": "36afa4249187e0f1d6c79290af834ffbc90704f558c0450660b7ee3fa895bc60",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.16917624649967758
+      },
+      "training_seed": 10000,
+      "variant": "gamma_1"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "109461107fd58df1a1814739bfc241fa3e7387c45cefd1710bba302ad8be35ba",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.1300606436576214
+      },
+      "model_id": "m2_mlp_w8",
+      "run": "rl_m2_mlp_w8_s10001_H6_g1",
+      "selected": {
+        "checkpoint_sha256": "0489914e906e2b532d0d3da0a9457e7fdfaa8dca3658304f9a4b11698b6e17e5",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.16458942301948673
+      },
+      "training_seed": 10001,
+      "variant": "gamma_1"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "b09dacef173f3093ec358ab227d64486dde0793bacc21434a9e1ddf75c34facf",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.20827197496808336
+      },
+      "model_id": "m2_mlp_w8",
+      "run": "rl_m2_mlp_w8_s10002_H6_g1",
+      "selected": {
+        "checkpoint_sha256": "ccc72950316a6af399943edf2fafed5676befe1c876526f220676ed9f501e537",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.25914433521147984
+      },
+      "training_seed": 10002,
+      "variant": "gamma_1"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "4b6a9041dbaae5d59fbd207ec3566c6b38e6b98e454e61d01fb79ccc2743ba96",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": 0.26004653582759835
+      },
+      "model_id": "m2_mlp_w8",
+      "run": "rl_m2_mlp_w8_s10003_H6_g1",
+      "selected": {
+        "checkpoint_sha256": "01f298123ffa21501f8696593ab9d555144ea74adf020f5cb6236e9d5636d6c6",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": 0.23039275033217507
+      },
+      "training_seed": 10003,
+      "variant": "gamma_1"
+    },
+    {
+      "last_finite": {
+        "checkpoint_sha256": "5e88c93e137cd721d598e64f05dedc71287c7b5ea191366ee568bb8fa365fb20",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.11896118933216822
+      },
+      "model_id": "m2_mlp_w8",
+      "run": "rl_m2_mlp_w8_s10004_H6_g1",
+      "selected": {
+        "checkpoint_sha256": "d6497c622ba00a31b6a5509ddeefd087f360ec55e9ee0d6ea53b57c01417be94",
+        "episodes": 21,
+        "invalid_episodes": [],
+        "matches_on_every_episode": false,
+        "matching_episodes": 0,
+        "valid_episodes": 21,
+        "validation_score": -0.24684611614917587
+      },
+      "training_seed": 10004,
+      "variant": "gamma_1"
+    }
+  ],
+  "spec_version": "1.0.4"
+}

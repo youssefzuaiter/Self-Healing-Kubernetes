@@ -2,7 +2,7 @@
 
 Topology-Aware Spatio-Temporal Graph RL Autoscaler for Kubernetes Microservices.
 
-Version 1.0.1. **Specification only: no Stage 2 code exists and none is
+Version 1.0.5. **Specification only: no Stage 2 code exists and none is
 authorized.** Stage 2 builds on Git tag `stage-1b-frozen`, commit
 `be743262fe2d4372ee3abcef5f95512ca998d200`, and modifies none of its 14 files.
 Section 7 is this document's decision register, because `docs/DECISIONS.md` is frozen.
@@ -1114,6 +1114,12 @@ estimates, not guarantees.
 
   Model 3-complete is projected with Model 3's timing, because dense masked attention costs the same for any mask. Pass criterion: every model completes with finite losses, and the report is produced. No speed threshold is asserted. **The projections are estimates, not guarantees,** and must be reviewed and approved before Gate 2B or Gate 2C is authorized.
 
+**Gate 2C checks** (RL-33)
+
+- `AT-CQ-1` The `CONST-QUOTA` reference controller scores exactly `S_val = −0.2631164871082077` on the validation suite, and its replay reproduces frozen `run_episode`'s `metrics.total_reward` exactly on all 21 episodes.
+- `AT-CQ-2` Classification. The reference controller matches itself on every episode. A controller that proposes differently only at steps where the shield approves the same deltas still matches. A controller that always holds does not match.
+- `AT-CQ-3` Pass-through. A checkpoint's validation scores are bit-identical with and without the check running.
+
 Failure of any test blocks the gate. Tests are never weakened. Stage 2A also includes a
 mutation check of the PPO, shield, masking and GAE code.
 
@@ -1155,10 +1161,32 @@ mutation check of the PPO, shield, masking and GAE code.
 | RL-28 | Inter-op threads are also set to 1. Every training run records its thread count, inter-op thread count, determinism flag and default device at start and end |
 | RL-29 | Explained variance is logged as `null` when the returns have zero variance, so logs stay strict JSON |
 | RL-30 | The pins of Section 6.2 are in `requirements-rl.txt`: the frozen Stage 1 pins plus `torch==2.15.0` on Python 3.11 or later, CPU only, verified on macOS arm64 with Python 3.13 only |
+| RL-31 | The Gate 2B tuning score of a run is the `S_val` of its selected checkpoint: the finite checkpoint with the lowest `S_val`, ties to the earliest (Sections 4.2 and 5.5, RL-26). Collapsed and numerically failed runs count with that score. Per primary model, the configuration with the lowest mean of this score over tuning seeds 11_000 and 11_001 is selected; ties go to the lowest configuration ID |
+| RL-32 | Gate 2B audit. The RL-31 selections stand: `m1_mlp_w1` H7, `m2_mlp_w8` H6, `m3_gatv2_w8` H8, `m3_gatv2_w8_selfloop` H4 and `m4_gatv2_gru` H1; `m3_gatv2_w8_complete` inherits H8. Four findings are recorded, and none changes a selection. (a) Each margin to the runner-up (0.0042, 0.0244, 0.0119, 0.0182, 0.0079) is smaller than the winner's own seed difference `abs(s_11000 − s_11001)`. (b) For Model 4, H1 to H5 score identically on seed 11_001, so seed 11_000 alone orders them. (c) 33 checkpoints, 9 of them selected, score exactly −0.2631164871082077 and produce the `CONST-QUOTA` trajectory of RL-33 on the validation suite. (d) The campaign took 1.92 h against the approved 1.49 h projection, a ratio of 1.29 |
+| RL-33 | `CONST-QUOTA`, a descriptive Gate 2C check. The reference controller proposes hold at step 0 and +1 for every scalable service at every later step. It is a reference trajectory, not a baseline: it enters no contrast, test, interval or claim-4 table. For every checkpoint evaluated in Gate 2C, and on every validation and held-out episode, the check records whether the approved deltas equal the reference controller's at every control step, on the same trace with the same reset seed. Per model and suite, it reports how many seeds' selected checkpoints match on every episode. The reference controller's `S_val` and held-out endpoint are reported in a separate descriptive row. It runs on test traces only as part of the held-out evaluation. Approved deltas are read by a replay in `rl/` that uses only the public interfaces `run_episode` itself uses. Per episode, the replay's total reward must equal frozen `run_episode`'s `metrics.total_reward` exactly; otherwise the check is reported invalid for that episode. Scores and endpoints always come from frozen `run_episode`. Labels never exclude a run (Section 5.5) |
+| RL-34 | Gate 2C scope, fixed before any final run. N = 10, with training seeds 10_000..10_009, for the 5 primary models and Model 3-complete: 60 runs. `TRUNC-BOOT` for Models 3 and 4 on the same 10 seeds: 20 runs. `GAMMA-1` for all five primary models at N = 5 (seeds 10_000..10_004), with γ as Section 3.2 fixes it: 25 runs. `*_ovp` runs and normalization ablations are not run. No power calculation is added, so Stage 2 stays exploratory |
+| RL-35 | Run variants. `TRUNC-BOOT` runs are named with the suffix `_tb` and `GAMMA-1` runs with `_g1`; primary runs keep the Gate 2B names. Each run's `summary.json` records its variant, horizon mode and γ. Checkpoint sidecars keep exactly the Section 5.1 keys, so a `TRUNC-BOOT` checkpoint is identified by its run directory and summary; a `GAMMA-1` checkpoint also carries γ = 1.0 in its params |
+| RL-36 | `GAMMA-1` uses γ = 1.0. Gate 2A trained no run at γ = 1.0 and recorded no instability, so the fallback to 0.995 of Section 3.2 does not apply. A `GAMMA-1` run that fails numerically is reported as `numerical_failure` (Section 5.5); γ is not changed during the campaign |
+| RL-37 | The held-out evaluation covers each run's selected checkpoint, which gives the endpoint, and its last finite checkpoint, the secondary result of Section 4.2: every run of RL-34, with the three frozen baselines and the `CONST-QUOTA` reference, on all 25 held-out traces with reset seed 0. Controller names are `<run>_sel` and `<run>_last` |
+| RL-38 | The statistics of Section 5.3 use the canonical suite only. The 18 generalization traces get per-model and per-baseline endpoints, descriptive, with no contrast |
+| RL-39 | Secondary-analysis tables are intervals only and never mixed into primary results. `TRUNC-BOOT`: the endpoints, `D^rec` under `TRUNC-BOOT`, and each model's `TRUNC-BOOT` minus primary per seed. `GAMMA-1`: the endpoints, and each model's γ = 1 minus primary on seeds 10_000..10_004 |
+| RL-40 | The claim-4 baseline table includes all six learned models, Model 3-complete among them |
+| RL-41 | `CONST-QUOTA` on the validation suite covers the selected and the last finite checkpoint of every run of RL-34 |
+| RL-42 | The test-open manifest is `rl/test_open_manifest.json`. It lists every final checkpoint's SHA-256 (selected and last finite), the RL-32 configurations, the SHA-256 of the analysis code, and the held-out trace IDs and SHA-256. A ledger in the campaign directory records every held-out evaluation; a rerun needs the written authorization, whose text is recorded with the results |
+| RL-43 | Final runs start group by group as RL-34 lists them (final runs, `TRUNC-BOOT`, `GAMMA-1`), longest first within each. Model 3-complete runs right after Model 3, because `AT-E2E-5` projects it with Model 3's timing. Order changes only the wall-clock time, never a result |
+| RL-44 | Gate 2C final runs, as run. All 105 runs of RL-34 trained at commit `f648251` for 360 iterations, with 19 validation scores each, on CPU with one thread and deterministic algorithms. Status (Section 5.5): 104 `completed`, 1 `collapsed` (`rl_m4_gatv2_gru_s10000_H1_g1`, final `S_val` 0.40580 above ln 1.5), no numerical failure. Two machine shutdowns, on 2026-11-30 at 20:15 and 2026-12-01 at 14:31, interrupted 8 runs (`m3_gatv2_w8_selfloop` seeds 10_002..10_005, `m2_mlp_w8` seeds 10_006..10_009). Each was an infrastructure failure: the attempt was moved aside, never deleted, and the run restarted from scratch. All 114 checkpoints the interrupted attempts saved are byte-identical to the reruns', with the same `S_val`. Every training seed saw an identical trace sequence across all models and variants. Docker Desktop ran from 17:18 to 20:15 on 2026-11-30, so the machine was not idle then; this changes wall time only. Run time was 1.02 times the corrected projection. Checkpoints record spec version 1.0.4; this version changes no code path they use |
+| RL-45 | `CONST-QUOTA` on the validation suite (RL-41), descriptive. Of the 203 distinct final checkpoints (each run's selected and last finite), none matches the reference trajectory on every episode. 200 of the 210 run-and-role entries match on no episode, and 10 match on 1 to 14 of 21 episodes. Every replay passed the exact total-reward guard. This differs from RL-32 (c), where all 33 tuning checkpoints produced the reference trajectory. It changes no selection, statistic or claim. The held-out evaluation reports `CONST-QUOTA` as RL-33 and RL-37 fix it |
 
 RL-16 to RL-30 were added in version 1.0.1. They record choices Gate 2A made where this
 document was silent or, for RL-26, inconsistent. None changes a formula, budget or test
-above.
+above. RL-31 was added in version 1.0.2 with the Gate 2B authorization. RL-32 to RL-34 were added in
+version 1.0.3 after the Gate 2B audit. RL-33 adds one descriptive check and its acceptance tests
+`AT-CQ-1` to `AT-CQ-3`. None changes a formula, budget, selection or existing test.
+RL-35 to RL-43 were added in version 1.0.4, before any final run. They record choices the
+Gate 2C code makes where this document is silent. None changes a formula, budget, selection
+or test.
+RL-44 and RL-45 were added in version 1.0.5, after the Gate 2C final runs and before the
+test-open commit. They record results. None changes a formula, budget, selection, check or test.
 
 ### 7.2 Open trade-offs for independent audit
 
@@ -1196,6 +1224,11 @@ above.
     tuning asymmetry.
 14. **Only two p-values are corrected.** Secondary contrasts are many and uncorrected, which
     is why they are descriptive only.
+15. **Constant scale-to-quota trajectory.** At the tuning budget, 33 checkpoints of four primary
+    models reach the same validation score, −0.263116, by one trajectory: +1 replica for every
+    service until the cluster quota binds, then hold. This is an instance of item 11: once the
+    quota binds, blocked scale-ups cost nothing. `CONST-QUOTA` (RL-33) reports how often final
+    checkpoints do the same. It is reported, not corrected.
 
 ### 7.3 Required before Stage 2 code
 
