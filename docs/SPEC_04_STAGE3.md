@@ -2,7 +2,7 @@
 
 Topology-Aware Spatio-Temporal Graph RL Autoscaler for Kubernetes Microservices.
 
-Version 1.0.0. **Specification only: no Stage 3 code exists and none
+Version 1.0.1. **Specification only: no Stage 3 code exists and none
 is authorized.** Stage 3 builds on Git tag `stage-1b-frozen` (14 files) and on tag
 `stage-2-frozen`, to be created at commit `8404789d0d5414af9adbd8efe251013800f358e0`.
 It modifies nothing in either. This document is drafted from the signed Stage 3 plan
@@ -487,12 +487,34 @@ Every test runs in `rl3/tests/check_*.py`. None asserts that one model or arm be
 | S3-15 | The fixed-sequence intersection-union test of Section 6.3: margin 0.05, one-sided α 0.025 |
 | S3-16 | The secondary results of Section 6.4 |
 | S3-17 | Guards G1–G4 and the Stage 4 entry condition |
-| S3-18 | Stage 3 adapter: the S03-5.1 keys plus `arm` and `reward_scaling`, `adapter_schema` "3.0.0", `spec_version` "SPEC_04 1.0.0", names `rl3_<model id>_<arm>_s<seed>` with a role suffix for held-out use |
+| S3-18 | Stage 3 adapter: the S03-5.1 keys plus `arm` and `reward_scaling`, `adapter_schema` "3.0.0", `spec_version` "SPEC_04 " followed by this document's version, names `rl3_<model id>_<arm>_s<seed>` with a role suffix for held-out use |
 | S3-19 | The 20 Stage 2 checkpoints run on the sealed suite only with explicit authorization, because Stage 2 tuning is closed |
 | S3-20 | Continuity runs on the Stage 2 held-out suite happen only inside the sealed evaluation, after the test-open commit |
 | S3-21 | Run statuses and the collapse rule are S03-5.5's |
 | S3-22 | Results are copied to `results/stage3/` as in Gate 2C; large outputs stay outside the repository |
 | S3-23 | The D4 checkpoint of Section 7 |
+| S3-24 | Power: each N candidate of Section 5.5, and the step-2 power, uses its own generator seeded 610_000_000, so the power at one N does not depend on which other N were tried |
+| S3-25 | The F2 cache of S3-07 is filled by the launcher before any run starts, in one process: for every training seed that has an F2, F12 or F123 run, `iterations × 8` episodes. Runs only read it. An episode it lacks is replayed in memory and never written back |
+| S3-26 | Run directories are `rl3_<model id>_<arm>_s<seed>` and checkpoint stems `<model id>_<arm>_s<seed>_itNNNN` |
+| S3-27 | The D1 and D2 random policies hold at step 0 (S03-2.6). Each action seed gets one NumPy generator seeded from `training_streams(seed)[1]`, used across the 21 traces in order. Reset seeds are `710_500_000 + e`. D2 uses the 4-choice policy with action seed 15_000 |
+| S3-28 | D3 validates on all 21 validation traces; `AT3-EQ-1` in the test suite uses the first 2 |
+| S3-29 | G1's "SLO + failure weighted cost" is `weighted_cost_sums["slo_violation"] + weighted_cost_sums["failure_cost"]` per episode, averaged per seed and then over seeds, against 1.02 × the lower of the two baselines' means |
+| S3-30 | The continuity groups CANON and GEN of the Stage 2 held-out suite are read from the trace-id prefix |
+| S3-31 | The fix-versus-no-fix interval uses the Stage 2 primary-variant selected checkpoints of the primary model only. Its Welch bootstrap resamples each sample on its own |
+| S3-32 | The test-open manifest pins the SHA-256 of `rl3/settings.py` and of every `rl3` module that `sealed.py`, `analysis.py` and `final.py` import, directly or indirectly: 14 modules at Gate 3A |
+| S3-33 | The F1 mask is applied twice, idempotently: by the checkpoint loader and by `RL3Controller`, which also checks that the agent is masked exactly when the arm is symmetric |
+| S3-34 | Screening and final selection recompute each run's selected checkpoint from its validation history and refuse on any mismatch with its summary |
+| S3-35 | D6 runs each model and arm in its own process at 2 iterations with the 8 production environments. Its Gate 3C range covers every (primary model, primary arm, other arm), adds the serial F2 precompute and uses the Gate 2C overrun of 1.29 |
+| S3-36 | Gate 3A copies its report, the D1–D6 JSON files, the mutation log and the smoke log to `results/stage3/gate3a/`, applying S3-22 |
+| S3-37 | Ruling on Gate 3A report item 5.1, 2026-12-04. Before test-open, besides the leakage guard (S3-09) and `AT3-WRK-1`, sealed traces may be generated and hashed, never run, in four places: building the test-open manifest, `AT3-SEAL-1`'s suite check, the `AT3-SEAL-3` refusal tests and the diagnostics refusal test. In the refusal tests a sentinel replaces the runner or the environment. Nothing runs on a sealed trace before test-open |
+| S3-38 | Gate 3A results, at commit `c4ea160`. Tests: 1,070 frozen, 110 Stage 2 and 108 Stage 3 passed, with 0 skipped and 0 warnings; the mutation check killed 23 of 23. D3 passed for both models. D4 on the 21 validation traces: `sim_hpa` −0.4275427372720152, `tuned_reactive_threshold` −0.39800591889836406, `CONST-QUOTA` −0.2631164871082077, so the exit threshold of Section 5.4 is −0.3775427372720152. No Stage 2 selected checkpoint is below it (M4 mean −0.2935, best seed −0.3288), so S3-23 is not triggered. D5: 0.2137 s per `static` replay. D6 at P = 4 with the 1.29 overrun: Gate 3B 3.50 h, including 0.66 h of F2 precompute; Gate 3C at N = 15, 2.41–5.90 h |
+
+S3-24 to S3-38 were added in version 1.0.1, after the Gate 3A audit and before any screening
+run. S3-24 to S3-36 record choices the Gate 3A code makes where this document was silent,
+S3-37 records the ruling on Gate 3A report item 5.1, and S3-38 records the Gate 3A results.
+S3-18 was amended in the same version so that `spec_version` follows this document's
+version. None changes a formula, budget, arm, selection rule, exit rule, power rule, guard or
+acceptance test.
 
 ### 9.1 Open trade-offs for audit
 

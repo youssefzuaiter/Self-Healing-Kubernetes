@@ -105,7 +105,7 @@ def test_at3_frz_3_rl3_uses_no_private_name_of_sim_or_rl_and_neither_imports_rl3
             assert "rl3" not in path.read_text(encoding="utf-8"), path
 
 
-def test_spec04_is_pinned_at_version_1_0_0():
+def test_spec04_is_pinned_at_version_1_0_1():
     text = (ROOT / settings.SPEC_FILE).read_bytes()
     assert hashlib.sha256(text).hexdigest() == settings.SPEC_SHA256
-    assert settings.SPEC_VERSION == "1.0.0" and b"Version 1.0.0" in text
+    assert settings.SPEC_VERSION == "1.0.1" and b"Version 1.0.1" in text

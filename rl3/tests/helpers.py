@@ -77,7 +77,7 @@ def write_run(runs_root: Path, spec, tamper: bool = False, finished: bool = True
         Path(records[-1]["weights"]).write_bytes(b"changed")
     if finished:
         summary = {"model_id": spec.model_id, "arm": spec.arm_id, "training_seed": spec.training_seed,
-                   "scheme": "STAGE3", "spec_version": "SPEC_04 1.0.0", "config_id": settings.MODELS[spec.model_id],
+                   "scheme": "STAGE3", "spec_version": "SPEC_04 1.0.1", "config_id": settings.MODELS[spec.model_id],
                    "iterations_requested": spec.iterations, "iterations_completed": spec.iterations,
                    "status": "completed", "checkpoints": records, "selected_checkpoint": records[0],
                    **overrides}

@@ -1,7 +1,7 @@
 """The Stage 3 controller adapter (SPEC_04 S3-18): Stage 2's ``RLController`` with the arm applied.
 
 ``params`` are the SPEC_03 Section 5.1 keys plus ``arm`` and ``reward_scaling``, with
-``adapter_schema`` 3.0.0 and ``spec_version`` "SPEC_04 1.0.0".
+``adapter_schema`` 3.0.0 and ``spec_version`` "SPEC_04 1.0.1".
 """
 from __future__ import annotations
 

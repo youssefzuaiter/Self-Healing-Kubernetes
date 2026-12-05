@@ -18,7 +18,7 @@ evaluated in simulation only, and nothing here runs on a real Kubernetes cluster
 | 2A | RL pipeline, 55 tests, mutation check, throughput benchmark | Done, audited |
 | 2B | Tuning: 80 runs, one configuration per model | Done, audited |
 | 2C | Final runs and held-out evaluation | 105 final runs done and audited; held-out evaluation run once: [results](results/gate2c/GATE2C_RESULTS_REPORT.md) |
-| 3 | Training fixes for over-provisioning: [specification](docs/SPEC_04_STAGE3.md) | Spec `1.0.0`, signed off |
+| 3 | Training fixes for over-provisioning: [specification](docs/SPEC_04_STAGE3.md) | Spec `1.0.1`, signed off |
 | 3A | `rl3/` code, 108 tests, mutation check, diagnostics D1 to D6 | Done, awaiting audit |
 
 The frozen Stage 1A/1B code is tagged `stage-1b-frozen`. Stage 2 work happened on the

@@ -101,6 +101,13 @@ releases; milestones are git tags.
 - `RLController` accepts an optional name, so every held-out checkpoint has a unique
   manifest name. The Gate 2B launcher's run spec carries a variant. Gate 2B behaviour is
   unchanged.
+- `docs/SPEC_04_STAGE3.md` is bumped to `1.0.1` after the Gate 3A audit and before any
+  screening run. S3-24 to S3-36 record the choices the Gate 3A code makes where the spec is
+  silent, S3-37 records the ruling on generating sealed traces in four tests and the
+  test-open manifest, and S3-38 records the Gate 3A results, including the exit threshold
+  −0.3775427372720152. S3-18 now ties `spec_version` to the document's version. No formula,
+  budget, rule or acceptance test changes. `rl3/settings.py` reports `1.0.1`, and
+  `rl3/tests/check_frozen3.py` pins the new file hash.
 
 ## [stage-1b-frozen] - 2026-11-25
 
