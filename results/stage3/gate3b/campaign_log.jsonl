@@ -1,0 +1,63 @@
+{"event": "start", "git_commit": "870be2c3ed71d8ed1a4cec41869071ab3299f604", "machine": {"available_ram_bytes": 1476984832, "cpu": "Apple M2", "device": "cpu", "efficiency_cores": 4, "git_commit": "870be2c3ed71d8ed1a4cec41869071ab3299f604", "gymnasium": "1.4.0", "logical_cores": 8, "machine": "arm64", "macos": "27.2.1", "numpy": "2.5.5", "performance_cores": 4, "physical_cores": 8, "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O", "python": "3.13.0", "torch": "2.15.0", "total_ram_bytes": 8589934592}, "processes": 4, "runs_planned": 30, "spec_version": "SPEC_04 1.0.1", "time": "2026-12-05T12:47:48+0300"}
+{"computed": 8640, "entries": 8640, "episodes_per_seed": 2880, "event": "static_cache", "path": "/Users/youssefzuaiter/rl_autoscaler_artifacts/stage3/gate3b/campaign/static_costs.json", "seconds": 1886.0923204170003, "time": "2026-12-05T13:19:14+0300"}
+{"event": "launch", "pid": 70906, "run": "rl3_m4_gatv2_gru_F0_s13000", "time": "2026-12-05T13:19:14+0300"}
+{"event": "launch", "pid": 70907, "run": "rl3_m4_gatv2_gru_F0_s13001", "time": "2026-12-05T13:19:14+0300"}
+{"event": "launch", "pid": 70908, "run": "rl3_m4_gatv2_gru_F1_s13000", "time": "2026-12-05T13:19:14+0300"}
+{"event": "launch", "pid": 70909, "run": "rl3_m4_gatv2_gru_F0_s13002", "time": "2026-12-05T13:19:14+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 305332224, "problem": null, "run": "rl3_m4_gatv2_gru_F0_s13001", "seconds": 1338.8320672909995, "started": true, "time": "2026-12-05T13:41:33+0300"}
+{"event": "launch", "pid": 77962, "run": "rl3_m4_gatv2_gru_F1_s13001", "time": "2026-12-05T13:41:33+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 294289408, "problem": null, "run": "rl3_m4_gatv2_gru_F0_s13002", "seconds": 1340.17481925, "started": true, "time": "2026-12-05T13:41:34+0300"}
+{"event": "launch", "pid": 77978, "run": "rl3_m4_gatv2_gru_F1_s13002", "time": "2026-12-05T13:41:34+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 304660480, "problem": null, "run": "rl3_m4_gatv2_gru_F1_s13000", "seconds": 1346.504640792, "started": true, "time": "2026-12-05T13:41:40+0300"}
+{"event": "launch", "pid": 78152, "run": "rl3_m4_gatv2_gru_F2_s13000", "time": "2026-12-05T13:41:40+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 297172992, "problem": null, "run": "rl3_m4_gatv2_gru_F0_s13000", "seconds": 1353.5139910409998, "started": true, "time": "2026-12-05T13:41:47+0300"}
+{"event": "launch", "pid": 78392, "run": "rl3_m4_gatv2_gru_F2_s13001", "time": "2026-12-05T13:41:47+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 299073536, "problem": null, "run": "rl3_m4_gatv2_gru_F1_s13001", "seconds": 1307.4618574999986, "started": true, "time": "2026-12-05T14:03:20+0300"}
+{"event": "launch", "pid": 85071, "run": "rl3_m4_gatv2_gru_F2_s13002", "time": "2026-12-05T14:03:20+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 319471616, "problem": null, "run": "rl3_m4_gatv2_gru_F1_s13002", "seconds": 1308.1188375839993, "started": true, "time": "2026-12-05T14:03:22+0300"}
+{"event": "launch", "pid": 85105, "run": "rl3_m4_gatv2_gru_F12_s13000", "time": "2026-12-05T14:03:22+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 303824896, "problem": null, "run": "rl3_m4_gatv2_gru_F2_s13000", "seconds": 1303.1596498340004, "started": true, "time": "2026-12-05T14:03:24+0300"}
+{"event": "launch", "pid": 85131, "run": "rl3_m4_gatv2_gru_F12_s13001", "time": "2026-12-05T14:03:24+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 308133888, "problem": null, "run": "rl3_m4_gatv2_gru_F2_s13001", "seconds": 1304.4176569580013, "started": true, "time": "2026-12-05T14:03:32+0300"}
+{"event": "launch", "pid": 85450, "run": "rl3_m4_gatv2_gru_F12_s13002", "time": "2026-12-05T14:03:32+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 340623360, "problem": null, "run": "rl3_m4_gatv2_gru_F2_s13002", "seconds": 1248.522515083001, "started": true, "time": "2026-12-05T14:24:09+0300"}
+{"event": "launch", "pid": 91825, "run": "rl3_m4_gatv2_gru_F123_s13000", "time": "2026-12-05T14:24:09+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 337510400, "problem": null, "run": "rl3_m4_gatv2_gru_F12_s13001", "seconds": 1260.1618165, "started": true, "time": "2026-12-05T14:24:24+0300"}
+{"event": "launch", "pid": 92196, "run": "rl3_m4_gatv2_gru_F123_s13001", "time": "2026-12-05T14:24:24+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 345718784, "problem": null, "run": "rl3_m4_gatv2_gru_F12_s13002", "seconds": 1253.385415416, "started": true, "time": "2026-12-05T14:24:25+0300"}
+{"event": "launch", "pid": 92223, "run": "rl3_m4_gatv2_gru_F123_s13002", "time": "2026-12-05T14:24:25+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 339066880, "problem": null, "run": "rl3_m4_gatv2_gru_F12_s13000", "seconds": 1263.095716374999, "started": true, "time": "2026-12-05T14:24:25+0300"}
+{"event": "launch", "pid": 92224, "run": "rl3_m3_gatv2_w8_selfloop_F0_s13000", "time": "2026-12-05T14:24:25+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 349782016, "problem": null, "run": "rl3_m3_gatv2_w8_selfloop_F0_s13000", "seconds": 1168.1039296670006, "started": true, "time": "2026-12-05T14:43:53+0300"}
+{"event": "launch", "pid": 98599, "run": "rl3_m3_gatv2_w8_selfloop_F0_s13001", "time": "2026-12-05T14:43:53+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 303644672, "problem": null, "run": "rl3_m4_gatv2_gru_F123_s13000", "seconds": 1266.4138575409997, "started": true, "time": "2026-12-05T14:45:15+0300"}
+{"event": "launch", "pid": 99087, "run": "rl3_m3_gatv2_w8_selfloop_F0_s13002", "time": "2026-12-05T14:45:15+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 312836096, "problem": null, "run": "rl3_m4_gatv2_gru_F123_s13001", "seconds": 1268.1285346250006, "started": true, "time": "2026-12-05T14:45:32+0300"}
+{"event": "launch", "pid": 99429, "run": "rl3_m3_gatv2_w8_selfloop_F1_s13000", "time": "2026-12-05T14:45:32+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 301760512, "problem": null, "run": "rl3_m4_gatv2_gru_F123_s13002", "seconds": 1266.9360645420002, "started": true, "time": "2026-12-05T14:45:32+0300"}
+{"event": "launch", "pid": 99433, "run": "rl3_m3_gatv2_w8_selfloop_F1_s13001", "time": "2026-12-05T14:45:32+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 378290176, "problem": null, "run": "rl3_m3_gatv2_w8_selfloop_F0_s13001", "seconds": 1200.0249439580002, "started": true, "time": "2026-12-05T15:03:54+0300"}
+{"event": "launch", "pid": 6321, "run": "rl3_m3_gatv2_w8_selfloop_F1_s13002", "time": "2026-12-05T15:03:54+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 323764224, "problem": null, "run": "rl3_m3_gatv2_w8_selfloop_F0_s13002", "seconds": 1182.9342077499987, "started": true, "time": "2026-12-05T15:04:58+0300"}
+{"event": "launch", "pid": 6760, "run": "rl3_m3_gatv2_w8_selfloop_F2_s13000", "time": "2026-12-05T15:04:58+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 327483392, "problem": null, "run": "rl3_m3_gatv2_w8_selfloop_F1_s13001", "seconds": 1188.343722167001, "started": true, "time": "2026-12-05T15:05:21+0300"}
+{"event": "launch", "pid": 7169, "run": "rl3_m3_gatv2_w8_selfloop_F2_s13001", "time": "2026-12-05T15:05:21+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 318799872, "problem": null, "run": "rl3_m3_gatv2_w8_selfloop_F1_s13000", "seconds": 1193.4346287089993, "started": true, "time": "2026-12-05T15:05:25+0300"}
+{"event": "launch", "pid": 7234, "run": "rl3_m3_gatv2_w8_selfloop_F2_s13002", "time": "2026-12-05T15:05:25+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 403292160, "problem": null, "run": "rl3_m3_gatv2_w8_selfloop_F1_s13002", "seconds": 1159.3286257500004, "started": true, "time": "2026-12-05T15:23:13+0300"}
+{"event": "launch", "pid": 14083, "run": "rl3_m3_gatv2_w8_selfloop_F12_s13000", "time": "2026-12-05T15:23:13+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 336003072, "problem": null, "run": "rl3_m3_gatv2_w8_selfloop_F2_s13000", "seconds": 1150.8725120830004, "started": true, "time": "2026-12-05T15:24:09+0300"}
+{"event": "launch", "pid": 14474, "run": "rl3_m3_gatv2_w8_selfloop_F12_s13001", "time": "2026-12-05T15:24:09+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 329547776, "problem": null, "run": "rl3_m3_gatv2_w8_selfloop_F2_s13001", "seconds": 1143.2704613749993, "started": true, "time": "2026-12-05T15:24:24+0300"}
+{"event": "launch", "pid": 14721, "run": "rl3_m3_gatv2_w8_selfloop_F12_s13002", "time": "2026-12-05T15:24:24+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 341442560, "problem": null, "run": "rl3_m3_gatv2_w8_selfloop_F2_s13002", "seconds": 1157.3865068750001, "started": true, "time": "2026-12-05T15:24:43+0300"}
+{"event": "launch", "pid": 14967, "run": "rl3_m3_gatv2_w8_selfloop_F123_s13000", "time": "2026-12-05T15:24:43+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 398376960, "problem": null, "run": "rl3_m3_gatv2_w8_selfloop_F12_s13000", "seconds": 1063.6711299579983, "started": true, "time": "2026-12-05T15:40:57+0300"}
+{"event": "launch", "pid": 20610, "run": "rl3_m3_gatv2_w8_selfloop_F123_s13001", "time": "2026-12-05T15:40:57+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 371605504, "problem": null, "run": "rl3_m3_gatv2_w8_selfloop_F12_s13001", "seconds": 1062.6619853749999, "started": true, "time": "2026-12-05T15:41:52+0300"}
+{"event": "launch", "pid": 20992, "run": "rl3_m3_gatv2_w8_selfloop_F123_s13002", "time": "2026-12-05T15:41:52+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 391282688, "problem": null, "run": "rl3_m3_gatv2_w8_selfloop_F12_s13002", "seconds": 1060.701862750002, "started": true, "time": "2026-12-05T15:42:05+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 373538816, "problem": null, "run": "rl3_m3_gatv2_w8_selfloop_F123_s13000", "seconds": 1067.9255809170008, "started": true, "time": "2026-12-05T15:42:31+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 390463488, "problem": null, "run": "rl3_m3_gatv2_w8_selfloop_F123_s13001", "seconds": 932.3626181670006, "started": true, "time": "2026-12-05T15:56:29+0300"}
+{"event": "finish", "exit_code": 0, "peak_rss_bytes": 407748608, "problem": null, "run": "rl3_m3_gatv2_w8_selfloop_F123_s13002", "seconds": 925.6646509579987, "started": true, "time": "2026-12-05T15:57:17+0300"}
+{"event": "end", "failed": [], "finished": ["rl3_m4_gatv2_gru_F0_s13000", "rl3_m4_gatv2_gru_F0_s13001", "rl3_m4_gatv2_gru_F0_s13002", "rl3_m4_gatv2_gru_F1_s13000", "rl3_m4_gatv2_gru_F1_s13001", "rl3_m4_gatv2_gru_F1_s13002", "rl3_m4_gatv2_gru_F2_s13000", "rl3_m4_gatv2_gru_F2_s13001", "rl3_m4_gatv2_gru_F2_s13002", "rl3_m4_gatv2_gru_F12_s13000", "rl3_m4_gatv2_gru_F12_s13001", "rl3_m4_gatv2_gru_F12_s13002", "rl3_m4_gatv2_gru_F123_s13000", "rl3_m4_gatv2_gru_F123_s13001", "rl3_m4_gatv2_gru_F123_s13002", "rl3_m3_gatv2_w8_selfloop_F0_s13000", "rl3_m3_gatv2_w8_selfloop_F0_s13001", "rl3_m3_gatv2_w8_selfloop_F0_s13002", "rl3_m3_gatv2_w8_selfloop_F1_s13000", "rl3_m3_gatv2_w8_selfloop_F1_s13001", "rl3_m3_gatv2_w8_selfloop_F1_s13002", "rl3_m3_gatv2_w8_selfloop_F2_s13000", "rl3_m3_gatv2_w8_selfloop_F2_s13001", "rl3_m3_gatv2_w8_selfloop_F2_s13002", "rl3_m3_gatv2_w8_selfloop_F12_s13000", "rl3_m3_gatv2_w8_selfloop_F12_s13001", "rl3_m3_gatv2_w8_selfloop_F12_s13002", "rl3_m3_gatv2_w8_selfloop_F123_s13000", "rl3_m3_gatv2_w8_selfloop_F123_s13001", "rl3_m3_gatv2_w8_selfloop_F123_s13002"], "not_started": [], "skipped_complete": [], "time": "2026-12-05T15:57:17+0300"}

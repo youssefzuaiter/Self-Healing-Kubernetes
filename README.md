@@ -19,7 +19,8 @@ evaluated in simulation only, and nothing here runs on a real Kubernetes cluster
 | 2B | Tuning: 80 runs, one configuration per model | Done, audited |
 | 2C | Final runs and held-out evaluation | 105 final runs done and audited; held-out evaluation run once: [results](results/gate2c/GATE2C_RESULTS_REPORT.md) |
 | 3 | Training fixes for over-provisioning: [specification](docs/SPEC_04_STAGE3.md) | Spec `1.0.1`, signed off |
-| 3A | `rl3/` code, 108 tests, mutation check, diagnostics D1 to D6 | Done, awaiting audit |
+| 3A | `rl3/` code, 108 tests, mutation check, diagnostics D1 to D6 | Done, audited |
+| 3B | Screening: 30 runs, arm selection, exit rule | Done, awaiting audit. Exit rule not met, so Stage 3 stops after 3B: [report](results/stage3/gate3b/GATE3B_REPORT.md) |
 
 The frozen Stage 1A/1B code is tagged `stage-1b-frozen`. Stage 2 work happened on the
 `stage-2-rl` branch and is frozen as the tag `stage-2-frozen` (`8404789`). Stage 3 work
@@ -158,8 +159,8 @@ simulation, in a new package `rl3/` that reuses Stage 2's functions and leaves `
 
 Gate 3A built the training loop, the five arms (`F0`, `F1`, `F2`, `F12`, `F123`), the seed
 ranges, a new 28-trace sealed test suite, the screening and final-run launchers, the power
-calculation, the guarded sealed evaluation and the pre-registered analysis. No screening
-or final run has happened, and nothing has run on a sealed trace.
+calculation, the guarded sealed evaluation and the pre-registered analysis. Gate 3A itself
+ran no screening or final run, and nothing has run on a sealed trace.
 
 The Gate 3A diagnostics ran on test-range training traces and the 21 validation traces
 only. The full numbers are in the [Gate 3A report](results/stage3/gate3a/GATE3A_REPORT.md).
@@ -173,6 +174,24 @@ only. The full numbers are in the [Gate 3A report](results/stage3/gate3a/GATE3A_
   choices and at step 16 with F1's 3 choices. F1 slows the drift but does not remove it.
 - **D6:** at 4 processes, Gate 3B projects to 3.5 hours. Gate 3C projects to 2.4 to 5.9
   hours at N = 15, depending on which arms are selected.
+
+### Stage 3B: screening
+
+Gate 3B trained both Stage 3 models, M4 and M3-self-loop, with each of the five arms and
+three training seeds, 360 iterations per run. Each run is scored by its best checkpoint's
+`S_val` on the 21 validation traces. All 30 runs completed, none collapsed or failed
+numerically, and nothing had to be restarted. The campaign took 3 h 10 min at 4 processes,
+0.90 of the approved projection.
+
+- **Selection:** M3-self-loop with F123 had the lowest mean score, −0.3253, and became the
+  primary pair. M4's best arm was F0, with no fix, at −0.2998.
+- **Exit rule:** Stage 3 continues only if the primary pair's mean is below −0.3775,
+  `sim_hpa`'s validation score plus 0.05. At −0.3253 it is not, so **Stage 3 stops after
+  Gate 3B**. The sealed suite stays unspent, and the screening findings are exploratory.
+- **Critic:** in every arm with F2, the critic explained less of the return variance than
+  in F0: 0.18 to 0.20 lower for M4 and 0.28 to 0.30 lower for M3-self-loop.
+
+The full numbers are in the [Gate 3B report](results/stage3/gate3b/GATE3B_REPORT.md).
 
 ## Results
 
@@ -237,6 +256,27 @@ better** and `static` scores 0.
 - **`CONST-QUOTA`.** No learned checkpoint follows the constant scale-to-quota trajectory on
   every held-out episode; 202 of 210 entries match it on none. The reference itself scores
   +0.154 on the canonical suite.
+
+### Stage 3B screening (exploratory, validation traces)
+
+From the [Gate 3B report](results/stage3/gate3b/GATE3B_REPORT.md). Each cell is the mean
+`S_val` over training seeds 13_000 to 13_002, with the sample SD in brackets. A run's
+`S_val` is its best of 19 checkpoints on the 21 validation traces. Those traces also chose
+the arms, so the scores are optimistic. Lower is better, and `static` scores 0.
+
+| Arm | M4 GATv2 + GRU | M3-self-loop |
+|---|---:|---:|
+| F0, no fix | **−0.2998** (0.0178) | −0.2974 (0.0150) |
+| F1, symmetric choices | −0.2886 (0.0245) | −0.3155 (0.0276) |
+| F2, endpoint-aligned reward | −0.2787 (0.0239) | −0.2985 (0.0238) |
+| F12 | −0.2666 (0.1433) | −0.3072 (0.0356) |
+| F123 | −0.2095 (0.1735) | **−0.3253** (0.0145) |
+| `sim_hpa` | −0.4275 | −0.4275 |
+| `tuned_reactive_threshold` | −0.3980 | −0.3980 |
+| Exit threshold | −0.3775 | −0.3775 |
+
+The best arm per model is in bold. Neither is below the exit threshold, and every arm
+scored worse than both baselines on average.
 
 ## How to run
 
@@ -354,6 +394,22 @@ python -B -m rl3.train smoke --output-dir ~/autoscaler-stage3-smoke
 python -B -m rl3.diagnostics all --output-dir ~/autoscaler-stage3-diagnostics
 ```
 
+Run the Gate 3B screening campaign: 30 runs of 360 iterations. It needs a clean commit and
+an output directory outside the repository. It took 3 h 10 min at 4 processes on an Apple
+M2, including 31 minutes of `static` replays for F2 before the first run. If it is
+interrupted, the same command resumes it.
+
+```bash
+python -B -m rl3.launcher screening --output-dir ~/autoscaler-stage3-screening --processes 4
+```
+
+Then select the arms and the primary pair, apply the exit rule and compute N. This writes
+`gate3b_selection.json` in the campaign directory, once.
+
+```bash
+python -B -m rl3.launcher select-screening --output-dir ~/autoscaler-stage3-screening
+```
+
 ## Project structure
 
 ```
@@ -365,6 +421,7 @@ docs/SPEC_03_RL_TRAINING.md       Stage 2 specification
 docs/SPEC_04_STAGE3.md            Stage 3 specification
 results/gate2c/                   Gate 2C reports, held-out results and analysis
 results/stage3/gate3a/            Gate 3A report and diagnostics D1 to D6
+results/stage3/gate3b/            Gate 3B report, screening selection and campaign log
 sim/config.py                     frozen, validated SimulatorConfig
 sim/env.py                        MicroserviceMeshEnv: physics, lifecycle, reward
 sim/shield.py                     action conversion, arbitration, ApprovedAction tokens
@@ -506,6 +563,9 @@ On the M2's four performance cores alone the figures become 1.5 h, 1.7 h and 3.3
 - **Learned models cost more than the baselines:** on the canonical suite every learned
   model had a higher S (cost relative to `static`) than all three frozen baselines, so
   nothing here shows an RL controller autoscaling better than the simple rules.
+- **Stage 3 stopped at screening:** no training fix brought the primary pair below the
+  Gate 3B exit threshold on the validation traces. The sealed suite was never used, and no
+  Stage 3 result is confirmatory.
 - **Large outputs kept outside:** checkpoints and per-episode manifests are not in the
   repository; `results/gate2c/README.md` lists what is.
 - **Default config:** results and the Stage 2 analysis assume the default configuration.

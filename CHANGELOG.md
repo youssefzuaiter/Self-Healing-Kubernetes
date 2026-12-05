@@ -65,6 +65,11 @@ releases; milestones are git tags.
   the mutation check `rl3/mutation_check.py` with 23 mutants. No screening or final run,
   and nothing run on a sealed trace.
 - The Gate 3A report and diagnostics D1 to D6 in `results/stage3/gate3a/`.
+- The Gate 3B screening results in `results/stage3/gate3b/`: the report, the selection
+  `gate3b_selection.json` and the campaign log. The 30 screening runs trained at `870be2c`
+  and all completed. The primary pair, M3-self-loop with F123, has a mean `S_val` of −0.3253.
+  That is not below the exit threshold of −0.3775, so Stage 3 stops after Gate 3B, the sealed
+  suite stays unspent and the findings are exploratory.
 
 ### Changed
 
@@ -108,6 +113,8 @@ releases; milestones are git tags.
   −0.3775427372720152. S3-18 now ties `spec_version` to the document's version. No formula,
   budget, rule or acceptance test changes. `rl3/settings.py` reports `1.0.1`, and
   `rl3/tests/check_frozen3.py` pins the new file hash.
+- `README.md` describes Gate 3B: its runs, the selection, the exit rule, the screening scores
+  and how to run the campaign.
 
 ## [stage-1b-frozen] - 2026-11-25
 
