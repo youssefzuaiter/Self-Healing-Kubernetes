@@ -149,7 +149,7 @@ def test_train3_records_the_arm_in_every_sidecar_and_names_runs_by_model_arm_and
     assert result["run_dir"].endswith(f"rl3_m4_gatv2_gru_F12_s{TEST_SEED}")
     sidecar = json.loads(checkpoint2.sidecar_path(result["checkpoints"][0]["weights"]).read_text())
     assert sidecar["params"]["arm"] == "F12" and sidecar["params"]["reward_scaling"] is True
-    assert sidecar["params"]["adapter_schema"] == "3.0.0" and sidecar["params"]["spec_version"] == "SPEC_04 1.0.1"
+    assert sidecar["params"]["adapter_schema"] == "3.0.0" and sidecar["params"]["spec_version"] == "SPEC_04 1.0.2"
     controller = RL3Controller.from_checkpoint(result["checkpoints"][0]["weights"])
     assert arms.is_masked(controller.agent)
 

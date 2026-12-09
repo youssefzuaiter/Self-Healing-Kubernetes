@@ -18,9 +18,9 @@ evaluated in simulation only, and nothing here runs on a real Kubernetes cluster
 | 2A | RL pipeline, 55 tests, mutation check, throughput benchmark | Done, audited |
 | 2B | Tuning: 80 runs, one configuration per model | Done, audited |
 | 2C | Final runs and held-out evaluation | 105 final runs done and audited; held-out evaluation run once: [results](results/gate2c/GATE2C_RESULTS_REPORT.md) |
-| 3 | Training fixes for over-provisioning: [specification](docs/SPEC_04_STAGE3.md) | Spec `1.0.1`, signed off |
+| 3 | Training fixes for over-provisioning: [specification](docs/SPEC_04_STAGE3.md) | Spec `1.0.2`, signed off. Closed after Gate 3B |
 | 3A | `rl3/` code, 108 tests, mutation check, diagnostics D1 to D6 | Done, audited |
-| 3B | Screening: 30 runs, arm selection, exit rule | Done, awaiting audit. Exit rule not met, so Stage 3 stops after 3B: [report](results/stage3/gate3b/GATE3B_REPORT.md) |
+| 3B | Screening: 30 runs, arm selection, exit rule | Done, audited. Exit rule not met, so Stage 3 stopped after 3B: [report](results/stage3/gate3b/GATE3B_REPORT.md) |
 
 The frozen Stage 1A/1B code is tagged `stage-1b-frozen`. Stage 2 work happened on the
 `stage-2-rl` branch and is frozen as the tag `stage-2-frozen` (`8404789`). Stage 3 work
@@ -190,6 +190,14 @@ numerically, and nothing had to be restarted. The campaign took 3 h 10 min at 4 
   Gate 3B**. The sealed suite stays unspent, and the screening findings are exploratory.
 - **Critic:** in every arm with F2, the critic explained less of the return variance than
   in F0: 0.18 to 0.20 lower for M4 and 0.28 to 0.30 lower for M3-self-loop.
+- **Pod-seconds:** a descriptive replay of the 30 selected checkpoints on the same 21
+  traces (S3-44) shows the fixes did not remove over-provisioning. 28 of the 30 runs use
+  more pod-seconds than `tuned_reactive_threshold`, and 29 more than `sim_hpa`. See the
+  [note](results/stage3/podseconds/STAGE3_PODSECONDS.md).
+
+The Gate 3B checkpoints record SPEC_04 `1.0.1`. From `1.0.2` on, `rl3` refuses to load
+them, so replay them at `8dbba42`, and do not run the screening launcher on their
+campaign directory.
 
 The full numbers are in the [Gate 3B report](results/stage3/gate3b/GATE3B_REPORT.md).
 
@@ -422,6 +430,7 @@ docs/SPEC_04_STAGE3.md            Stage 3 specification
 results/gate2c/                   Gate 2C reports, held-out results and analysis
 results/stage3/gate3a/            Gate 3A report and diagnostics D1 to D6
 results/stage3/gate3b/            Gate 3B report, screening selection and campaign log
+results/stage3/podseconds/        Stage 3 pod-seconds replay: script, summary and note
 sim/config.py                     frozen, validated SimulatorConfig
 sim/env.py                        MicroserviceMeshEnv: physics, lifecycle, reward
 sim/shield.py                     action conversion, arbitration, ApprovedAction tokens

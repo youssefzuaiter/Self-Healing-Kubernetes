@@ -2,7 +2,7 @@
 
 Topology-Aware Spatio-Temporal Graph RL Autoscaler for Kubernetes Microservices.
 
-Version 1.0.1. **Specification only: no Stage 3 code exists and none
+Version 1.0.2. **Specification only: no Stage 3 code exists and none
 is authorized.** Stage 3 builds on Git tag `stage-1b-frozen` (14 files) and on tag
 `stage-2-frozen`, to be created at commit `8404789d0d5414af9adbd8efe251013800f358e0`.
 It modifies nothing in either. This document is drafted from the signed Stage 3 plan
@@ -508,6 +508,14 @@ Every test runs in `rl3/tests/check_*.py`. None asserts that one model or arm be
 | S3-36 | Gate 3A copies its report, the D1–D6 JSON files, the mutation log and the smoke log to `results/stage3/gate3a/`, applying S3-22 |
 | S3-37 | Ruling on Gate 3A report item 5.1, 2026-12-04. Before test-open, besides the leakage guard (S3-09) and `AT3-WRK-1`, sealed traces may be generated and hashed, never run, in four places: building the test-open manifest, `AT3-SEAL-1`'s suite check, the `AT3-SEAL-3` refusal tests and the diagnostics refusal test. In the refusal tests a sentinel replaces the runner or the environment. Nothing runs on a sealed trace before test-open |
 | S3-38 | Gate 3A results, at commit `c4ea160`. Tests: 1,070 frozen, 110 Stage 2 and 108 Stage 3 passed, with 0 skipped and 0 warnings; the mutation check killed 23 of 23. D3 passed for both models. D4 on the 21 validation traces: `sim_hpa` −0.4275427372720152, `tuned_reactive_threshold` −0.39800591889836406, `CONST-QUOTA` −0.2631164871082077, so the exit threshold of Section 5.4 is −0.3775427372720152. No Stage 2 selected checkpoint is below it (M4 mean −0.2935, best seed −0.3288), so S3-23 is not triggered. D5: 0.2137 s per `static` replay. D6 at P = 4 with the 1.29 overrun: Gate 3B 3.50 h, including 0.66 h of F2 precompute; Gate 3C at N = 15, 2.41–5.90 h |
+| S3-39 | **Torch-runtime check before selection.** A read-only script opens each run's `summary.json` and requires `torch_runtime_start == torch_runtime_end == rl.settings.EXPECTED_TORCH_RUNTIME`. It prints one line per run and exits non-zero on any mismatch or if there are not exactly 30 runs. Its log is `torch_runtime_check.log`. |
+| S3-40 | **Baseline check against S3-38.** `select-screening` recomputes the baselines and writes `gate3b_selection.json` in the same call. Right after it, `exit_rule.baseline_scores` is compared with S3-38 by exact float equality; the `repr` strings are compared too. Nothing in the file is used before that comparison passes. Its log is `baseline_check.log`. |
+| S3-41 | **Report statistics.** The SD of a model and arm is the sample SD (n − 1) of its three selected-checkpoint scores, as for σ_plan. The explained variance of a run is the mean of its logged values over iterations 341–360; models and arms report the mean and sample SD of those over seeds. |
+| S3-42 | **Campaign wall time.** The makespan is the launcher command's own wall time, from `time`. A wait for mains power before the command starts is not part of it. A run's wall time is the launcher's `seconds` for its worker process. |
+| S3-43 | **Results in the repository.** Applying S3-22, Gate 3B copies `gate3b_selection.json`, `campaign_log.jsonl` and the Gate 3B report to `results/stage3/gate3b/`, byte-identical. Run directories, the F2 cache and the logs stay outside, with their SHA-256 in that report's Section 1. |
+| S3-44 | **Descriptive pod-seconds replay after the close of Stage 3.** Authorized 2026-12-05 to fill an evidence gap: Gate 3B recorded only S_val. A script outside `rl3/` replayed the 30 selected checkpoints on the 21 validation traces at commit `8dbba42` through the frozen `run_episode`. It also ran `static`, `sim_hpa`, `tuned_reactive_threshold` and the CONST-QUOTA reference on the same traces. The authorization did not name these four, but they had already run on these traces in D4 and the selection. It reproduced every S_val, per-trace cost and baseline score exactly before reporting pod-seconds and the cost terms. The script, its summary and its note are copied byte-identical to `results/stage3/podseconds/`; the episode rows stay outside the repository. Descriptive only: it changes no Gate 3B decision, uses no sealed trace, runs no test and does not modify `rl3/`. |
+| S3-45 | Gate 3B results, at commit `870be2c`; report accepted 2026-12-09. Tests: 1,070 frozen, 110 Stage 2 and 108 Stage 3 passed, with 0 skipped and 0 warnings; the mutation check killed 23 of 23. All 30 screening runs completed 360 iterations with status `completed`, with no incident, restart or resume, and each recorded the expected torch runtime at its start and end. For each seed the 10 runs saw identical trace sequences. Makespan 3.159 h, 0.90 of the approved 3.50 h. Arms (Section 5.3): M4 F0, mean −0.299788882267205; M3-self-loop F123, mean −0.32525680545543745, the primary pair. Exit rule (Section 5.4): the primary mean is not below −0.3775427372720152, so Stage 3 stopped after Gate 3B, the sealed suite was never evaluated and the Gate 3B findings are exploratory. σ_plan 0.06 (the floor) and N = 15 (power 0.85146) were computed and not used. The checkpoints and summaries record "SPEC_04 1.0.1", so from version 1.0.2 on `RL3Controller` refuses them and the launcher treats the runs as incomplete: replaying them or rerunning the selection needs a checkout of `8dbba42`, and the screening launcher must not be run on the Gate 3B campaign directory |
+| S3-46 | Step-2 power (Section 5.5) equals step-1 power at every N by construction. With true difference −0.05 and margin 0, the step-2 statistic has the same distribution as the step-1 statistic with true difference 0 and margin 0.05, and S3-24 gives both the same generator. So it adds no information. Section 5.5 is left unchanged because Gate 3C will not run; a later stage that reuses it needs a different step-2 quantity, such as the probability of passing both steps |
 
 S3-24 to S3-38 were added in version 1.0.1, after the Gate 3A audit and before any screening
 run. S3-24 to S3-36 record choices the Gate 3A code makes where this document was silent,
@@ -515,6 +523,13 @@ S3-37 records the ruling on Gate 3A report item 5.1, and S3-38 records the Gate 
 S3-18 was amended in the same version so that `spec_version` follows this document's
 version. None changes a formula, budget, arm, selection rule, exit rule, power rule, guard or
 acceptance test.
+
+S3-39 to S3-46 were added in version 1.0.2, after the Gate 3B audit. S3-39 to S3-43 record
+choices the Gate 3B work made where this document was silent, S3-44 records a descriptive
+replay authorized after Gate 3B, S3-45 records the Gate 3B results, and S3-46 records a
+finding about the step-2 power of Section 5.5. None changes a formula, budget, arm,
+selection rule, exit rule, power rule, guard or acceptance test. Stage 3 stopped after
+Gate 3B: Gate 3C did not run, and the sealed suite was never evaluated.
 
 ### 9.1 Open trade-offs for audit
 
@@ -541,6 +556,8 @@ acceptance test.
 | 3C | final runs, test-open commit, one sealed evaluation, analysis, report | authorization after the 3B audit; a separate go-ahead for the test-open commit and the sealed evaluation |
 
 Passing a gate's tests does not authorize the next gate.
+
+Stage 3 stopped after Gate 3B under Section 5.4 (S3-45). Gate 3C did not run.
 
 **Planning estimate, before D6** [measured in Gate 2C]: a 360-iteration run took 18–25
 minutes on the M2 at one thread. At P = 4, with the 1.29 overrun factor used for Gate 2C,

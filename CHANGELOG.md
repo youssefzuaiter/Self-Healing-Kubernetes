@@ -70,6 +70,11 @@ releases; milestones are git tags.
   and all completed. The primary pair, M3-self-loop with F123, has a mean `S_val` of −0.3253.
   That is not below the exit threshold of −0.3775, so Stage 3 stops after Gate 3B, the sealed
   suite stays unspent and the findings are exploratory.
+- The Stage 3 pod-seconds replay in `results/stage3/podseconds/` (S3-44): the script, its
+  summary and its note, copied byte-identical. It replayed the 30 selected Gate 3B
+  checkpoints and four reference controllers on the 21 validation traces at `8dbba42`. 28
+  of the 30 runs use more pod-seconds than `tuned_reactive_threshold`, and 29 more than
+  `sim_hpa`. Descriptive only.
 
 ### Changed
 
@@ -113,6 +118,13 @@ releases; milestones are git tags.
   −0.3775427372720152. S3-18 now ties `spec_version` to the document's version. No formula,
   budget, rule or acceptance test changes. `rl3/settings.py` reports `1.0.1`, and
   `rl3/tests/check_frozen3.py` pins the new file hash.
+- `docs/SPEC_04_STAGE3.md` is bumped to `1.0.2` after the Gate 3B audit. S3-39 to S3-43
+  record the choices the Gate 3B work made where the spec is silent, S3-44 records the
+  pod-seconds replay, S3-45 records the Gate 3B results and that Stage 3 stopped after
+  Gate 3B, and S3-46 records that the step-2 power repeats step 1. No formula, budget,
+  rule or acceptance test changes. `rl3/settings.py` reports `1.0.2`, and
+  `rl3/tests/check_frozen3.py` pins the new file hash. Gate 3B checkpoints record `1.0.1`
+  and load only at `870be2c` to `8dbba42`.
 - `README.md` describes Gate 3B: its runs, the selection, the exit rule, the screening scores
   and how to run the campaign.
 

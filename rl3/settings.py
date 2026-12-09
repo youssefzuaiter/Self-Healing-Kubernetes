@@ -4,9 +4,9 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
-SPEC_VERSION = "1.0.1"
+SPEC_VERSION = "1.0.2"
 SPEC_FILE = "docs/SPEC_04_STAGE3.md"
-SPEC_SHA256 = "7d6a66562b27dfd7278ba634c0426f546e12ce13c5f6bbc17c910ae634980bb7"  # Version 1.0.1
+SPEC_SHA256 = "04c8ee1a693e377e8c4fa3eb03a4d365ce83ec04be5755527ae4b98274c3129f"  # Version 1.0.2
 SPEC_LABEL = f"SPEC_04 {SPEC_VERSION}"
 ADAPTER_SCHEMA = "3.0.0"
 STAGE2_TAG = "stage-2-frozen"
