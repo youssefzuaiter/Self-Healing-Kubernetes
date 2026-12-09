@@ -1,0 +1,33 @@
+Baseline suite passed in 151 s.
+
+killed             arms       F1 mask skipped in the PPO loss                  test_at3_arm_1_f1_ppo_update_leaves_the_plus_two_output_row_bit_identical
+killed             arms       F1 mask not applied by the evaluation controller test_at3_arm_6_f1_checkpoint_loads_in_stage2_and_the_stage3_controller_reapplies_the_mask
+killed             arms       F3 bias on the wrong index                       test_at3_arm_3_f3_sets_only_the_hold_bias_and_starts_near_seventy_percent_hold
+killed             reward     F2 scaling leaks into validation                 test_f2_validation_scores_equal_stage2_validation_of_the_same_weights
+killed             reward     F2 divides by C_static, not C_static/360         test_at3_arm_4_f2_divides_each_column_by_its_static_cost_per_step
+killed             reward     static cache keyed by trace name                 test_at3_arm_4_static_cache_never_trusts_an_entry_under_another_sha
+killed             sealed     sealed guard skipped                             test_at3_eq_2_evaluation_manifests_equal_frozen_run_episode_output
+killed             sealed     test-open commit check skipped                   test_at3_seal_1_the_test_open_checks_refuse_every_unsafe_state
+killed             analysis   step 1 accepts either baseline                   test_at3_ana_1_step_one_is_no_worse_by_0_05_and_needs_both_baselines
+killed             analysis   step 2 runs when step 1 failed                   test_at3_ana_1_step_two_runs_only_after_step_one_passes
+killed             analysis   margin sign flipped                              test_at3_ana_1_step_one_is_no_worse_by_0_05_and_needs_both_baselines
+killed             analysis   n counts seeds x traces                          test_at3_ana_1_step_one_is_no_worse_by_0_05_and_needs_both_baselines
+killed             selection  selection takes the last checkpoint              test_final_selection_records_roles_once_and_refuses_an_incomplete_campaign
+killed             selection  exit rule uses max instead of min                test_screening_selection_records_pair_exit_rule_and_power
+killed             power      one-sided alpha 0.05                             test_screening_selection_records_pair_exit_rule_and_power
+killed             arms       F3 bias re-applied when a checkpoint loads       test_loading_a_trained_f123_checkpoint_keeps_its_trained_hold_bias
+killed             selection  arm ties go to the later arm                     test_at3_sel_2_arm_ties_go_to_the_earlier_arm_and_pair_ties_go_to_m4
+killed             selection  pair ties go to M3-self-loop                     test_at3_sel_2_arm_ties_go_to_the_earlier_arm_and_pair_ties_go_to_m4
+killed             sealed     checkpoint SHA-256 not verified                  test_at3_seal_1_checkpoints_load_only_when_their_sha256_matches
+killed             sealed     rerun allowed without authorization              test_at3_seal_2_a_second_evaluation_needs_a_rerun_authorization_and_the_ledger_records_each
+killed             launcher   run checkpoints not verified                     test_resume_skips_complete_runs_and_moves_incomplete_ones_aside
+killed             launcher   a summary from another arm accepted              test_a_summary_from_another_arm_scheme_or_spec_is_incomplete
+killed             analysis   G4 against the worse baseline                    test_at3_ana_2_guards_match_hand_computed_values
+
+required: 23/23 killed
+
+equivalent edits (not required):
+  rl3/checkpoint.py without prepare_agent: RL3Controller re-applies the mask itself; the loader's call is a second layer, so removing either one alone leaves every controller masked
+  StaticCostCache.cost without require_open_trace: static_cost checks the same guard before every replay
+~/rl_autoscaler_artifacts/venv-rl/bin/python -B rl3/mutation_check.py  2315.07s user 196.65s system 326% cpu 12:50.27 total
+exit 0

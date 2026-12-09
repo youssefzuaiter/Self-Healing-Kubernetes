@@ -52,6 +52,29 @@ releases; milestones are git tags.
   The exploratory primary family rejects a zero mean for both `D_msg` and `D_rec` under Holm.
   On the canonical suite every learned model's cost relative to `static` was higher than
   each frozen baseline's.
+- Local tag `stage-2-frozen` at `8404789`, freezing Stage 2 for Stage 3.
+- Stage 3 specification `docs/SPEC_04_STAGE3.md`, version `1.0.0`, signed off together with
+  the Stage 3 plan. It tests three training fixes for over-provisioning (F1 symmetric
+  choices, F2 endpoint-aligned reward, F3 hold-biased start) in screening, then one
+  confirmatory test on a new sealed suite.
+- Gate 3A of Stage 3 in `rl3/`: the training loop with the `STAGE2` and `STAGE3` seed
+  schemes, the five arms, the static-cost cache, the sealed-suite builder, the Stage 3
+  adapter, the screening and final-run launchers, the selection and exit rules, the power
+  calculation, the test-open manifest, the guarded sealed evaluation, the analysis and the
+  diagnostics D1 to D6. 108 tests in `rl3/tests/check_*.py`, run in their own process, and
+  the mutation check `rl3/mutation_check.py` with 23 mutants. No screening or final run,
+  and nothing run on a sealed trace.
+- The Gate 3A report and diagnostics D1 to D6 in `results/stage3/gate3a/`.
+- The Gate 3B screening results in `results/stage3/gate3b/`: the report, the selection
+  `gate3b_selection.json` and the campaign log. The 30 screening runs trained at `870be2c`
+  and all completed. The primary pair, M3-self-loop with F123, has a mean `S_val` of −0.3253.
+  That is not below the exit threshold of −0.3775, so Stage 3 stops after Gate 3B, the sealed
+  suite stays unspent and the findings are exploratory.
+- The Stage 3 pod-seconds replay in `results/stage3/podseconds/` (S3-44): the script, its
+  summary and its note, copied byte-identical. It replayed the 30 selected Gate 3B
+  checkpoints and four reference controllers on the 21 validation traces at `8dbba42`. 28
+  of the 30 runs use more pod-seconds than `tuned_reactive_threshold`, and 29 more than
+  `sim_hpa`. Descriptive only.
 
 ### Changed
 
@@ -88,6 +111,22 @@ releases; milestones are git tags.
 - `RLController` accepts an optional name, so every held-out checkpoint has a unique
   manifest name. The Gate 2B launcher's run spec carries a variant. Gate 2B behaviour is
   unchanged.
+- `docs/SPEC_04_STAGE3.md` is bumped to `1.0.1` after the Gate 3A audit and before any
+  screening run. S3-24 to S3-36 record the choices the Gate 3A code makes where the spec is
+  silent, S3-37 records the ruling on generating sealed traces in four tests and the
+  test-open manifest, and S3-38 records the Gate 3A results, including the exit threshold
+  −0.3775427372720152. S3-18 now ties `spec_version` to the document's version. No formula,
+  budget, rule or acceptance test changes. `rl3/settings.py` reports `1.0.1`, and
+  `rl3/tests/check_frozen3.py` pins the new file hash.
+- `docs/SPEC_04_STAGE3.md` is bumped to `1.0.2` after the Gate 3B audit. S3-39 to S3-43
+  record the choices the Gate 3B work made where the spec is silent, S3-44 records the
+  pod-seconds replay, S3-45 records the Gate 3B results and that Stage 3 stopped after
+  Gate 3B, and S3-46 records that the step-2 power repeats step 1. No formula, budget,
+  rule or acceptance test changes. `rl3/settings.py` reports `1.0.2`, and
+  `rl3/tests/check_frozen3.py` pins the new file hash. Gate 3B checkpoints record `1.0.1`
+  and load only at `870be2c` to `8dbba42`.
+- `README.md` describes Gate 3B: its runs, the selection, the exit rule, the screening scores
+  and how to run the campaign.
 
 ## [stage-1b-frozen] - 2026-11-25
 

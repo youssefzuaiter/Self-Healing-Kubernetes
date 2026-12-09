@@ -70,6 +70,13 @@ all 54 mutants were caught.
 python -B rl/mutation_check.py
 ```
 
+If you changed `rl3/`, run the Stage 3 tests (see below) and the Stage 3 mutation check.
+Exit code 0 means all 23 mutants were caught.
+
+```bash
+python -B rl3/mutation_check.py
+```
+
 ## Where changes go
 
 | Change | Location |
@@ -78,6 +85,8 @@ python -B rl/mutation_check.py
 | Stage 2 tests | `rl/tests/check_*.py`, run as a separate pytest process |
 | Stage 2 dependencies | `requirements-rl.txt`, never `requirements.txt` |
 | Stage 2 decisions | SPEC_03 Section 7.1, because `docs/DECISIONS.md` is frozen |
+| Stage 3 code and tests | `rl3/` and `rl3/tests/check_*.py`; `rl/` is frozen at `stage-2-frozen` |
+| Stage 3 decisions | SPEC_04 Section 9 |
 
 Stage 2 tests must not go in `tests/`. A frozen Stage 1A test checks that `torch` is never
 imported in its process, and the mutation check copies only `sim/` and `tests/`. Run the
@@ -88,6 +97,14 @@ python -B -m pytest -v -p no:cacheprovider -o python_files='check_*.py' rl/tests
 ```
 
 `sim/` must never import `rl/` or `torch`, and `rl/` uses only the public frozen API.
+Stage 3 tests follow the same rule: name them `check_*.py`, never `test_*.py`, and run them
+with:
+
+```bash
+python -B -m pytest -q -p no:cacheprovider -o python_files='check_*.py' rl3/tests
+```
+
+`rl3/` uses only public names of `sim/` and `rl/`, and neither imports `rl3/`.
 
 ## Dependency updates
 
