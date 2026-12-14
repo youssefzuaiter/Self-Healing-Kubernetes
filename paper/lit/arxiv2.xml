@@ -1,0 +1,119 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/XDxPDpKvfi4SDQYnt6LGsFhyFsg</id>
+  <title>arXiv Query: search_query=&amp;id_list=2605.26418,2507.17128,2403.08798,2311.18659&amp;start=0&amp;max_results=10</title>
+  <updated>2026-12-05T13:28:10Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=10&amp;id_list=2605.26418,2507.17128,2403.08798,2311.18659" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>4</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2311.18659v2</id>
+    <title>Comparison of Autoscaling Frameworks for Containerised Machine-Learning-Applications in a Local and Cloud Environment</title>
+    <updated>2024-02-25T20:12:31Z</updated>
+    <link href="https://arxiv.org/abs/2311.18659v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2311.18659v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>When deploying machine learning (ML) applications, the automated allocation of computing resources-commonly referred to as autoscaling-is crucial for maintaining a consistent inference time under fluctuating workloads. The objective is to maximize the Quality of Service metrics, emphasizing performance and availability, while minimizing resource costs. In this paper, we compare scalable deployment techniques across three levels of scaling: at the application level (TorchServe, RayServe) and the container level (K3s) in a local environment (production server), as well as at the container and machine levels in a cloud environment (Amazon Web Services Elastic Container Service and Elastic Kubernetes Service). The comparison is conducted through the study of mean and standard deviation of inference time in a multi-client scenario, along with upscaling response times. Based on this analysis, we propose a deployment strategy for both local and cloud-based environments.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-11-30T16:08:17Z</published>
+    <arxiv:comment>6 pages, 3 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Christian Schroeder</name>
+    </author>
+    <author>
+      <name>Rene Boehm</name>
+    </author>
+    <author>
+      <name>Alexander Lampe</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.26418v3</id>
+    <title>When Does Deep RL Beat Calibrated Baselines? A Benchmark Study on Adaptive Resource Control</title>
+    <updated>2026-06-14T01:11:51Z</updated>
+    <link href="https://arxiv.org/abs/2605.26418v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.26418v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A properly calibrated rule-based autoscaler can beat every one of six mainstream deep reinforcement learning (DRL) algorithms on cost across every workload we test - so when, if ever, does DRL actually help? We study this in RLScale-Bench, a reproducible benchmark and evaluation protocol for DRL on adaptive resource control, where an agent allocates compute to a dynamic workload under cost and service-level constraints. We evaluate PPO, DQN, A2C, SAC, TD3, and DDPG under matched architectures, training budgets, and reward functions against a calibrated rule-based baseline across six workload patterns and five seeds (240 runs), instantiate the benchmark on Kubernetes Horizontal Pod Autoscaling, and probe distribution-shift generalization. Three findings challenge common assumptions: (i) the calibrated controller achieves the lowest cost on all six workloads, though it trails the best RL agents on bursty and flash traffic; (ii) discrete-action algorithms outperform continuous-action ones by one to two orders of magnitude in constraint violations due to action-space mismatch; and (iii) no single algorithm dominates across workloads, with rankings shifting by up to four positions. The bottleneck in RL-based resource control is not algorithm selection but baseline calibration, reward engineering, and realistic evaluation protocols.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-26T01:07:42Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Guilin Zhang</name>
+    </author>
+    <author>
+      <name>Chuanyi Sun</name>
+    </author>
+    <author>
+      <name>Kai Zhao</name>
+    </author>
+    <author>
+      <name>Xu Chu</name>
+    </author>
+    <author>
+      <name>Shahryar Sarkani</name>
+    </author>
+    <author>
+      <name>John Fossaceca</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2403.08798v1</id>
+    <title>Self-adaptive, Requirements-driven Autoscaling of Microservices</title>
+    <updated>2024-02-02T03:00:05Z</updated>
+    <link href="https://arxiv.org/abs/2403.08798v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2403.08798v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Microservices architecture offers various benefits, including granularity, flexibility, and scalability. A crucial feature of this architecture is the ability to autoscale microservices, i.e., adjust the number of replicas and/or manage resources. Several autoscaling solutions already exist. Nonetheless, when employed for diverse microservices compositions, current solutions may exhibit suboptimal resource allocations, either exceeding the actual requirements or falling short. This can in turn lead to unbalanced environments, downtime, and undesirable infrastructure costs. We propose MS-RA, a self-adaptive, requirements-driven solution for microservices autoscaling. MS-RA utilizes service-level objectives (SLOs) for real-time decision making. Our solution, which is customizable to specific needs and costs, facilitates a more efficient allocation of resources by precisely using the right amount to meet the defined requirements. We have developed MS-RA based on the MAPE-K self-adaptive loop, and have evaluated it using an open-source microservice-based application. Our results indicate that MS-RA considerably outperforms the horizontal pod autoscaler (HPA), the industry-standard Kubernetes autoscaling mechanism. It achieves this by using fewer resources while still ensuring the satisfaction of the SLOs of interest. Specifically, MS-RA meets the SLO requirements of our case-study system, requiring at least 50% less CPU time, 87% less memory, and 90% fewer replicas compared to the HPA.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-02-02T03:00:05Z</published>
+    <arxiv:comment>This paper has been accepted at the 19th International Conference on Software Engineering for Adaptive and Self-Managing Systems (SEAMS 2024)</arxiv:comment>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>João Paulo Karol Santos Nunes</name>
+    </author>
+    <author>
+      <name>Shiva Nejati</name>
+    </author>
+    <author>
+      <name>Mehrdad Sabetzadeh</name>
+    </author>
+    <author>
+      <name>Elisa Yumi Nakagawa</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2507.17128v2</id>
+    <title>Auto-scaling Approaches for Microservice Applications: A Survey and Taxonomy</title>
+    <updated>2026-03-09T04:14:28Z</updated>
+    <link href="https://arxiv.org/abs/2507.17128v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2507.17128v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Microservice applications are created as loosely coupled application components and they leverage cloud elasticity to reduce costs and increase development speed. However, microservice applications exhibit complex interactions among dynamically evolving services and highly variable workloads, posing significant challenges to auto-scaling mechanisms. Key issues include service dependency management, performance profiling, anomaly detection, workload characterization, and fine-grained resource allocation. To address these challenges, recent auto-scaling approaches leverage historical and runtime data to adapt resource provisioning and optimize system efficiency. Since 2018, marked by the graduation of Kubernetes as the first Cloud Native Computing Foundation (CNCF) project, microservice applications have been widely deployed on standardized orchestration platforms, fundamentally shifting auto-scaling from coarse-grained to service-level, dependency-aware strategies. Accordingly, this paper surveys state-of-the-art auto-scaling approaches for microservice applications since 2018 and presents a taxonomy along five dimensions: infrastructure, architecture, scaling methods, optimization objectives, and behavior modeling. These perspectives collectively target key objectives, including resource efficiency, cost efficiency, and Service Level Agreement (SLA) assurance, aiming to balance system optimization with SLA compliance. We further present a comprehensive comparison and in-depth analysis of representative approaches, examining their core features, strengths, limitations, and applicable scenarios, as well as their performance across diverse environments and workload conditions.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-07-23T02:04:40Z</published>
+    <arxiv:comment>14 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Minxian Xu</name>
+    </author>
+    <author>
+      <name>Junhan Liao</name>
+    </author>
+    <author>
+      <name>Linfeng Wen</name>
+    </author>
+    <author>
+      <name>Huaming Wu</name>
+    </author>
+    <author>
+      <name>Kejiang Ye</name>
+    </author>
+    <author>
+      <name>Rajkumar Buyya</name>
+    </author>
+    <author>
+      <name>Chengzhong Xu</name>
+    </author>
+  </entry>
+</feed>

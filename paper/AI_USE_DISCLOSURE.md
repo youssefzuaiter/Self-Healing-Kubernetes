@@ -1,0 +1,81 @@
+# AI-use disclosure for ICLR 2027 (a workshop)
+
+**Status: confirmed by the author on 2026-12-14** ("Yes, it's accurate"), covering the
+paper statement, the CRediT roles and the form version below.
+
+Written 2026-12-14 with ARS disclosure mode, venue track (`--venue=ICLR`). The paper's own
+statement is in `DRAFT.md`, under Statements. This file records where each fact comes
+from, gives the shorter form version, and says where each one goes.
+
+## Policy and decision
+
+- **ICLR 2027 AI Policy for Authors**, https://iclr.cc/Conferences/2027/AIPolicyForAuthors,
+  read 2026-12-10. Disclosure goes in two places: a section of the paper, which does not
+  count toward the page limit, and the submission form. The required tasks include
+  developing models or frameworks, proposing hypotheses, designing experiments,
+  implementing methods, generating synthetic data and interpreting results. The authors
+  are responsible for any falsehood, plagiarism or misrepresentation an LLM produces.
+- **ICLR 2027 Workshop Guidance**, https://iclr.cc/Conferences/2027/WorkshopGuidelines.
+  Workshops are recommended to follow the ICLR policy but may set their own. **The Tiny
+  Papers track does not permit AI-generated content, so this paper cannot go there.**
+  Re-check the chosen workshop's own call for papers.
+- **Decision: disclosure required.** AI tools did research tasks and wrote the text.
+
+## Where each fact comes from
+
+| Fact | Value | Source |
+|---|---|---|
+| Tools | Gemini (Google), ChatGPT (OpenAI), Claude Code (Anthropic). No versions are given; ICLR does not require them. | Author, 2026-12-14; session record |
+| Gemini and ChatGPT tasks | The research idea and designs behind SPEC_01–03 and the long prompts of 6–28 Nov, plus the "independent audit" critiques | Author: "it was a mix of the best ideas that i got from gemini and chatgpt"; "i just made the ai fight with each other about who got the best idea" |
+| Claude Code tasks | Specs, all code and tests, Stage 3 proposals and reports, literature and citations, figures, simulated review, the whole manuscript | Session record and git history (34 of 41 commits on main carry a Claude co-author line) |
+| Author's own checking | None by hand | Author, 2026-12-14: "nothing" |
+| Full responsibility | Accepted | Author, 2026-12-14: "yes i do but i just supervised" |
+| AI listed as an author | No | Author line |
+
+## Use inventory
+
+| Category | Status | Tool and use |
+|---|---|---|
+| Research design (models, hypotheses, experiments) | USED | Gemini and ChatGPT: idea and designs. Claude Code: specs, Stage 3 design, Section 7 explanations |
+| Implementation and synthetic data | USED | Claude Code: simulator, shield, workload generators, training and analysis code |
+| Analysis and interpretation | USED | Claude Code: statistics, stage reports, interpretation |
+| Research assistance | USED | Claude Code: literature search, summaries, research gap |
+| Citation checking and formatting | USED | Claude Code: Crossref, arXiv API, publisher records; APA and BibTeX |
+| Drafting, revision and editing | USED | Claude Code: whole manuscript, title, abstract, structure |
+| Figures | USED | Claude Code: all four figures, from the result files |
+| Simulated peer review | USED | Claude Code (ARS reviewer): two rounds on the draft |
+| Theory or proofs, translation, external datasets | NOT USED | The paper has none of these |
+
+## Submission-form version
+
+For the OpenReview field (plain text):
+
+> Gemini (Google) and ChatGPT (OpenAI) proposed and critiqued the research idea and the
+> designs of the simulator, workloads, baselines and Stage 2 training protocol; the author
+> had the tools critique one another and chose among their proposals. Claude Code
+> (Anthropic) wrote the specifications and all code and tests, proposed the Stage 3 fixes
+> and exit rule, interpreted the results, searched the literature and checked every
+> citation, made the figures, ran simulated reviews, and drafted the whole paper. The
+> author approved each stage on the basis of automated tests, cross-review between the AI
+> tools and a script that recomputes the reported numbers, and did not re-check results
+> or text by hand. No AI tool is an author. The author takes full responsibility for the
+> content.
+
+## Placement
+
+1. **Paper:** the "AI-use statement" paragraph under Statements, after the main text. ICLR
+   says this section does not count toward the page limit.
+2. **Submission form:** the version above, in the AI-use field of the OpenReview form.
+3. **Workshop:** if the chosen workshop sets its own policy, follow it and re-check both.
+
+## If you check things yourself
+
+Two passages describe what the author did. If you read the whole paper and check the
+★ rows in `NUMBERS_TO_CHECK.md` yourself, they can change:
+
+- AI-use statement: "The author approved stages on the basis of these checks and did not
+  re-check results or text by hand." becomes "The author read the full manuscript and
+  checked the main results against the result files."
+- CRediT: add validation and writing (review and editing) to the author's roles.
+
+Change them only after you have done it.

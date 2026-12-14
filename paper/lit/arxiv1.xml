@@ -1,0 +1,660 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/i3GGNotC8kbD10hfQj8zsjLJz6g</id>
+  <title>arXiv Query: search_query=&amp;id_list=2108.13264,2005.12729,2406.03980,2006.05990,2304.01315,1806.08295,1708.04133,1703.02660,1803.07055,1707.06347,1506.02438,2105.14491,1710.10903,1602.07714,2006.14171,1412.6980,2205.07802,2407.17032,1912.01703,1812.06298,2112.14845&amp;start=0&amp;max_results=50</title>
+  <updated>2026-12-05T13:26:14Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=50&amp;id_list=2108.13264,2005.12729,2406.03980,2006.05990,2304.01315,1806.08295,1708.04133,1703.02660,1803.07055,1707.06347,1506.02438,2105.14491,1710.10903,1602.07714,2006.14171,1412.6980,2205.07802,2407.17032,1912.01703,1812.06298,2112.14845" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>50</opensearch:itemsPerPage>
+  <opensearch:totalResults>21</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/1803.07055v1</id>
+    <title>Simple random search provides a competitive approach to reinforcement learning</title>
+    <updated>2018-03-19T17:35:14Z</updated>
+    <link href="https://arxiv.org/abs/1803.07055v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1803.07055v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A common belief in model-free reinforcement learning is that methods based on random search in the parameter space of policies exhibit significantly worse sample complexity than those that explore the space of actions. We dispel such beliefs by introducing a random search method for training static, linear policies for continuous control problems, matching state-of-the-art sample efficiency on the benchmark MuJoCo locomotion tasks. Our method also finds a nearly optimal controller for a challenging instance of the Linear Quadratic Regulator, a classical problem in control theory, when the dynamics are not known. Computationally, our random search algorithm is at least 15 times more efficient than the fastest competing model-free methods on these benchmarks. We take advantage of this computational efficiency to evaluate the performance of our method over hundreds of random seeds and many different hyperparameter configurations for each benchmark task. Our simulations highlight a high variability in performance in these benchmark tasks, suggesting that commonly used estimations of sample efficiency do not adequately evaluate the performance of RL algorithms.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.OC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-03-19T17:35:14Z</published>
+    <arxiv:comment>22 pages, 5 figures, 9 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Horia Mania</name>
+    </author>
+    <author>
+      <name>Aurelia Guy</name>
+    </author>
+    <author>
+      <name>Benjamin Recht</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1708.04133v1</id>
+    <title>Reproducibility of Benchmarked Deep Reinforcement Learning Tasks for Continuous Control</title>
+    <updated>2017-08-10T19:20:15Z</updated>
+    <link href="https://arxiv.org/abs/1708.04133v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1708.04133v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Policy gradient methods in reinforcement learning have become increasingly prevalent for state-of-the-art performance in continuous control tasks. Novel methods typically benchmark against a few key algorithms such as deep deterministic policy gradients and trust region policy optimization. As such, it is important to present and use consistent baselines experiments. However, this can be difficult due to general variance in the algorithms, hyper-parameter tuning, and environment stochasticity. We investigate and discuss: the significance of hyper-parameters in policy gradients for continuous control, general variance in the algorithms, and reproducibility of reported results. We provide guidelines on reporting novel results as comparisons against baseline methods such that future researchers can make informed decisions when investigating novel methods.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-08-10T19:20:15Z</published>
+    <arxiv:comment>Accepted to Reproducibility in Machine Learning Workshop, ICML'17</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Riashat Islam</name>
+    </author>
+    <author>
+      <name>Peter Henderson</name>
+    </author>
+    <author>
+      <name>Maziar Gomrokchi</name>
+    </author>
+    <author>
+      <name>Doina Precup</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1710.10903v3</id>
+    <title>Graph Attention Networks</title>
+    <updated>2018-02-04T19:13:29Z</updated>
+    <link href="https://arxiv.org/abs/1710.10903v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1710.10903v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present graph attention networks (GATs), novel neural network architectures that operate on graph-structured data, leveraging masked self-attentional layers to address the shortcomings of prior methods based on graph convolutions or their approximations. By stacking layers in which nodes are able to attend over their neighborhoods' features, we enable (implicitly) specifying different weights to different nodes in a neighborhood, without requiring any kind of costly matrix operation (such as inversion) or depending on knowing the graph structure upfront. In this way, we address several key challenges of spectral-based graph neural networks simultaneously, and make our model readily applicable to inductive as well as transductive problems. Our GAT models have achieved or matched state-of-the-art results across four established transductive and inductive graph benchmarks: the Cora, Citeseer and Pubmed citation network datasets, as well as a protein-protein interaction dataset (wherein test graphs remain unseen during training).</summary>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-10-30T12:41:12Z</published>
+    <arxiv:comment>To appear at ICLR 2018. 12 pages, 2 figures</arxiv:comment>
+    <arxiv:primary_category term="stat.ML"/>
+    <author>
+      <name>Petar Veličković</name>
+    </author>
+    <author>
+      <name>Guillem Cucurull</name>
+    </author>
+    <author>
+      <name>Arantxa Casanova</name>
+    </author>
+    <author>
+      <name>Adriana Romero</name>
+    </author>
+    <author>
+      <name>Pietro Liò</name>
+    </author>
+    <author>
+      <name>Yoshua Bengio</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2304.01315v2</id>
+    <title>Empirical Design in Reinforcement Learning</title>
+    <updated>2024-10-29T17:44:21Z</updated>
+    <link href="https://arxiv.org/abs/2304.01315v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2304.01315v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Empirical design in reinforcement learning is no small task. Running good experiments requires attention to detail and at times significant computational resources. While compute resources available per dollar have continued to grow rapidly, so have the scale of typical experiments in reinforcement learning. It is now common to benchmark agents with millions of parameters against dozens of tasks, each using the equivalent of 30 days of experience. The scale of these experiments often conflict with the need for proper statistical evidence, especially when comparing algorithms. Recent studies have highlighted how popular algorithms are sensitive to hyper-parameter settings and implementation details, and that common empirical practice leads to weak statistical evidence (Machado et al., 2018; Henderson et al., 2018). Here we take this one step further.
+  This manuscript represents both a call to action, and a comprehensive resource for how to do good experiments in reinforcement learning. In particular, we cover: the statistical assumptions underlying common performance measures, how to properly characterize performance variation and stability, hypothesis testing, special considerations for comparing multiple agents, baseline and illustrative example construction, and how to deal with hyper-parameters and experimenter bias. Throughout we highlight common mistakes found in the literature and the statistical consequences of those in example experiments. The objective of this document is to provide answers on how we can use our unprecedented compute to do good science in reinforcement learning, as well as stay alert to potential pitfalls in our empirical design.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-04-03T19:32:24Z</published>
+    <arxiv:comment>Published in JMLR 2024</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Andrew Patterson</name>
+    </author>
+    <author>
+      <name>Samuel Neumann</name>
+    </author>
+    <author>
+      <name>Martha White</name>
+    </author>
+    <author>
+      <name>Adam White</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1602.07714v2</id>
+    <title>Learning values across many orders of magnitude</title>
+    <updated>2016-08-16T05:27:17Z</updated>
+    <link href="https://arxiv.org/abs/1602.07714v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1602.07714v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Most learning algorithms are not invariant to the scale of the function that is being approximated. We propose to adaptively normalize the targets used in learning. This is useful in value-based reinforcement learning, where the magnitude of appropriate value approximations can change over time when we update the policy of behavior. Our main motivation is prior work on learning to play Atari games, where the rewards were all clipped to a predetermined range. This clipping facilitates learning across many different games with a single learning algorithm, but a clipped reward function can result in qualitatively different behavior. Using the adaptive normalization we can remove this domain-specific heuristic without diminishing overall performance.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.NE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2016-02-24T21:14:52Z</published>
+    <arxiv:comment>Paper accepted for publication at NIPS 2016. This version includes the appendix</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Hado van Hasselt</name>
+    </author>
+    <author>
+      <name>Arthur Guez</name>
+    </author>
+    <author>
+      <name>Matteo Hessel</name>
+    </author>
+    <author>
+      <name>Volodymyr Mnih</name>
+    </author>
+    <author>
+      <name>David Silver</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2006.05990v1</id>
+    <title>What Matters In On-Policy Reinforcement Learning? A Large-Scale Empirical Study</title>
+    <updated>2020-06-10T17:59:03Z</updated>
+    <link href="https://arxiv.org/abs/2006.05990v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2006.05990v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In recent years, on-policy reinforcement learning (RL) has been successfully applied to many different continuous control tasks. While RL algorithms are often conceptually simple, their state-of-the-art implementations take numerous low- and high-level design decisions that strongly affect the performance of the resulting agents. Those choices are usually not extensively discussed in the literature, leading to discrepancy between published descriptions of algorithms and their implementations. This makes it hard to attribute progress in RL and slows down overall progress [Engstrom'20]. As a step towards filling that gap, we implement &gt;50 such ``choices'' in a unified on-policy RL framework, allowing us to investigate their impact in a large-scale empirical study. We train over 250'000 agents in five continuous control environments of different complexity and provide insights and practical recommendations for on-policy training of RL agents.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-06-10T17:59:03Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Marcin Andrychowicz</name>
+    </author>
+    <author>
+      <name>Anton Raichuk</name>
+    </author>
+    <author>
+      <name>Piotr Stańczyk</name>
+    </author>
+    <author>
+      <name>Manu Orsini</name>
+    </author>
+    <author>
+      <name>Sertan Girgin</name>
+    </author>
+    <author>
+      <name>Raphael Marinier</name>
+    </author>
+    <author>
+      <name>Léonard Hussenot</name>
+    </author>
+    <author>
+      <name>Matthieu Geist</name>
+    </author>
+    <author>
+      <name>Olivier Pietquin</name>
+    </author>
+    <author>
+      <name>Marcin Michalski</name>
+    </author>
+    <author>
+      <name>Sylvain Gelly</name>
+    </author>
+    <author>
+      <name>Olivier Bachem</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2006.14171v3</id>
+    <title>A Closer Look at Invalid Action Masking in Policy Gradient Algorithms</title>
+    <updated>2022-05-31T01:58:03Z</updated>
+    <link href="https://arxiv.org/abs/2006.14171v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2006.14171v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In recent years, Deep Reinforcement Learning (DRL) algorithms have achieved state-of-the-art performance in many challenging strategy games. Because these games have complicated rules, an action sampled from the full discrete action distribution predicted by the learned policy is likely to be invalid according to the game rules (e.g., walking into a wall). The usual approach to deal with this problem in policy gradient algorithms is to "mask out" invalid actions and just sample from the set of valid actions. The implications of this process, however, remain under-investigated. In this paper, we 1) show theoretical justification for such a practice, 2) empirically demonstrate its importance as the space of invalid actions grows, and 3) provide further insights by evaluating different action masking regimes, such as removing masking after an agent has been trained using masking. The source code can be found at https://github.com/vwxyzjn/invalid-action-masking</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-06-25T04:47:09Z</published>
+    <arxiv:comment>Accepted into the proceedings of International FLAIRS Conference Proceedings, Vol. 35 (2022)</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <arxiv:journal_ref>FLAIRS. Vol. 35 (2022)</arxiv:journal_ref>
+    <author>
+      <name>Shengyi Huang</name>
+    </author>
+    <author>
+      <name>Santiago Ontañón</name>
+    </author>
+    <arxiv:doi>10.32473/flairs.v35i.130584</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.32473/flairs.v35i.130584" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2112.14845v3</id>
+    <title>Collective Autoscaling for Cloud Microservices</title>
+    <updated>2022-08-07T23:20:06Z</updated>
+    <link href="https://arxiv.org/abs/2112.14845v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2112.14845v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>As cloud applications shift from monoliths to loosely coupled microservices, application developers must decide how many compute resources (e.g., number of replicated containers) to assign to each microservice within an application. This decision affects both (1) the dollar cost to the application developer and (2) the end-to-end latency perceived by the application user. Today, individual microservices are autoscaled independently by adding VMs whenever per-microservice CPU or memory utilization crosses a configurable threshold. However, an application user's end-to-end latency consists of time spent on multiple microservices and each microservice might need a different number of VMs to achieve an overall end-to-end latency.
+  We present COLA, an autoscaler for microservice-based applications, which collectively allocates VMs to microservices with a global goal of minimizing dollar cost while keeping end-to-end application latency under a given target. Using 5 open-source applications, we compared COLA to several utilization and machine learning based autoscalers. We evaluate COLA across different compute settings on Google Kubernetes Engine (GKE) in which users manage compute resources, GKE standard, and a new mode of operation in which the cloud provider manages compute infrastructure, GKE Autopilot. COLA meets a desired median or tail latency target on 53 of 63 workloads where it provides a cost reduction of 19.3%, on average, over the next cheapest autoscaler. COLA is the most cost effective autoscaling policy for 48 of these 53 workloads. The cost savings from managing a cluster with COLA result in COLA paying for its training cost in a few days. On smaller applications, for which we can exhaustively search microservice configurations, we find that COLA is optimal for 90% of cases and near optimal otherwise.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="eess.SY" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-12-01T08:32:08Z</published>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Vighnesh Sachidananda</name>
+    </author>
+    <author>
+      <name>Anirudh Sivaraman</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1806.08295v2</id>
+    <title>How Many Random Seeds? Statistical Power Analysis in Deep Reinforcement Learning Experiments</title>
+    <updated>2018-07-05T06:50:33Z</updated>
+    <link href="https://arxiv.org/abs/1806.08295v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1806.08295v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Consistently checking the statistical significance of experimental results is one of the mandatory methodological steps to address the so-called "reproducibility crisis" in deep reinforcement learning. In this tutorial paper, we explain how the number of random seeds relates to the probabilities of statistical errors. For both the t-test and the bootstrap confidence interval test, we recall theoretical guidelines to determine the number of random seeds one should use to provide a statistically significant comparison of the performance of two algorithms. Finally, we discuss the influence of deviations from the assumptions usually made by statistical tests. We show that they can lead to inaccurate evaluations of statistical errors and provide guidelines to counter these negative effects. We make our code available to perform the tests.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-06-21T15:39:19Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Cédric Colas</name>
+    </author>
+    <author>
+      <name>Olivier Sigaud</name>
+    </author>
+    <author>
+      <name>Pierre-Yves Oudeyer</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1812.06298v2</id>
+    <title>Residual Policy Learning</title>
+    <updated>2019-01-03T18:11:15Z</updated>
+    <link href="https://arxiv.org/abs/1812.06298v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1812.06298v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present Residual Policy Learning (RPL): a simple method for improving nondifferentiable policies using model-free deep reinforcement learning. RPL thrives in complex robotic manipulation tasks where good but imperfect controllers are available. In these tasks, reinforcement learning from scratch remains data-inefficient or intractable, but learning a residual on top of the initial controller can yield substantial improvements. We study RPL in six challenging MuJoCo tasks involving partial observability, sensor noise, model misspecification, and controller miscalibration. For initial controllers, we consider both hand-designed policies and model-predictive controllers with known or learned transition models. By combining learning with control algorithms, RPL can perform long-horizon, sparse-reward tasks for which reinforcement learning alone fails. Moreover, we find that RPL consistently and substantially improves on the initial controllers. We argue that RPL is a promising approach for combining the complementary strengths of deep reinforcement learning and robotic control, pushing the boundaries of what either can achieve independently. Video and code at https://k-r-allen.github.io/residual-policy-learning/.</summary>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-12-15T14:47:21Z</published>
+    <arxiv:primary_category term="cs.RO"/>
+    <author>
+      <name>Tom Silver</name>
+    </author>
+    <author>
+      <name>Kelsey Allen</name>
+    </author>
+    <author>
+      <name>Josh Tenenbaum</name>
+    </author>
+    <author>
+      <name>Leslie Kaelbling</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1912.01703v1</id>
+    <title>PyTorch: An Imperative Style, High-Performance Deep Learning Library</title>
+    <updated>2019-12-03T22:06:05Z</updated>
+    <link href="https://arxiv.org/abs/1912.01703v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1912.01703v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Deep learning frameworks have often focused on either usability or speed, but not both. PyTorch is a machine learning library that shows that these two goals are in fact compatible: it provides an imperative and Pythonic programming style that supports code as a model, makes debugging easy and is consistent with other popular scientific computing libraries, while remaining efficient and supporting hardware accelerators such as GPUs.
+  In this paper, we detail the principles that drove the implementation of PyTorch and how they are reflected in its architecture. We emphasize that every aspect of PyTorch is a regular Python program under the full control of its user. We also explain how the careful and pragmatic implementation of the key components of its runtime enables them to work together to achieve compelling performance.
+  We demonstrate the efficiency of individual subsystems, as well as the overall speed of PyTorch on several common benchmarks.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MS" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-12-03T22:06:05Z</published>
+    <arxiv:comment>12 pages, 3 figures, NeurIPS 2019</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Adam Paszke</name>
+    </author>
+    <author>
+      <name>Sam Gross</name>
+    </author>
+    <author>
+      <name>Francisco Massa</name>
+    </author>
+    <author>
+      <name>Adam Lerer</name>
+    </author>
+    <author>
+      <name>James Bradbury</name>
+    </author>
+    <author>
+      <name>Gregory Chanan</name>
+    </author>
+    <author>
+      <name>Trevor Killeen</name>
+    </author>
+    <author>
+      <name>Zeming Lin</name>
+    </author>
+    <author>
+      <name>Natalia Gimelshein</name>
+    </author>
+    <author>
+      <name>Luca Antiga</name>
+    </author>
+    <author>
+      <name>Alban Desmaison</name>
+    </author>
+    <author>
+      <name>Andreas Köpf</name>
+    </author>
+    <author>
+      <name>Edward Yang</name>
+    </author>
+    <author>
+      <name>Zach DeVito</name>
+    </author>
+    <author>
+      <name>Martin Raison</name>
+    </author>
+    <author>
+      <name>Alykhan Tejani</name>
+    </author>
+    <author>
+      <name>Sasank Chilamkurthy</name>
+    </author>
+    <author>
+      <name>Benoit Steiner</name>
+    </author>
+    <author>
+      <name>Lu Fang</name>
+    </author>
+    <author>
+      <name>Junjie Bai</name>
+    </author>
+    <author>
+      <name>Soumith Chintala</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2108.13264v4</id>
+    <title>Deep Reinforcement Learning at the Edge of the Statistical Precipice</title>
+    <updated>2022-01-05T18:45:18Z</updated>
+    <link href="https://arxiv.org/abs/2108.13264v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2108.13264v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Deep reinforcement learning (RL) algorithms are predominantly evaluated by comparing their relative performance on a large suite of tasks. Most published results on deep RL benchmarks compare point estimates of aggregate performance such as mean and median scores across tasks, ignoring the statistical uncertainty implied by the use of a finite number of training runs. Beginning with the Arcade Learning Environment (ALE), the shift towards computationally-demanding benchmarks has led to the practice of evaluating only a small number of runs per task, exacerbating the statistical uncertainty in point estimates. In this paper, we argue that reliable evaluation in the few run deep RL regime cannot ignore the uncertainty in results without running the risk of slowing down progress in the field. We illustrate this point using a case study on the Atari 100k benchmark, where we find substantial discrepancies between conclusions drawn from point estimates alone versus a more thorough statistical analysis. With the aim of increasing the field's confidence in reported results with a handful of runs, we advocate for reporting interval estimates of aggregate performance and propose performance profiles to account for the variability in results, as well as present more robust and efficient aggregate metrics, such as interquartile mean scores, to achieve small uncertainty in results. Using such statistical tools, we scrutinize performance evaluations of existing algorithms on other widely used RL benchmarks including the ALE, Procgen, and the DeepMind Control Suite, again revealing discrepancies in prior comparisons. Our findings call for a change in how we evaluate performance in deep RL, for which we present a more rigorous evaluation methodology, accompanied with an open-source library rliable, to prevent unreliable results from stagnating the field.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ME" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-08-30T14:23:48Z</published>
+    <arxiv:comment>Outstanding Paper Award at NeurIPS 2021. Website: https://agarwl.github.io/rliable. 28 Pages, 33 Figures</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Rishabh Agarwal</name>
+    </author>
+    <author>
+      <name>Max Schwarzer</name>
+    </author>
+    <author>
+      <name>Pablo Samuel Castro</name>
+    </author>
+    <author>
+      <name>Aaron Courville</name>
+    </author>
+    <author>
+      <name>Marc G. Bellemare</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2205.07802v1</id>
+    <title>The Primacy Bias in Deep Reinforcement Learning</title>
+    <updated>2022-05-16T16:48:36Z</updated>
+    <link href="https://arxiv.org/abs/2205.07802v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2205.07802v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This work identifies a common flaw of deep reinforcement learning (RL) algorithms: a tendency to rely on early interactions and ignore useful evidence encountered later. Because of training on progressively growing datasets, deep RL agents incur a risk of overfitting to earlier experiences, negatively affecting the rest of the learning process. Inspired by cognitive science, we refer to this effect as the primacy bias. Through a series of experiments, we dissect the algorithmic aspects of deep RL that exacerbate this bias. We then propose a simple yet generally-applicable mechanism that tackles the primacy bias by periodically resetting a part of the agent. We apply this mechanism to algorithms in both discrete (Atari 100k) and continuous action (DeepMind Control Suite) domains, consistently improving their performance.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-05-16T16:48:36Z</published>
+    <arxiv:comment>ICML 2022; code at https://github.com/evgenii-nikishin/rl_with_resets</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Evgenii Nikishin</name>
+    </author>
+    <author>
+      <name>Max Schwarzer</name>
+    </author>
+    <author>
+      <name>Pierluca D'Oro</name>
+    </author>
+    <author>
+      <name>Pierre-Luc Bacon</name>
+    </author>
+    <author>
+      <name>Aaron Courville</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1707.06347v2</id>
+    <title>Proximal Policy Optimization Algorithms</title>
+    <updated>2017-08-28T09:20:06Z</updated>
+    <link href="https://arxiv.org/abs/1707.06347v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1707.06347v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We propose a new family of policy gradient methods for reinforcement learning, which alternate between sampling data through interaction with the environment, and optimizing a "surrogate" objective function using stochastic gradient ascent. Whereas standard policy gradient methods perform one gradient update per data sample, we propose a novel objective function that enables multiple epochs of minibatch updates. The new methods, which we call proximal policy optimization (PPO), have some of the benefits of trust region policy optimization (TRPO), but they are much simpler to implement, more general, and have better sample complexity (empirically). Our experiments test PPO on a collection of benchmark tasks, including simulated robotic locomotion and Atari game playing, and we show that PPO outperforms other online policy gradient methods, and overall strikes a favorable balance between sample complexity, simplicity, and wall-time.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-07-20T02:32:33Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>John Schulman</name>
+    </author>
+    <author>
+      <name>Filip Wolski</name>
+    </author>
+    <author>
+      <name>Prafulla Dhariwal</name>
+    </author>
+    <author>
+      <name>Alec Radford</name>
+    </author>
+    <author>
+      <name>Oleg Klimov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1703.02660v2</id>
+    <title>Towards Generalization and Simplicity in Continuous Control</title>
+    <updated>2018-03-20T05:17:11Z</updated>
+    <link href="https://arxiv.org/abs/1703.02660v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1703.02660v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This work shows that policies with simple linear and RBF parameterizations can be trained to solve a variety of continuous control tasks, including the OpenAI gym benchmarks. The performance of these trained policies are competitive with state of the art results, obtained with more elaborate parameterizations such as fully connected neural networks. Furthermore, existing training and testing scenarios are shown to be very limited and prone to over-fitting, thus giving rise to only trajectory-centric policies. Training with a diverse initial state distribution is shown to produce more global policies with better generalization. This allows for interactive control scenarios where the system recovers from large on-line perturbations; as shown in the supplementary video.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="eess.SY" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-03-08T01:33:51Z</published>
+    <arxiv:comment>NIPS 2017, Project page: https://sites.google.com/view/simple-pol</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Aravind Rajeswaran</name>
+    </author>
+    <author>
+      <name>Kendall Lowrey</name>
+    </author>
+    <author>
+      <name>Emanuel Todorov</name>
+    </author>
+    <author>
+      <name>Sham Kakade</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2105.14491v3</id>
+    <title>How Attentive are Graph Attention Networks?</title>
+    <updated>2022-01-31T07:20:20Z</updated>
+    <link href="https://arxiv.org/abs/2105.14491v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2105.14491v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Graph Attention Networks (GATs) are one of the most popular GNN architectures and are considered as the state-of-the-art architecture for representation learning with graphs. In GAT, every node attends to its neighbors given its own representation as the query. However, in this paper we show that GAT computes a very limited kind of attention: the ranking of the attention scores is unconditioned on the query node. We formally define this restricted kind of attention as static attention and distinguish it from a strictly more expressive dynamic attention. Because GATs use a static attention mechanism, there are simple graph problems that GAT cannot express: in a controlled problem, we show that static attention hinders GAT from even fitting the training data. To remove this limitation, we introduce a simple fix by modifying the order of operations and propose GATv2: a dynamic graph attention variant that is strictly more expressive than GAT. We perform an extensive evaluation and show that GATv2 outperforms GAT across 11 OGB and other benchmarks while we match their parametric costs. Our code is available at https://github.com/tech-srl/how_attentive_are_gats . GATv2 is available as part of the PyTorch Geometric library, the Deep Graph Library, and the TensorFlow GNN library.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-05-30T10:17:58Z</published>
+    <arxiv:comment>Published in ICLR 2022</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Shaked Brody</name>
+    </author>
+    <author>
+      <name>Uri Alon</name>
+    </author>
+    <author>
+      <name>Eran Yahav</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1412.6980v9</id>
+    <title>Adam: A Method for Stochastic Optimization</title>
+    <updated>2017-01-30T01:27:54Z</updated>
+    <link href="https://arxiv.org/abs/1412.6980v9" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1412.6980v9" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We introduce Adam, an algorithm for first-order gradient-based optimization of stochastic objective functions, based on adaptive estimates of lower-order moments. The method is straightforward to implement, is computationally efficient, has little memory requirements, is invariant to diagonal rescaling of the gradients, and is well suited for problems that are large in terms of data and/or parameters. The method is also appropriate for non-stationary objectives and problems with very noisy and/or sparse gradients. The hyper-parameters have intuitive interpretations and typically require little tuning. Some connections to related algorithms, on which Adam was inspired, are discussed. We also analyze the theoretical convergence properties of the algorithm and provide a regret bound on the convergence rate that is comparable to the best known results under the online convex optimization framework. Empirical results demonstrate that Adam works well in practice and compares favorably to other stochastic optimization methods. Finally, we discuss AdaMax, a variant of Adam based on the infinity norm.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-12-22T13:54:29Z</published>
+    <arxiv:comment>Published as a conference paper at the 3rd International Conference for Learning Representations, San Diego, 2015</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Diederik P. Kingma</name>
+    </author>
+    <author>
+      <name>Jimmy Ba</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1506.02438v6</id>
+    <title>High-Dimensional Continuous Control Using Generalized Advantage Estimation</title>
+    <updated>2018-10-20T18:55:07Z</updated>
+    <link href="https://arxiv.org/abs/1506.02438v6" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1506.02438v6" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Policy gradient methods are an appealing approach in reinforcement learning because they directly optimize the cumulative reward and can straightforwardly be used with nonlinear function approximators such as neural networks. The two main challenges are the large number of samples typically required, and the difficulty of obtaining stable and steady improvement despite the nonstationarity of the incoming data. We address the first challenge by using value functions to substantially reduce the variance of policy gradient estimates at the cost of some bias, with an exponentially-weighted estimator of the advantage function that is analogous to TD(lambda). We address the second challenge by using trust region optimization procedure for both the policy and the value function, which are represented by neural networks.
+  Our approach yields strong empirical results on highly challenging 3D locomotion tasks, learning running gaits for bipedal and quadrupedal simulated robots, and learning a policy for getting the biped to stand up from starting out lying on the ground. In contrast to a body of prior work that uses hand-crafted policy representations, our neural network policies map directly from raw kinematics to joint torques. Our algorithm is fully model-free, and the amount of simulated experience required for the learning tasks on 3D bipeds corresponds to 1-2 weeks of real time.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="eess.SY" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2015-06-08T11:12:48Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>John Schulman</name>
+    </author>
+    <author>
+      <name>Philipp Moritz</name>
+    </author>
+    <author>
+      <name>Sergey Levine</name>
+    </author>
+    <author>
+      <name>Michael Jordan</name>
+    </author>
+    <author>
+      <name>Pieter Abbeel</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2005.12729v1</id>
+    <title>Implementation Matters in Deep Policy Gradients: A Case Study on PPO and TRPO</title>
+    <updated>2020-05-25T16:24:59Z</updated>
+    <link href="https://arxiv.org/abs/2005.12729v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2005.12729v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the roots of algorithmic progress in deep policy gradient algorithms through a case study on two popular algorithms: Proximal Policy Optimization (PPO) and Trust Region Policy Optimization (TRPO). Specifically, we investigate the consequences of "code-level optimizations:" algorithm augmentations found only in implementations or described as auxiliary details to the core algorithm. Seemingly of secondary importance, such optimizations turn out to have a major impact on agent behavior. Our results show that they (a) are responsible for most of PPO's gain in cumulative reward over TRPO, and (b) fundamentally change how RL methods function. These insights show the difficulty and importance of attributing performance gains in deep reinforcement learning. Code for reproducing our results is available at https://github.com/MadryLab/implementation-matters .</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-05-25T16:24:59Z</published>
+    <arxiv:comment>ICLR 2020 version. arXiv admin note: text overlap with arXiv:1811.02553</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Logan Engstrom</name>
+    </author>
+    <author>
+      <name>Andrew Ilyas</name>
+    </author>
+    <author>
+      <name>Shibani Santurkar</name>
+    </author>
+    <author>
+      <name>Dimitris Tsipras</name>
+    </author>
+    <author>
+      <name>Firdaus Janoos</name>
+    </author>
+    <author>
+      <name>Larry Rudolph</name>
+    </author>
+    <author>
+      <name>Aleksander Madry</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2406.03980v1</id>
+    <title>Position: Embracing Negative Results in Machine Learning</title>
+    <updated>2024-06-06T11:51:12Z</updated>
+    <link href="https://arxiv.org/abs/2406.03980v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2406.03980v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Publications proposing novel machine learning methods are often primarily rated by exhibited predictive performance on selected problems. In this position paper we argue that predictive performance alone is not a good indicator for the worth of a publication. Using it as such even fosters problems like inefficiencies of the machine learning research community as a whole and setting wrong incentives for researchers. We therefore put out a call for the publication of "negative" results, which can help alleviate some of these problems and improve the scientific output of the machine learning research community. To substantiate our position, we present the advantages of publishing negative results and provide concrete measures for the community to move towards a paradigm where their publication is normalized.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-06-06T11:51:12Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Florian Karl</name>
+    </author>
+    <author>
+      <name>Lukas Malte Kemeter</name>
+    </author>
+    <author>
+      <name>Gabriel Dax</name>
+    </author>
+    <author>
+      <name>Paulina Sierak</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2407.17032v4</id>
+    <title>Gymnasium: A Standard Interface for Reinforcement Learning Environments</title>
+    <updated>2025-11-02T13:42:19Z</updated>
+    <link href="https://arxiv.org/abs/2407.17032v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2407.17032v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Reinforcement Learning (RL) is a continuously growing field that has the potential to revolutionize many areas of artificial intelligence. However, despite its promise, RL research is often hindered by the lack of standardization in environment and algorithm implementations. This makes it difficult for researchers to compare and build upon each other's work, slowing down progress in the field. Gymnasium is an open-source library that provides a standard API for RL environments, aiming to tackle this issue. Gymnasium's main feature is a set of abstractions that allow for wide interoperability between environments and training algorithms, making it easier for researchers to develop and test RL algorithms. In addition, Gymnasium provides a collection of easy-to-use environments, tools for easily customizing environments, and tools to ensure the reproducibility and robustness of RL research. Through this unified framework, Gymnasium significantly streamlines the process of developing and testing RL algorithms, enabling researchers to focus more on innovation and less on implementation details. By providing a standardized platform for RL research, Gymnasium helps to drive forward the field of reinforcement learning and unlock its full potential. Gymnasium is available online at https://github.com/Farama-Foundation/Gymnasium</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-07-24T06:35:05Z</published>
+    <arxiv:comment>Accepted at NeurIPS Datasets and Benchmarks 2025</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Mark Towers</name>
+    </author>
+    <author>
+      <name>Ariel Kwiatkowski</name>
+    </author>
+    <author>
+      <name>Jordan Terry</name>
+    </author>
+    <author>
+      <name>John U. Balis</name>
+    </author>
+    <author>
+      <name>Gianluca De Cola</name>
+    </author>
+    <author>
+      <name>Tristan Deleu</name>
+    </author>
+    <author>
+      <name>Manuel Goulão</name>
+    </author>
+    <author>
+      <name>Andreas Kallinteris</name>
+    </author>
+    <author>
+      <name>Markus Krimmel</name>
+    </author>
+    <author>
+      <name>Arjun KG</name>
+    </author>
+    <author>
+      <name>Rodrigo Perez-Vicente</name>
+    </author>
+    <author>
+      <name>Andrea Pierré</name>
+    </author>
+    <author>
+      <name>Sander Schulhoff</name>
+    </author>
+    <author>
+      <name>Jun Jet Tai</name>
+    </author>
+    <author>
+      <name>Hannah Tan</name>
+    </author>
+    <author>
+      <name>Omar G. Younis</name>
+    </author>
+  </entry>
+</feed>

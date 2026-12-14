@@ -1,0 +1,116 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/myPHHjm5EZooXgDtF5b5MKOPM5I</id>
+  <title>arXiv Query: search_query=&amp;id_list=2309.00859,2511.01881,2212.12180,2008.08509&amp;start=0&amp;max_results=10</title>
+  <updated>2026-12-05T13:35:22Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=10&amp;id_list=2309.00859,2511.01881,2212.12180,2008.08509" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>4</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2008.08509v2</id>
+    <title>FIRM: An Intelligent Fine-Grained Resource Management Framework for SLO-Oriented Microservices</title>
+    <updated>2020-10-19T23:54:07Z</updated>
+    <link href="https://arxiv.org/abs/2008.08509v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2008.08509v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Modern user-facing latency-sensitive web services include numerous distributed, intercommunicating microservices that promise to simplify software development and operation. However, multiplexing of compute resources across microservices is still challenging in production because contention for shared resources can cause latency spikes that violate the service-level objectives (SLOs) of user requests. This paper presents FIRM, an intelligent fine-grained resource management framework for predictable sharing of resources across microservices to drive up overall utilization. FIRM leverages online telemetry data and machine-learning methods to adaptively (a) detect/localize microservices that cause SLO violations, (b) identify low-level resources in contention, and (c) take actions to mitigate SLO violations via dynamic reprovisioning. Experiments across four microservice benchmarks demonstrate that FIRM reduces SLO violations by up to 16x while reducing the overall requested CPU limit by up to 62%. Moreover, FIRM improves performance predictability by reducing tail latencies by up to 11x.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.PF" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-08-19T15:37:16Z</published>
+    <arxiv:comment>This paper was accepted in OSDI '20</arxiv:comment>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Haoran Qiu</name>
+    </author>
+    <author>
+      <name>Subho S. Banerjee</name>
+    </author>
+    <author>
+      <name>Saurabh Jha</name>
+    </author>
+    <author>
+      <name>Zbigniew T. Kalbarczyk</name>
+    </author>
+    <author>
+      <name>Ravishankar K. Iyer</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2309.00859v1</id>
+    <title>DeepScaler: Holistic Autoscaling for Microservices Based on Spatiotemporal GNN with Adaptive Graph Learning</title>
+    <updated>2023-09-02T08:22:21Z</updated>
+    <link href="https://arxiv.org/abs/2309.00859v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2309.00859v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Autoscaling functions provide the foundation for achieving elasticity in the modern cloud computing paradigm. It enables dynamic provisioning or de-provisioning resources for cloud software services and applications without human intervention to adapt to workload fluctuations. However, autoscaling microservice is challenging due to various factors. In particular, complex, time-varying service dependencies are difficult to quantify accurately and can lead to cascading effects when allocating resources. This paper presents DeepScaler, a deep learning-based holistic autoscaling approach for microservices that focus on coping with service dependencies to optimize service-level agreements (SLA) assurance and cost efficiency. DeepScaler employs (i) an expectation-maximization-based learning method to adaptively generate affinity matrices revealing service dependencies and (ii) an attention-based graph convolutional network to extract spatio-temporal features of microservices by aggregating neighbors' information of graph-structural data. Thus DeepScaler can capture more potential service dependencies and accurately estimate the resource requirements of all services under dynamic workloads. It allows DeepScaler to reconfigure the resources of the interacting services simultaneously in one resource provisioning operation, avoiding the cascading effect caused by service dependencies. Experimental results demonstrate that our method implements a more effective autoscaling mechanism for microservice that not only allocates resources accurately but also adapts to dependencies changes, significantly reducing SLA violations by an average of 41% at lower costs.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-09-02T08:22:21Z</published>
+    <arxiv:comment>To be published in the 38th IEEE/ACM International Conference on Automated Software Engineering (ASE 2023)</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Chunyang Meng</name>
+    </author>
+    <author>
+      <name>Shijie Song</name>
+    </author>
+    <author>
+      <name>Haogang Tong</name>
+    </author>
+    <author>
+      <name>Maolin Pan</name>
+    </author>
+    <author>
+      <name>Yang Yu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2511.01881v1</id>
+    <title>HGraphScale: Hierarchical Graph Learning for Autoscaling Microservice Applications in Container-based Cloud Computing</title>
+    <updated>2025-10-23T05:27:29Z</updated>
+    <link href="https://arxiv.org/abs/2511.01881v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2511.01881v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Microservice architecture has become a dominant paradigm in application development due to its advantages of being lightweight, flexible, and resilient. Deploying microservice applications in the container-based cloud enables fine-grained elastic resource allocation. Autoscaling is an effective approach to dynamically adjust the resource provisioned to containers. However, the intricate microservice dependencies and the deployment scheme of the container-based cloud bring extra challenges of resource scaling. This article proposes a novel autoscaling approach named HGraphScale. In particular, HGraphScale captures microservice dependencies and the deployment scheme by a newly designed hierarchical graph neural network, and makes effective scaling actions for rapidly changing user requests workloads. Extensive experiments based on real-world traces of user requests are conducted to evaluate the effectiveness of HGraphScale. The experiment results show that the HGraphScale outperforms existing state-of-the-art autoscaling approaches by reducing at most 80.16\% of the average response time under a certain VM rental budget of application providers.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-23T05:27:29Z</published>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Zhengxin Fang</name>
+    </author>
+    <author>
+      <name>Hui Ma</name>
+    </author>
+    <author>
+      <name>Gang Chen</name>
+    </author>
+    <author>
+      <name>Rajkumar Buyya</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2212.12180v5</id>
+    <title>Autothrottle: A Practical Bi-Level Approach to Resource Management for SLO-Targeted Microservices</title>
+    <updated>2024-04-14T06:07:55Z</updated>
+    <link href="https://arxiv.org/abs/2212.12180v5" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2212.12180v5" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Achieving resource efficiency while preserving end-user experience is non-trivial for cloud application operators. As cloud applications progressively adopt microservices, resource managers are faced with two distinct levels of system behavior: end-to-end application latency and per-service resource usage. Translating between the two levels, however, is challenging because user requests traverse heterogeneous services that collectively (but unevenly) contribute to the end-to-end latency. We present Autothrottle, a bi-level resource management framework for microservices with latency SLOs (service-level objectives). It architecturally decouples application SLO feedback from service resource control, and bridges them through the notion of performance targets. Specifically, an application-wide learning-based controller is employed to periodically set performance targets -- expressed as CPU throttle ratios -- for per-service heuristic controllers to attain. We evaluate Autothrottle on three microservice applications, with workload traces from production scenarios. Results show superior CPU savings, up to 26.21% over the best-performing baseline and up to 93.84% over all baselines.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-12-23T07:42:56Z</published>
+    <arxiv:comment>Accepted by USENIX NSDI '24</arxiv:comment>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Zibo Wang</name>
+    </author>
+    <author>
+      <name>Pinghe Li</name>
+    </author>
+    <author>
+      <name>Chieh-Jan Mike Liang</name>
+    </author>
+    <author>
+      <name>Feng Wu</name>
+    </author>
+    <author>
+      <name>Francis Y. Yan</name>
+    </author>
+  </entry>
+</feed>

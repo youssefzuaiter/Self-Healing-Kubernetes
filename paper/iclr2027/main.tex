@@ -1,0 +1,444 @@
+% main.tex -- ICLR 2027 submission version, generated from paper/DRAFT.md by
+% tools/md2tex.py --iclr (ARS Phase 7), 2026-12-07. The style files in this folder are the
+% official ICLR 2027 files, unmodified (iclr-2027-style-files.zip from media.iclr.cc, SHA-256
+% 0d940dfa9398ae99a18f24a85a8a683f367204b6af6d17d2899e60a67102529e).
+% Build: cd paper/iclr2027 && tectonic main.tex   (XeTeX; BibTeX on ../references.bib)
+\documentclass{article} % For LaTeX2e
+\usepackage{iclr2027_conference,times}
+% XeTeX defaults to Unicode (TU) fonts, for which the times package has no Times. T1 selects
+% the Type 1 Times that pdflatex uses, with a real underscore in code names such as sim_hpa;
+% accented letters are LaTeX macros.
+\usepackage[T1]{fontenc}
+
+% Optional math commands from https://github.com/goodfeli/dlbook_notation.
+\input{math_commands.tex}
+
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\setlist{itemsep=1pt,topsep=3pt}
+\usepackage{microtype}
+
+\title{Do Graph-Based PPO Autoscalers Beat Simple Rules? A Negative Result Under a Protocol Fixed in Advance}
+
+% Hidden by the style until \iclrfinalcopy; the submission shows "Anonymous authors".
+\author{Anonymous authors}
+
+%\iclrfinalcopy % Uncomment for camera-ready version, but NOT for submission.
+\begin{document}
+
+\maketitle
+\begin{abstract}
+Graph-based deep reinforcement learning (RL) autoscalers read a microservice call graph, so in principle they can anticipate downstream load that a per-service rule cannot see. We test whether they beat simple rules when several services must scale together. In a deterministic simulator of a five-service mesh whose shared database cannot scale, we trained proximal policy optimization (PPO) policies with six architectures, from multilayer perceptrons to a graph attention network with a recurrent unit, on ten seeds each. Every selected checkpoint was evaluated once on held-out traces, and every rule that decided an outcome was committed before the data it governed. Every learned model scored worse than every baseline, a fixed allocation and two scaling rules: all 18 of the 95\% intervals over seeds lie above zero. The learned policies used 42--77\% more pod-seconds than the scaling rules, for service-level-objective and failure costs within 2\% of theirs. Message passing over the call graph did not help; a variant whose policy saw each service alone scored better. We then diagnosed two training problems, exploration that drifts to the pod quota and a return dominated by expensive traces, and screened three targeted fixes in 30 runs against an exit rule fixed in advance. No fix met the rule, and 28 of the 30 policies still used more pods than both scaling rules on the validation traces. The finding is bounded to PPO, this simulator and these baselines. We suggest that learned autoscalers start from a rule, for example by learning a correction to it, rather than learn scaling from scratch. The simulator, code, specifications and results are public.
+\end{abstract}
+
+% Keywords (OpenReview form): deep reinforcement learning, microservices, Kubernetes, resource provisioning, over-provisioning, reproducibility
+
+\section{Introduction}
+
+Microservice applications split a request across services that call one another, so scaling one service changes the load on the services it calls. A new pod takes tens of seconds to become ready, and every pod costs money while it runs. The Kubernetes Horizontal Pod Autoscaler uses a per-service proportional rule. It sets the replica count from the ratio of observed to target utilization, skips small changes and delays scale-downs \citep{kubernetes2026hpa}. It sees one service and the present moment.
+
+Deep reinforcement learning (RL) has been applied to resource management since \citet{mao2016deeprm}, and graph-based autoscalers go further by reading the call graph. GRAF predicts tail latency with a graph neural network over the call graph \citep{park2021graf}. DeepScaler learns a spatiotemporal graph model of the application \citep{meng2023deepscaler}. HGraphScale feeds a hierarchical graph of containers to a deep RL scaling policy \citep{fang2026hgraphscale}. A policy that sees the call graph and the recent past could, in principle, anticipate downstream load in a way a per-service rule cannot.
+
+Whether it does is less settled than the volume of work suggests. In a preprint, \citet{zhang2026rlscale} compared an HPA-style rule at a 70\% CPU target with six deep RL algorithms on a single service. The rule cost less than every algorithm that met their cut-off for SLO violations. They left multi-service scaling open, which is the setting graph-based autoscalers are built for. We ask whether simple rules still win there, against PPO policies that see the call graph, and if so why.
+
+We built a deterministic simulator of a five-service mesh whose shared database cannot scale, with a safety shield between every policy and the environment. In Stage 2 we trained PPO with six architectures, from MLPs to GATv2 with a GRU, on ten seeds each, and evaluated every selected checkpoint once on held-out traces. In Stage 3 we diagnosed the loss, fixed three training changes and an exit rule in advance, and screened the changes in 30 runs. Every rule that decided an outcome was committed before the data it governed. The comparison favours RL: the policies were tuned on the training distribution and the rules were not.
+
+The rules won. On held-out traces every learned model scored worse than every baseline: all 18 intervals of a model's score minus a baseline's lie above zero. The difference is pods: 41,078--50,164 pod-seconds per episode against about 28,000--29,000 for the scaling rules, with SLO and failure costs within 2\% of the rules'. No fix met the exit rule, and on the validation traces 28 of the 30 Stage 3 policies still used more pods than the threshold rule. The finding is scoped to PPO, this simulator and these baselines.
+
+\textbf{Contributions} (proposed):
+
+\begin{itemize}
+\item \textbf{C1, a controlled comparison.} Six PPO architectures, 10 seeds each and about 20 times the training budget of the closest prior study, against rules not tuned on the training distribution. Every learned model costs more than every rule.
+\item \textbf{C2, a diagnosis.} The gap is resource cost: 42--77\% more pod-seconds buy SLO and failure costs within 2\% of the rules'.
+\item \textbf{C3, a repair attempt with rules fixed in advance.} Three fixes for diagnosed failure modes, with selection and stopping rules fixed before screening. None closes the gap.
+\item \textbf{C4, a graph result.} Among learned models, message passing over the call graph raised cost and recurrence lowered it. Neither brought PPO to the rules.
+\item \textbf{C5, an artefact.} The simulator, shield, training code, specifications and results, with 1,288 tests and mutation checks.
+\end{itemize}
+
+\section{Related work}
+
+\textbf{Autoscaling rules and models.} Reviews cover autoscaling for cloud applications \citep{loridobotran2014review} and, since 2018, for microservices \citep{xu2025survey}. Model-based alternatives solve a queueing model at run time, as ATOM does with a layered queueing network \citep{gias2019atom}.
+
+\textbf{Learned resource management for services.} Several systems learn parts of the problem:
+
+\begin{itemize}
+\item FIRM localizes SLO violations with an SVM, then adjusts fine-grained resources with RL \citep{qiu2020firm}.
+\item Sinan uses learned models for QoS-aware resource management of microservices \citep{zhang2021sinan}.
+\item \citet{rossi2019rl} scale containers horizontally and vertically with RL.
+\item gym-hpa trains RL autoscalers on real clusters and reports gains over default scaling mechanisms \citep{santos2023gymhpa}.
+\item AWARE deploys RL autoscalers in production with safeguards \citep{qiu2023aware}.
+\item Autothrottle pairs a learned controller with per-service heuristics and tunes its rule baselines by hand \citep{wang2024autothrottle}.
+\end{itemize}
+
+Decima learned cluster scheduling policies with RL over job dependency graphs and beat hand-tuned heuristics \citep{mao2019decima}. \citet{gari2021survey} survey RL autoscaling.
+
+The closest work is a preprint by \citet{zhang2026rlscale}. In a single-service simulator calibrated to a Kind cluster, they compared PPO, DQN, A2C, SAC, TD3 and DDPG with an HPA-style rule at a 70\% CPU target, over five seeds. Among the policies that met their cut-off for SLO violations, the rule had the lowest cost on every workload. DDPG cost less but missed that cut-off on every workload. They also report that the RL agents held more replicas on average. That agrees with our C1 and the direction of our C2. We differ in five ways:
+
+\begin{itemize}
+\item a mesh with a bottleneck that cannot scale;
+\item topology-aware policies;
+\item about 20 times their 50,000-step budget, with 10 seeds;
+\item a per-term cost decomposition, with pod-seconds, on held-out traces;
+\item fixes with an exit rule fixed in advance.
+\end{itemize}
+
+\textbf{Rigour and negative results in deep RL.} Run-to-run variance can make deep RL results hard to interpret \citep{henderson2018matters}, and implementation choices strongly affect on-policy results \citep{andrychowicz2021matters,engstrom2020implementation}. Results should therefore be reported with intervals rather than point scores \citep{agarwal2021precipice}. On continuous-control benchmarks, linear and RBF policies were competitive with neural networks \citep{rajeswaran2017simplicity}. Pre-registration has been piloted in machine learning \citep{albanie2022prereg}, and negative results have been argued for as contributions \citep{karl2024negative}. Based on searches of Crossref, the arXiv API and the web up to 2026-12-05, we know of no autoscaling study that fixed its training fixes and a stopping rule before screening them.
+
+\section{The simulated mesh}
+
+\textbf{Topology.} The mesh has five services (Figure 1). A Gateway calls Auth 1.0 times, Catalog 0.8 times and Order 0.2 times per request. Auth, Catalog and Order call a Database 0.3, 0.5 and 1.0 times per call. The four upstream services scale between 1 and 10 pods. The Database is fixed at one pod serving 300 calls/s. One external request implies 0.9 database calls, so the Database alone caps fully served traffic at about 333 requests/s, however many upstream pods run.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig1_system.pdf}
+\caption{The five-service mesh with its call multiplicities, and one control step: observation, policy, shield, approved-action token, environment step.}
+\label{fig:system}
+\end{figure}
+
+\textbf{Dynamics.} Time advances in 1~s substeps, and a controller acts every 5~s, for 360 control steps (30 simulated minutes) per episode. Each service keeps a FIFO queue in age buckets. Work that has waited 5~s times out, and half of it is retried. When the Database's queue passes half its capacity, contention lowers the throughput of the services that call it. Latency is a modelled proxy, not a measured percentile. Each service's latency combines its base latency with its queueing delay, and the end-to-end proxy follows the call graph. A new pod takes 20~s to boot and 5~s to terminate. A service cannot scale down for 30~s after it scales up. The cluster quota is 28 pods, counting ready, pending and terminating pods.
+
+\textbf{Actions and the shield.} At each control step a controller proposes a change of \ensuremath{-}1, 0, +1 or +2 pods for each scalable service. A shield converts the proposal into an approved action. It applies replica bounds and cooldowns, and arbitrates the quota: scale-downs first, then scale-ups one pod per service in a fixed round-robin order. The result is issued as a single-use token bound to that step, in the spirit of shielded RL \citep{alshiekh2018shielding}. The environment refuses anything but a fresh token, so no controller can bypass the shield. The environment follows the Gymnasium interface \citep{towers2024gymnasium}. Each observation has nine features per service: arrival rate, retry rate, queue pressure, utilization, ready and pending replicas, latency proxy, failure ratio and cooldown.
+
+\textbf{Cost.} The cost of a control step is
+
+J = 2.0 \ensuremath{\cdot} V + 5.0 \ensuremath{\cdot} E + 0.5 \ensuremath{\cdot} R + 0.2 \ensuremath{\cdot} A,
+
+where:
+
+\begin{itemize}
+\item V is the excess of the latency proxy over a 250 ms SLO, relative to 250 ms and capped at 5;
+\item E is an end-to-end failure proxy in [0, 1];
+\item R is the pods in use divided by the quota;
+\item A is the number of approved replica changes divided by 8.
+\end{itemize}
+
+The reward is \ensuremath{-}J. Episode cost C is the sum of J over the 360 steps.
+
+\textbf{Workloads.} Traces come from seven generator families: constant, step jump, gradual ramp, flash crowd, burst and drop, database bottleneck, and bursty Poisson. Each draws its rates, times and durations at random. Three more families appear only in the generalization test suite (Section 4).
+
+\textbf{Score.} A controller's score on a set of traces is the mean log cost ratio to \texttt{static} on each trace:
+
+S = mean over traces of ln(C / \ensuremath{C_{\mathrm{static}}}).
+
+Lower is better, and \texttt{static} scores 0. The score weights every trace equally, so expensive traces do not dominate. It also means a cheap trace on which a controller doubles its cost weighs as much as an expensive one.
+
+\textbf{Baselines.}
+
+\begin{itemize}
+\item \texttt{static} holds the initial two pods per scalable service.
+\item \texttt{sim\_hpa} is a proportional utilization rule after the HPA formula, with a 0.70 utilization target, a 0.10 tolerance and steps clipped to [\ensuremath{-}1, +2]. It imitates the HPA and is not the real controller \citep{kubernetes2026hpa}.
+\item The threshold rule (\texttt{tuned\_reactive\_threshold} in the code) adds one or two pods when utilization or queue pressure crosses fixed thresholds. It removes one when utilization is low and the service's queue is empty.
+\end{itemize}
+
+All three were specified with the simulator, before any RL work. None was tuned on the RL training distribution, whatever the threshold rule's name in the code suggests.
+
+\section{Learning and evaluation protocol}
+
+\textbf{PPO with the shield in the loop.} We train with PPO \citep{schulman2017ppo}, using generalized advantage estimation with \ensuremath{\gamma} = 0.99 and \ensuremath{\lambda} = 0.95 \citep{schulman2016gae}. The optimizer is Adam \citep{kingma2015adam}. Each iteration collects eight whole episodes (2,880 steps) and runs 5 epochs \ensuremath{\times} 4 minibatches. Every proposal goes through the shield exactly once. The loss scores the sampled action, never the approved one, so the shield acts as part of the environment. Actor and critic are separate networks with no shared parameters. Step 0 always holds.
+
+\textbf{Models.} Six architectures have about 53,000 parameters each (52,933--54,197):
+
+\begin{itemize}
+\item \textbf{M1:} an MLP on the current observation.
+\item \textbf{M2:} an MLP on an 8-step window.
+\item \textbf{M3:} a two-layer GATv2 \citep{brody2022gatv2} over the call graph, with forward and reverse edges and an 8-step window per node.
+\item \textbf{M3-self-loop:} M3 with only self-loops, so no message crosses an edge.
+\item \textbf{M4:} GATv2 over the call graph followed by a per-node GRU \citep{cho2014gru}.
+\item \textbf{M3-complete} (secondary): M3 on a complete graph.
+\end{itemize}
+
+\textbf{Tuning, training and selection.}
+
+\begin{itemize}
+\item \textbf{Tuning.} Each primary model was tuned over the same eight configurations: learning rate \{1e-4, 3e-4\} \ensuremath{\times} entropy coefficient \{0.001, 0.01\} \ensuremath{\times} clip \{0.1, 0.2\}. Each configuration ran on two seeds for 345,600 steps and was scored on validation traces only. M3-complete inherited M3's configuration.
+\item \textbf{Final runs.} Each model then trained on 10 seeds for 360 iterations: 1,036,800 steps and 7,200 updates.
+\item \textbf{Selection.} A checkpoint was evaluated at iteration 0 and every 20 iterations, and the run kept the one with the lowest score on 21 fixed validation traces (\ensuremath{S_{\mathrm{val}}}).
+\item \textbf{Leakage guard.} Training traces are drawn per episode from the seven families. A draw is rejected if it duplicates or nearly duplicates a validation or test trace.
+\end{itemize}
+
+\textbf{Held-out test and statistics.} The test suite has 25 traces:
+
+\begin{itemize}
+\item 7 canonical traces from fixed generator parameters;
+\item 18 generalization traces, with unseen seeds, shifted timings, higher amplitudes and three unseen families.
+\end{itemize}
+
+We write S for the score on the canonical traces, \ensuremath{S_{\mathrm{gen}}} on the generalization traces and \ensuremath{S_{\mathrm{val}}} on the validation traces. Where the suite does not matter, as in Sections 3 and 7, S means the score in general. No policy saw a test trace before a commit that pinned every checkpoint's hash and the analysis code. The suite then ran once: 5,350 episodes with no invalid episode and no rerun.
+
+The primary family has two paired contrasts over seeds (n = 10):
+
+\begin{itemize}
+\item \ensuremath{D_{\mathrm{msg}}} = S(M3) \ensuremath{-} S(M3-self-loop), for message passing;
+\item \ensuremath{D_{\mathrm{rec}}} = S(M4) \ensuremath{-} S(M3), for recurrence.
+\end{itemize}
+
+Each is tested with a paired t-test, and Holm's procedure controls the family-wise error at \ensuremath{\alpha} = 0.05 \citep{holm1979}. Sign-flip tests and percentile bootstrap intervals \citep{efron1993bootstrap} are secondary checks. The comparison with baselines is descriptive: a 95\% t-interval of the per-seed differences \citep{agarwal2021precipice}. Every interval is over training seeds on a fixed set of traces, so it reflects seed variance, not variation across workloads.
+
+\textbf{What was fixed in advance.} Each stage's protocol was a specification, signed off by the author and committed before the runs it governs. It fixed:
+
+\begin{itemize}
+\item the tuning grid and budgets;
+\item the selection rules;
+\item the statistical family;
+\item for Stage 3, an exit rule with its threshold.
+\end{itemize}
+
+Commit times are set by the committer. The hosting service's record of pushes is independent of the author. The Stage 2 specification was signed off and pushed on 2026-11-27, a day after a draft of it. It fixed the tuning grid, the selection rule and the statistical family before any tuning run. Its later amendments (the tuning selections and the final-run scope) and the commit that pinned the held-out evaluation were first pushed on 2026-12-03, about nine minutes after that evaluation finished. The Stage 3 specification was first pushed on 2026-12-07, with the Stage 3 results, so only its commit times date it before those runs. Nothing was deposited with an external registry or reviewed in advance, as in the pre-registration track piloted by \citet{albanie2022prereg}. Stage 3 also set aside a sealed test suite, to be run only if the exit rule passed (Section 6).
+
+\section{Results: PPO against simple rules}
+
+\textbf{Every learned model scored worse than every baseline.} Table 1 gives the held-out results. For each model and baseline we took the 10 per-seed differences in canonical score and formed a 95\% t-interval. All 18 intervals lie above zero (Figure 2). They describe seed variance on these seven traces. M4 has the smallest gaps: +0.1626 [+0.1229, +0.2023] against \texttt{sim\_hpa}, and +0.0883 [+0.0486, +0.1279] against \texttt{static}.
+
+The learned models also score above \texttt{static}, which looks odd at first. Their total cost (1,729--1,763) is below \texttt{static}'s (1,885), but S weights every trace equally, and one trace, at constant load, dominates the gap. On that trace \texttt{static} costs 57.9 and the scaling rules 52.5, while the learned models cost 129--180. About 75\% of S(M4) \ensuremath{-} S(\texttt{sim\_hpa}) comes from that trace and 14\% from the flash crowd. The learned models over-provision most at low load. On the generalization suite the learned models' mean scores (\ensuremath{-}0.0208 to +0.0046) lie above both rules' (\ensuremath{-}0.0450 and \ensuremath{-}0.0493). We report those as endpoints only, without intervals.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Held-out results, canonical suite (7 traces). Learned rows: means over 10 seeds, selected checkpoints. \ensuremath{S_{\mathrm{gen}}} is the score on the 18 generalization traces. Costs are weighted episode sums. Pod-s: pod-seconds per episode. Overrides: shield overrides per episode. The canonical traces were unseen by the policies but known to the designers (Section 7).}
+\label{tab:1}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Controller} & S & \ensuremath{S_{\mathrm{gen}}} & Total cost & SLO + failure & Resource & Pod-s & Overrides \\
+\midrule
+\texttt{static} & 0.0000 & 0.0000 & 1,885.1 & 1,827.3 & 57.9 & 16,200 & 0.0 \\
+\texttt{sim\_hpa} & \ensuremath{-}0.0744 & \ensuremath{-}0.0450 & 1,684.8 & 1,580.6 & 101.0 & 28,278 & 107.4 \\
+threshold rule & \ensuremath{-}0.0766 & \ensuremath{-}0.0493 & 1,679.1 & 1,573.0 & 103.5 & 28,970 & 119.3 \\
+\midrule
+M1 & +0.1529 & +0.0007 & 1,740.3 & 1,560.5 & 177.8 & 49,788 & 353.3 \\
+M2 & +0.1641 & +0.0046 & 1,763.1 & 1,583.3 & 179.2 & 50,164 & 355.9 \\
+M3 & +0.1372 & \ensuremath{-}0.0060 & 1,730.0 & 1,553.9 & 174.8 & 48,942 & 238.8 \\
+M3-self-loop & +0.0898 & \ensuremath{-}0.0026 & 1,730.3 & 1,580.8 & 146.7 & 41,078 & 163.0 \\
+M4 & +0.0883 & \ensuremath{-}0.0208 & 1,728.9 & 1,572.0 & 155.6 & 43,573 & 232.9 \\
+M3-complete & +0.1074 & \ensuremath{-}0.0029 & 1,733.6 & 1,567.6 & 164.2 & 45,971 & 205.4 \\
+\midrule
+CONST-QUOTA (reference) & +0.1542 & \ensuremath{-}0.0030 & 1,746.4 & 1,566.9 & 179.0 & 50,125 & 355.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\linewidth]{../figures/fig2_intervals.pdf}
+\caption{The 18 intervals S(model) \ensuremath{-} S(baseline) on the canonical suite, all above zero.}
+\label{fig:intervals}
+\end{figure}
+
+\textbf{The extra cost is pods.} Figure 3 plots pod-seconds against SLO + failure cost. The two scaling rules sit at about 28,000--29,000 pod-seconds. The learned models sit at 41,078--50,164, which is 42\% to 77\% more. Their SLO + failure cost (1,554--1,583) brackets the rules' (1,573--1,581). No model is more than 2\% below either rule, and we did not test these differences. Resource cost rises in step with pods, to 146.7--179.2 against 101.0--103.5, and accounts for most or all of the gap in total cost. The extra pods bought little service quality. This agrees with \citet{zhang2026rlscale}, whose RL agents also held more replicas than their rule, on a single service.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig3_pods_vs_quality.pdf}
+\caption{Pod-seconds against SLO + failure cost on the canonical suite. Each point is a mean over the seven episodes. (a) Every seed and each model's mean, the three baselines and the CONST-QUOTA reference. (b) A zoom on the model means, the two scaling rules and CONST-QUOTA.}
+\label{fig:pods}
+\end{figure}
+
+\textbf{Many policies are close to filling the quota.} CONST-QUOTA is a reference trajectory, not a baseline. It holds at step 0 and then proposes +1 for every service, so it reaches the 28-pod quota and stays there. It uses 50,125 pod-seconds, 77\% more than \texttt{sim\_hpa}, and its SLO + failure cost of 1,566.9 is only 0.4\% and 0.9\% below the rules'. At the tuning budget, 33 checkpoints reproduced this trajectory exactly on the validation suite, and 9 of them were selected. No final checkpoint matches it on every held-out episode. The final models still use between 82\% and 100\% of its pod-seconds. 14 of the 60 selected canonical scores are worse than its +0.1542.
+
+\textbf{Inside the learned family, graph messages hurt and recurrence helped.} Both primary contrasts reject a zero mean under Holm:
+
+\begin{itemize}
+\item \ensuremath{D_{\mathrm{msg}}} = S(M3) \ensuremath{-} S(M3-self-loop) is +0.0474 [+0.0084, +0.0864], Holm-adjusted p = 0.023. Message passing over the call graph \emph{raised} cost, on 9 of 10 seeds.
+\item \ensuremath{D_{\mathrm{rec}}} = S(M4) \ensuremath{-} S(M3) is \ensuremath{-}0.0489 [\ensuremath{-}0.0827, \ensuremath{-}0.0152], Holm-adjusted p = 0.019. Adding the GRU lowered cost, also on 9 of 10 seeds.
+\end{itemize}
+
+Two limits apply to \ensuremath{D_{\mathrm{rec}}}. M4 also differs from M3 in fusion order and hidden width (48 against 64). And under a pre-specified variant that bootstraps the value at the episode boundary (TRUNC-BOOT), \ensuremath{D_{\mathrm{rec}}} is \ensuremath{-}0.0005 [\ensuremath{-}0.0493, +0.0484]. For \ensuremath{D_{\mathrm{msg}}} the two models differ only in their edge mask, but that has two consequences. M3-self-loop's actor heads see no information from other services, so \ensuremath{D_{\mathrm{msg}}} measures message passing together with the information it carries. And 17,664 of M3-self-loop's 52,933 parameters never receive a gradient, so only 35,269 learn. The model with less information and fewer learning parameters cost less, and it used fewer pods (41,078 against 48,942). Neither effect brought a learned model near the rules.
+
+\section{Results: three targeted fixes}
+
+\textbf{Diagnoses.} Before Stage 3 we measured two properties of the training problem, using traces outside every evaluation suite.
+
+The first is drift. A uniform random policy over \{\ensuremath{-}1, 0, +1, +2\} reached the quota in all 105 diagnostic episodes, at a median of step 7. Without +2 it still reached the quota in every episode, at a median of step 16. Two asymmetries push such a walk upward: a replica count cannot fall below its floor, and a scale-down is blocked for six control steps after every approved scale-up. The diagnostic did not separate the two. A freshly initialized policy is close to uniform, so exploration starts PPO near the quota. There, a blocked scale-up costs nothing, because scaling cost counts approved changes only.
+
+The second is a mismatch of scale. Across 21 such traces, three per family, \texttt{static}'s episode cost ranges from 57.9 to 4,527.6, a 78-fold spread. The raw return is dominated by expensive traces. The score weights every trace equally, and Section 5 showed that cheap traces are where the learned models lose.
+
+\textbf{Fixes and design.} Each fix targets one diagnosis:
+
+\begin{itemize}
+\item \textbf{F1, symmetric actions.} A fixed logit mask removes +2, leaving \{\ensuremath{-}1, 0, +1\} \citep{huang2022masking}. It removes the +2 bias, not the floor or the cooldown.
+\item \textbf{F2, endpoint-aligned reward.} During training only, each step's reward is divided by \texttt{static}'s mean cost per step on the same trace. The episode return becomes \ensuremath{-}360 \ensuremath{\cdot} C / \ensuremath{C_{\mathrm{static}}}, the first-order form of the score. We fixed this scaling in advance instead of tuning it by trial and error, which risks overfitting the reward \citep{booth2023perils}.
+\item \textbf{F3, a hold-biased start.} The actor's output bias for ``hold'' is set to ln(14/3), so the initial policy holds with probability about 0.7. F3 occurs only with F1, and the F123 arm's first checkpoint behaves like \texttt{static}.
+\end{itemize}
+
+The arms were F0 (no fix), F1, F2, F12 and F123. They were run on the two best Stage 2 models, M4 and M3-self-loop, with three seeds each: 30 runs at the Stage 2 budget. For a given seed, every run saw the same traces.
+
+\begin{itemize}
+\item \textbf{Checkpoint selection.} Each run kept its best validation checkpoint.
+\item \textbf{Arm selection.} Each model kept the arm with the lowest mean over its three seeds.
+\item \textbf{Lead arm.} The better of the two models' chosen arms became the lead arm.
+\item \textbf{Exit rule.} The study would continue to a confirmatory run on a sealed suite only if the lead arm's mean \ensuremath{S_{\mathrm{val}}} were below the better rule's \ensuremath{S_{\mathrm{val}}} plus 0.05. That threshold is \ensuremath{-}0.4275 + 0.05 = \ensuremath{-}0.3775.
+\end{itemize}
+
+\textbf{No fix met the exit rule.} Figure 4 and Table 2 show the screening results.
+
+\begin{itemize}
+\item The lead arm was M3-self-loop with all three fixes, F123, at a mean of \ensuremath{-}0.3253. Its seeds scored \ensuremath{-}0.317, \ensuremath{-}0.342 and \ensuremath{-}0.317. It missed the threshold by 0.052.
+\item M4's best arm was F0, with no fix, at \ensuremath{-}0.2998.
+\item Every arm's mean lies above both rules' scores, \ensuremath{-}0.4275 and \ensuremath{-}0.3980.
+\item One run of 30 beat the threshold rule: M4 F12, seed 13001, at \ensuremath{-}0.4029. No run beat \texttt{sim\_hpa}.
+\item F0 reproduces Stage 2's level: \ensuremath{-}0.2998 against Stage 2's \ensuremath{-}0.2935 for M4, and \ensuremath{-}0.2974 against \ensuremath{-}0.3038 for M3-self-loop.
+\end{itemize}
+
+Stage 3 therefore stopped after screening, as the protocol required. The sealed suite is unspent, and every Stage 3 result is exploratory.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\linewidth]{../figures/fig4_stage3_screening.pdf}
+\caption{Validation scores per arm and seed for both models, against \texttt{static}, the two rules and the exit threshold.}
+\label{fig:screening}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Stage 3 screening on the 21 validation traces. Arm rows: means over 21 traces, then over 3 seeds, at each run's selected checkpoint.}
+\label{tab:2}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Controller} & \ensuremath{S_{\mathrm{val}}} & Pod-s & SLO + failure & Scaling events \\
+\midrule
+\texttt{static} & 0.0000 & 16,200 & 2,039.2 & 0.0 \\
+\texttt{sim\_hpa} & \ensuremath{-}0.4275 & 27,102 & 1,314.9 & 119.5 \\
+threshold rule & \ensuremath{-}0.3980 & 30,793 & 1,318.8 & 100.8 \\
+\midrule
+CONST-QUOTA (reference) & \ensuremath{-}0.2631 & 50,125 & 1,297.9 & 19.0 \\
+\midrule
+M3-self-loop F0 & \ensuremath{-}0.2974 & 44,381 & 1,298.2 & 154.9 \\
+M3-self-loop F1 & \ensuremath{-}0.3155 & 42,859 & 1,296.1 & 21.9 \\
+M3-self-loop F2 & \ensuremath{-}0.2985 & 45,817 & 1,297.4 & 77.7 \\
+M3-self-loop F12 & \ensuremath{-}0.3072 & 37,697 & 1,364.7 & 21.8 \\
+M3-self-loop F123 & \ensuremath{-}0.3253 & 42,791 & 1,302.4 & 18.5 \\
+M4 F0 & \ensuremath{-}0.2998 & 41,656 & 1,330.6 & 70.0 \\
+M4 F1 & \ensuremath{-}0.2886 & 45,589 & 1,304.6 & 48.5 \\
+M4 F2 & \ensuremath{-}0.2787 & 48,571 & 1,297.2 & 19.1 \\
+M4 F12 & \ensuremath{-}0.2666 & 39,568 & 1,415.7 & 25.4 \\
+M4 F123 & \ensuremath{-}0.2095 & 33,002 & 1,554.2 & 10.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{The fixed policies still over-provision.} The screening recorded only validation scores, so we replayed the 30 selected checkpoints on the validation traces. The replay first reproduced every recorded score and per-trace cost exactly. The results:
+
+\begin{itemize}
+\item 28 of the 30 runs used more pod-seconds than the threshold rule (30,793), and 29 more than \texttt{sim\_hpa} (27,102).
+\item Arm means range from 33,002 to 48,571 pod-seconds. The mean run used 42,193, about two-thirds of the way from \texttt{sim\_hpa} to the quota-filling reference.
+\item The median run's SLO + failure cost (1,300.9) is about 1\% below \texttt{sim\_hpa}'s.
+\end{itemize}
+
+F1 changed how often the policies scaled but not how many pods they ran. M3-self-loop's scaling events fell from 154.9 to 21.9 per episode, while its pod-seconds barely moved, from 44,381 to 42,859. The one run below both rules in pods, M4 F123 seed 13002, collapsed towards holding: 15,019 pod-seconds and an \ensuremath{S_{\mathrm{val}}} of \ensuremath{-}0.0101. Selection used these same traces, so these numbers favour PPO.
+
+\textbf{Two training signals.} These are descriptive, with three seeds per arm.
+
+\begin{itemize}
+\item \textbf{Critic fit.} F2 lowered the critic's explained variance over the last 20 iterations. The drop from F0 was 0.18--0.20 for M4 and 0.28--0.30 for M3-self-loop. F1 alone left it unchanged. There are two caveats. The F2 critics fit differently scaled targets. And M3-self-loop F123 had one of the lowest fits (0.445) and the best mean score. Adaptive value normalization \citep{vanhasselt2016popart} was not tried.
+\item \textbf{Late degradation.} 26 of the 30 runs ended worse than their selected checkpoint. Four ended worse than \texttt{static}, at +0.018 to +0.131, and two M4 runs ended at exactly \texttt{static}'s score. Checkpoint selection shields the reported scores from this, so it does not explain the gap to the rules. Loss of plasticity \citep{dohare2024plasticity} or a primacy bias \citep{nikishin2022primacy} may explain it. We did not test either.
+\end{itemize}
+
+\section{Discussion and threats to validity}
+
+\textbf{Why might the rules win here?} The results do not identify a cause. Three hypotheses fit them, and none was tested.
+
+\begin{enumerate}
+\item \textbf{The target is narrow and lies at low pod counts.} The fixed Database caps fully served traffic at about 333 requests/s. Beyond the rules' roughly 28,000 pod-seconds, extra upstream pods bought little: CONST-QUOTA, at 50,125, is within 1\% of the rules' SLO + failure cost. So the cost-optimal policy holds few pods and scales down when load is low, which is the behaviour the learned models got most wrong (Section 5).
+\item \textbf{The reward makes over-provisioning a safe local optimum.} The resource term adds at most 0.5 per step, small and steady. The SLO and failure terms can add up to 10 and 5 per step, large and bursty. A policy that holds extra pods pays a little every step, while one that removes them risks a large, delayed penalty. Exploration already drifts to the quota (Section 6). F1 removed the +2 bias but left both asymmetries, the floor and the cooldown. Even F123 drifted up, although its first checkpoint behaves like \texttt{static}. Its selected checkpoints averaged 33,002 pod-seconds for M4 and 42,791 for M3-self-loop.
+\item \textbf{Delays stretch credit assignment.} A pod is ready 20~s, or four control steps, after it is requested. A service cannot scale down for 30~s after it scales up. So a scale-up is paid for at once, while its effect on latency and failures arrives four or more steps later. \citet{katsikopoulos2003delays} treat Markov decision processes with delays formally. \citet{dulacarnold2021challenges} formalize challenges that real-world systems pose for RL.
+\end{enumerate}
+
+\textbf{Three objections.}
+
+\begin{itemize}
+\item \textbf{Scope.} The claim covers PPO in this simulator against these baselines. It is not a claim about RL autoscaling in general, about other algorithms, or about real clusters.
+\item \textbf{``RL did not train.''} The objection does not fit what was run:
+\begin{itemize}
+\item The configurations were tuned on a fixed grid.
+\item Each run ran about 20 times the budget of \citet{zhang2026rlscale}.
+\item Scores use each run's best of 19 checkpoints, so late degradation cannot explain the gap.
+\item Stage 3 reproduced Stage 2's level with no fix.
+\item Three fixes aimed at measured failure modes did not close the gap.
+\end{itemize}
+What remains untested is longer training, other algorithms such as DQN or SAC, adaptive value normalization and residual RL.
+\item \textbf{Rule tuning.} Our rules were not tuned on the training distribution. The asymmetry favours RL, yet the rules win. Systems work that tunes its rule baselines \citep{wang2024autothrottle} would set a higher bar still.
+\end{itemize}
+
+\textbf{Other threats.}
+
+\begin{itemize}
+\item \textbf{Checkpoint selection.} Validation traces chose the checkpoints, so validation scores are optimistic for PPO. The held-out results in Section 5 avoid this. The Stage 3 results do not.
+\item \textbf{Trace coverage.} The intervals are over seeds on seven canonical traces, and one trace carries about 75\% of M4's gap to \texttt{sim\_hpa}. The 18 generalization traces point the same way, but they have no intervals.
+\item \textbf{The score.} S weights traces equally, which magnifies losses on cheap traces. Under raw total cost the learned models beat \texttt{static}, but they still lose to both rules (Table 1).
+\item \textbf{The baselines.} \texttt{sim\_hpa} imitates the HPA and is not the real controller.
+\item \textbf{The simulator.} We ran one simulator configuration. Its latency is a model, and its bottleneck is fixed by design. Real microservice benchmarks such as DeathStarBench \citep{gan2019deathstarbench} differ in all of these. Nothing ran on a cluster.
+\item \textbf{Designer knowledge.} The canonical traces were unseen by the policies but known to the designers from earlier baseline work.
+\end{itemize}
+
+\textbf{Lessons.}
+
+\begin{itemize}
+\item \textbf{Compare learned autoscalers against simple rules, tuned where possible.} Simple policies can be competitive even in continuous control \citep{rajeswaran2017simplicity}.
+\item \textbf{Report pod-seconds next to SLO cost.} A single cost score hides where the cost comes from.
+\item \textbf{Fix stopping rules before screening.} Our exit rule ended Stage 3 after 30 runs, instead of an open-ended search through further arms.
+\end{itemize}
+
+\section{Conclusion}
+
+In a simulated five-service mesh, PPO autoscalers lost to simple rules:
+
+\begin{itemize}
+\item six architectures, including GATv2 over the call graph and GATv2 with a GRU;
+\item tuned, and trained on 10 seeds each;
+\item evaluated once on held-out traces.
+\end{itemize}
+
+They over-provisioned, using 42\% to 77\% more pod-seconds than the rules for SLO and failure costs within 2\% of theirs. Three fixes aimed at the diagnosed causes did not change this, and the protocol stopped the study there, as it said it would. The result is bounded to PPO, this simulator and these baselines.
+
+The next step we would take is to stop asking PPO to learn scaling from scratch. Residual RL \citep{johannink2019residual} instead learns a correction on top of a rule. That keeps the rule's low pod count as the starting point and asks the learner only to improve on it. Production systems that put a learned layer over heuristics, such as Autothrottle \citep{wang2024autothrottle} and AWARE \citep{qiu2023aware}, suggest that this design is practical.
+
+% End-of-paper statements, as the ICLR 2027 template places them.
+
+\subsection*{Limitations}
+Section 7 lists them: scope, validation reuse in Stage 3, intervals over seeds on seven traces, the choice of score, an imitation of the HPA, one simulator configuration, no cluster experiment, and designer knowledge of the canonical traces. Section 4 states which parts of the protocol were pushed to the repository before the runs.
+
+\subsection*{Reproducibility statement}
+The simulator, shield, training and evaluation code, specifications, result files and analysis scripts are in a public repository [anonymized link for review]. The checkpoints and episode manifests of the Stage 2 final runs and of Stage 3 (about 2.2~GB) are kept outside the repository [archive and DOI to be added]. So is the tuning diagnostic behind one count in Section 5 (the 9 selected checkpoints).
+
+\subsection*{Ethics statement}
+This study uses simulation only. It involves no human participants, no personal data and no deployed system. All runs used the CPU of one Apple M2 computer (8~GB), with one thread per run.
+
+\subsection*{Author contributions}
+The sole author: conceptualization and methodology, by choosing among AI-generated proposals; supervision; and project administration. The software, validation, formal analysis, visualization and writing were done by the AI tools named in the AI-use statement, under the author's direction.
+
+\subsection*{Competing interests}
+None. \textbf{Funding.} None.
+
+\subsection*{AI use statement}
+The author used generative AI tools for most of this work:
+
+\begin{itemize}
+\item \textbf{Gemini (Google) and ChatGPT (OpenAI)} proposed the research idea and the designs for the simulator, the workloads, the baselines and the Stage 2 training protocol, from which the specifications were written. They also critiqued the specifications and the code at stage gates. The author collected their proposals, had the tools critique one another, and chose the ideas to keep.
+\item \textbf{Claude Code (Anthropic)} wrote the specifications from those designs. It implemented the simulator, the safety shield, the synthetic workload generators, and the training, evaluation and analysis code with its tests. It proposed the Stage 3 diagnoses, fixes and exit rule, interpreted the results, and proposed the explanations in Section 7. It searched and summarized the literature, identified the research gap, checked every citation against Crossref, the arXiv API or a publisher record, and formatted the references. It made the figures, ran simulated peer reviews of the draft, and drafted and edited the whole manuscript, including the title, abstract and structure.
+\end{itemize}
+
+No AI tool was used for theoretical results or proofs, translation, or external datasets; the paper has none of these. No AI tool is an author.
+
+The author signed off each specification before its runs and approved each stage after it, choosing among AI-proposed options. Checking relied on automated tests and mutation checks, cross-review between the AI tools, and a script that recomputes the reported numbers from the result files. The author approved stages on the basis of these checks and did not re-check results or text by hand. Every number in the paper comes from recorded code runs, not from model-generated text. The author takes full responsibility for the content of this paper.
+
+\bibliography{../references}
+\bibliographystyle{iclr2027_conference}
+
+\appendix
+\section*{Appendix (outline)}
+
+\begin{itemize}
+\item \textbf{A.} Per-seed canonical scores for Stage 2, and the generalization suite.
+\item \textbf{B.} Secondary results: last-finite checkpoints, TRUNC-BOOT, and GAMMA-1 (training with \ensuremath{\gamma} = 1 instead of 0.99).
+\item \textbf{C.} Gate 2B tuning results, including the near-ties between configurations.
+\item \textbf{D.} Stage 3 per-run table, critic fit per seed, and the power analysis. That analysis (\ensuremath{\sigma_{\mathrm{plan}}} = 0.06, N = 15, power 0.851) was recorded and not used.
+\item \textbf{E.} The Stage 3 pod-seconds replay and its checks.
+\item \textbf{F.} Reproducibility: commits, specifications, the three test suites (1,070 + 110 + 108 = 1,288 tests), the mutation check (23 of 23 mutants killed), run times and the software versions (PyTorch 2.15.0, Python 3.13.0; \citealp{harris2020numpy}; \citealp{paszke2019pytorch}).
+\end{itemize}
+
+\end{document}
