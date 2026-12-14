@@ -1,0 +1,17 @@
+{
+ "10.1609/aaai.v37i5.25733": {
+  "title": "The Perils of Trial-and-Error Reward Design: Misdesign through Overfitting and Invalid Task Specifications",
+  "authors": "Booth, Serena; Knox, W. Bradley; Shah, Julie; Niekum, Scott; Stone, Peter; Allievi, Alessandro",
+  "n_auth": 6,
+  "year": 2023,
+  "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+  "event": null,
+  "vol": "37",
+  "issue": "5",
+  "page": "5920-5929",
+  "type": "journal-article",
+  "publisher": "Association for the Advancement of Artificial Intelligence (AAAI)",
+  "relation": [],
+  "update_to": null
+ }
+}

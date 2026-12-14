@@ -1,0 +1,17 @@
+{
+ "10.1109/noms56928.2023.10154298": {
+  "title": "gym-hpa: Efficient Auto-Scaling via Reinforcement Learning for Complex Microservice-based Applications in Kubernetes",
+  "authors": "Santos, Jos\u00e9; Wauters, Tim; Volckaert, Bruno; Turck, Filip De",
+  "n_auth": 4,
+  "year": 2023,
+  "venue": "NOMS 2023-2023 IEEE/IFIP Network Operations and Management Symposium",
+  "event": "NOMS 2023-2023 IEEE/IFIP Network Operations and Management Symposium",
+  "vol": null,
+  "issue": null,
+  "page": "1-9",
+  "type": "proceedings-article",
+  "publisher": "IEEE",
+  "relation": [],
+  "update_to": null
+ }
+}
