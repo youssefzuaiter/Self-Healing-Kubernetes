@@ -3,6 +3,18 @@
 **Status: confirmed by the author on 2026-12-14** ("Yes, it's accurate"), covering the
 paper statement, the CRediT roles and the form version below.
 
+**Addition confirmed by the author on 2026-12-16** ("Yes, it's accurate"). Section 7 of the
+paper (the imitation follow-up) is new, so the paper statement gained two claims:
+
+1. Claude Code proposed the follow-up in Section 7 and its judging rules.
+2. The follow-up had no specification. The author approved the planner study, the two
+   training rounds and the fine-tuning before each one ran. Source: the author's replies in
+   the session, "Yes, run it", "Yes, build the pilot", "Yes, fine-tune" and "Yes, retrain",
+   15 and 16 December. Claude Code added the comparison with the ten PPO networks while
+   drafting, without asking first.
+
+The form version below names the follow-up too.
+
 Written 2026-12-14 with ARS disclosure mode, venue track (`--venue=ICLR`). The paper's own
 statement is in `DRAFT.md`, under Statements. This file records where each fact comes
 from, gives the shorter form version, and says where each one goes.
@@ -27,7 +39,7 @@ from, gives the shorter form version, and says where each one goes.
 |---|---|---|
 | Tools | Gemini (Google), ChatGPT (OpenAI), Claude Code (Anthropic). No versions are given; ICLR does not require them. | Author, 2026-12-14; session record |
 | Gemini and ChatGPT tasks | The research idea and designs behind SPEC_01–03 and the long prompts of 6–28 Nov, plus the "independent audit" critiques | Author: "it was a mix of the best ideas that i got from gemini and chatgpt"; "i just made the ai fight with each other about who got the best idea" |
-| Claude Code tasks | Specs, all code and tests, Stage 3 proposals and reports, literature and citations, figures, simulated review, the whole manuscript | Session record and git history (34 of 41 commits on main carry a Claude co-author line) |
+| Claude Code tasks | Specs, all code and tests, Stage 3 proposals and reports, the imitation follow-up, literature and citations, figures, simulated review, the whole manuscript | Session record and git history (34 of 41 commits on main carry a Claude co-author line) |
 | Author's own checking | None by hand | Author, 2026-12-14: "nothing" |
 | Full responsibility | Accepted | Author, 2026-12-14: "yes i do but i just supervised" |
 | AI listed as an author | No | Author line |
@@ -54,9 +66,9 @@ For the OpenReview field (plain text):
 > designs of the simulator, workloads, baselines and Stage 2 training protocol; the author
 > had the tools critique one another and chose among their proposals. Claude Code
 > (Anthropic) wrote the specifications and all code and tests, proposed the Stage 3 fixes
-> and exit rule, interpreted the results, searched the literature and checked every
-> citation, made the figures, ran simulated reviews, and drafted the whole paper. The
-> author approved each stage on the basis of automated tests, cross-review between the AI
+> and exit rule and the imitation follow-up with its judging rules, interpreted the
+> results, searched the literature and checked every citation, made the figures, ran
+> simulated reviews, and drafted the whole paper. The author approved each stage on the basis of automated tests, cross-review between the AI
 > tools and a script that recomputes the reported numbers, and did not re-check results
 > or text by hand. No AI tool is an author. The author takes full responsibility for the
 > content.

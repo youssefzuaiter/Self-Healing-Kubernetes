@@ -27,6 +27,7 @@ G2C = ROOT / "results/gate2c"
 G3A = ROOT / "results/stage3/gate3a"
 G3B = ROOT / "results/stage3/gate3b"
 POD = ROOT / "results/stage3/podseconds"
+HEAD = ROOT / "headroom/results"
 ALL33 = Path.home() / "rl_autoscaler_artifacts/gate2b_diagnostic/all33/all33_results.json"
 
 MODELS = {
@@ -392,6 +393,110 @@ check("C14", "Runs ending worse than selected; worse than static (range); ending
       "26 of 30; 4 (+0.018 to +0.131); 2",
       f"{len(worse)} of {len(runs)}; {len(over_static)} ({signed(over_static[0], 3)} to "
       f"{signed(over_static[-1], 3)}); {len(at_static)}")
+
+section("F. Section 7 and Table 3 (imitation follow-up; also the abstract, Sections 1, 8 and 9)")
+
+rules_val = load(HEAD / "validation_rules.json")
+plan_val = load(HEAD / "validation_planner.json")
+teacher_val = next(x["score"] for x in plan_val["all_settings"]
+                   if (x["lookahead"], x["base_target"]) == (24, 0.9))
+known = load(HEAD / "validation_foresight.json")
+check("F1", "Validation: planner, sim_hpa, best single target; planner tuned on the other 20",
+      "−0.4870, −0.4275, −0.4494 (0.75); −0.4629",
+      f"{signed(teacher_val)}, {signed(rules_val['sim_hpa'])}, "
+      f"{signed(rules_val['hpa_one_target']['in_sample'])} "
+      f"({rules_val['hpa_one_target']['best_setting'][0]}); {signed(plan_val['leave_one_out'])}")
+check("F2", "Known future: score; pod-seconds against sim_hpa's", "−0.5734; 18,168 against 27,102",
+      f"{signed(statistics.fmean(t['log_cost_ratio'] for t in known['traces']))}; "
+      f"{comma(statistics.fmean(t['known_future']['pod_seconds'] for t in known['traces']))} against "
+      f"{comma(statistics.fmean(t['sim_hpa']['pod_seconds'] for t in known['traces']))}")
+
+
+def paired(a, b) -> tuple[float, float, int]:
+    """Mean gap, its standard error over traces, and the number of traces where a is lower."""
+    gap = [x - y for x, y in zip(a, b, strict=True)]
+    return (statistics.fmean(gap), statistics.stdev(gap) / math.sqrt(len(gap)),
+            sum(g < 0 for g in gap))
+
+
+def run_mean(report: dict) -> list[float]:
+    per_run = [[t["log_cost_ratio"] for t in r["traces"]] for r in report["runs"]]
+    return [statistics.fmean(x) for x in zip(*per_run, strict=True)]
+
+
+first, tuned_further = load(HEAD / "validation_pilot.json"), load(HEAD / "validation_finetune.json")
+mark = [t["tuned_hpa_log_cost_ratio"] for t in first["runs"][0]["traces"]]
+m, se, _ = paired(run_mean(first), mark)
+check("F3", "First round on validation; gap to the 0.75 rule in standard errors", "−0.4595; 0.5",
+      f"{signed(statistics.fmean(run_mean(first)))}; {-m / se:.1f}")
+m, se, _ = paired(run_mean(tuned_further), run_mean(first))
+check("F4", "PPO fine-tuning: change and standard error", "−0.0004, 0.0009", f"{signed(m)}, {se:.4f}")
+
+judged, replay = load(HEAD / "check.json"), load(HEAD / "check_replay.json")
+tuned = load(HEAD / "tuned_rule.json")
+by = {k: v["score"] for k, v in replay["by_trace"].items()}
+check("F5", "New traces; settings tried for the tuned rule", "420; 1,388",
+      f"{len(by['tuned_rule'])}; {comma(tuned['settings_tried'])}")
+worst_gap = max(abs(x - y) for k, v in judged["by_trace"].items() if k in by
+                for x, y in zip(v, by[k], strict=True))
+check("F6", "The replay's scores equal the judged ones (within 1e-12)", "yes",
+      "yes" if worst_gap < 1e-12 else f"off by {worst_gap}")
+
+table3 = {  # S, gap (standard error), total, SLO + failure, resource, pod-s
+    "hpa_0.70": "−0.5014 +0.0021 (0.0036) 1,458.7 1,356.2 99.6 27,877",
+    "threshold_rule": "−0.4661 +0.0374 (0.0063) 1,471.4 1,354.7 114.4 32,039",
+    "tuned_rule": "−0.5035 reference 1,455.2 1,360.3 92.1 25,778",
+    "planner": "−0.5378 −0.0343 (0.0045) 1,437.0 1,348.4 85.9 24,052",
+    "ppo_networks": "−0.3694 +0.1341 (0.0119) 1,520.3 1,360.5 158.6 44,403",
+    "pilot_networks": "−0.5179 −0.0144 (0.0029) 1,454.0 1,362.1 89.2 24,985",
+    "new_networks": "−0.5202 −0.0167 (0.0028) 1,450.7 1,360.3 87.7 24,542",
+}
+for i, (k, paper_row) in enumerate(table3.items(), start=1):
+    v = replay["means"][k]
+    m, se, _ = paired(by[k], by["tuned_rule"])
+    gap_text = "reference" if k == "tuned_rule" else f"{signed(m)} ({se:.4f})"
+    check(f"F7.{i}", f"Table 3 row {k}: S, gap (SE), total, SLO+fail, resource, pod-s", paper_row,
+          f"{signed(statistics.fmean(by[k]))} {gap_text} {comma(v['cost'], 1)} "
+          f"{comma(v['slo_failure'], 1)} {v['resource']:.1f} {comma(v['pod_seconds'])}")
+
+T975_DF419 = 1.9656  # Student t, 97.5th percentile, 419 degrees of freedom (n = 420)
+m, se, wins = paired(by["new_networks"], by["tuned_rule"])
+check("F8", "Second round against the tuned rule: gap, 95% interval, traces won",
+      "−0.0167 [−0.0223, −0.0112], 287 of 420",
+      f"{interval(m, [m - T975_DF419 * se, m + T975_DF419 * se])}, {wins} of {len(by['tuned_rule'])}")
+means = replay["means"]
+
+
+def change(k: str, column: str) -> float:
+    return 100 * (means[k][column] / means["tuned_rule"][column] - 1)
+
+
+check("F9", "Against the tuned rule: typical trace; summed cost; pod-seconds; PPO's pod-seconds",
+      "1.7% lower; 0.3% lower; 4.8% fewer; 72% more",
+      f"{100 * (1 - math.exp(m)):.1f}% lower; {-change('new_networks', 'cost'):.1f}% lower; "
+      f"{-change('new_networks', 'pod_seconds'):.1f}% fewer; {change('ppo_networks', 'pod_seconds'):.0f}% more")
+rule_scores = [statistics.fmean(by[k]) for k in ("hpa_0.70", "threshold_rule", "tuned_rule")]
+imitation = [r[0] for k in ("pilot_networks", "new_networks") for r in replay["by_run"][k]]
+check("F10", "Imitation networks below the tuned rule; PPO networks above every rule", "6 of 6; 10 of 10",
+      f"{sum(x < rule_scores[2] for x in imitation)} of {len(imitation)}; "
+      f"{sum(r[0] > max(rule_scores) for r in replay['by_run']['ppo_networks'])} of "
+      f"{len(replay['by_run']['ppo_networks'])}")
+families = ("constant", "step_jump", "gradual_ramp", "flash_crowd", "burst_and_drop", "db_bottleneck",
+            "seeded_bursty_poisson")  # the traces take the families in turn
+fam = {name: paired(by["new_networks"][i::7], by["tuned_rule"][i::7])[0] for i, name in enumerate(families)}
+check("F11", "Gap at constant load, step jumps, flash crowds, bursty Poisson",
+      "−0.0919, −0.0283, −0.0115, +0.0132",
+      ", ".join(signed(fam[k]) for k in ("constant", "step_jump", "flash_crowd", "seeded_bursty_poisson")))
+rest = [i for i in range(420) if i % 7]
+m, se, _ = paired([by["new_networks"][i] for i in rest], [by["tuned_rule"][i] for i in rest])
+check("F12", "Gap without the constant traces, and its standard error", "−0.0042, 0.0020",
+      f"{signed(m)}, {se:.4f}")
+near = replay["near_limit"]
+far = [i for i in range(420) if i not in set(near)]
+gains = [paired([by["new_networks"][i] for i in part], [by["pilot_networks"][i] for i in part])
+         for part in (near, far)]
+check("F13", "Second round against the first: near the limit; elsewhere", "−0.0445 on 29; no gain on 391",
+      f"{signed(gains[0][0])} on {len(near)}; {'no gain' if gains[1][0] >= 0 else 'a gain'} on {len(far)}")
 
 print(f"\n{failures} check(s) differ." if failures else "\nEvery check matches.")
 print("Not covered here, check by hand: D1–D4 and E1–E3 in paper/NUMBERS_TO_CHECK.md.")

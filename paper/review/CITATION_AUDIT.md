@@ -93,3 +93,12 @@ there. Neither changes what a reference says:
 |---|---|---|---|
 | 9 | qiu2023aware | Full given names instead of initials (Haoran Qiu, Weichao Mao, Chen Wang, Hubertus Franke, Alaa Youssef, Zbigniew T. Kalbarczyk, Tamer Başar, Ravishankar K. Iyer). With initials only, the ICLR style printed "H. Qiu, W. Mao, ..." and sorted AWARE before FIRM | USENIX ATC '23 presentation page |
 | 10 | All entries | Accented letters written as BibTeX special characters (`{\'e}`, `{\~n}`, ...), so the file is ASCII and works with the template's 8-bit Times fonts | (encoding only) |
+
+## Addendum, 2026-12-16: four sources for the imitation study
+
+`ross2011dagger`, `tuli2023cilp`, `hakimzadeh2021imita` and `bai2024drpc` were added for
+Sections 2 and 7, which makes 48 cited keys and 48 references. The three DOIs resolved on
+the Crossref API, and the titles, authors, volumes, issues and pages match. Ross et al. was
+checked against its PMLR page. None carries a retraction or correction notice on Crossref
+(PMLR papers have no Crossref record). Read scopes are in `LITERATURE.md`. The counts in the
+summary above are from 2026-12-07.

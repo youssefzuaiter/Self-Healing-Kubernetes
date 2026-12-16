@@ -708,6 +708,42 @@ Residual policy learning. arXiv:1812.06298.
 - **Verification:** arXiv API.
 - **Use (reserve):** Conclusion.
 
+**ross2011dagger** — Ross, S., Gordon, G., & Bagnell, D. (2011). A reduction of imitation
+learning and structured prediction to no-regret online learning. In *AISTATS 2011* (PMLR
+15, pp. 627–635).
+- **Verification:** PMLR page metadata; arXiv:1011.0686 (same title and authors).
+- **Use (core):** Sections 2 and 7, the DAgger algorithm.
+- **Method weaknesses:** not assessed (read scope: abstract, PMLR and arXiv, read 2026-12-16).
+
+**tuli2023cilp** — Tuli, S., Casale, G., & Jennings, N. R. (2023). CILP: Co-simulation-based
+imitation learner for dynamic resource provisioning in cloud computing environments. *IEEE
+Transactions on Network and Service Management*, 20(4), 4448–4460.
+- **Verification:** Crossref, `10.1109/TNSM.2023.3268250`; arXiv:2302.05630.
+- **Relevance:** the closest method to Section 7. The teacher is a co-simulator used as an
+  oracle (§IV-C). It provisions virtual machines, not service replicas.
+- **Use (core):** Section 2.
+- **Method weaknesses:** not assessed (read scope: abstract and the passages of the arXiv
+  version on imitation and training, read 2026-12-16).
+
+**hakimzadeh2021imita** — Hakimzadeh, K., Nicholson, P. K., Lugones, D., & Payberah, A. H.
+(2021). IMITA: Imitation learning for generalizing cloud orchestration. In *CCGrid 2021*
+(pp. 237–246).
+- **Verification:** Crossref, `10.1109/CCGrid51090.2021.00033`. Crossref runs the affiliation
+  marks into three surnames ("Hakimzadehy"); the spelling here is from the authors' PDF.
+- **Relevance:** scaling decisions for Cassandra learned from an expert, compared with
+  threshold policies.
+- **Use (core):** Section 2.
+- **Method weaknesses:** not assessed (read scope: abstract, authors' PDF, read 2026-12-16).
+
+**bai2024drpc** — Bai, H., Xu, M., Ye, K., Buyya, R., & Xu, C. (2024). DRPC: Distributed
+reinforcement learning approach for scalable resource provisioning in container-based
+clusters. *IEEE Transactions on Services Computing*, 17(6), 3473–3484.
+- **Verification:** Crossref, `10.1109/TSC.2024.3433388`; arXiv:2407.10169.
+- **Relevance:** distributed student networks copy a central TD3 teacher (§IV-B, §IV-C).
+- **Use (core):** Section 2.
+- **Method weaknesses:** not assessed (read scope: abstract and §IV of the arXiv version, read
+  2026-12-16).
+
 **towers2024gymnasium** — Towers, M., et al. (2024). Gymnasium: A standard interface for
 reinforcement learning environments. arXiv:2407.17032.
 - **Verification:** arXiv API. The comment says it was accepted at NeurIPS Datasets and
