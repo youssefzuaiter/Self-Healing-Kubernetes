@@ -1,0 +1,595 @@
+{
+ "runs": [
+  {
+   "run": 0,
+   "traces": [
+    {
+     "index": 0,
+     "name": "constant",
+     "cost": 394.81163613964225,
+     "log_cost_ratio": -2.454705805765854,
+     "tuned_hpa_log_cost_ratio": -2.687665203972573,
+     "pod_seconds": 25905,
+     "scaling_events": 31
+    },
+    {
+     "index": 1,
+     "name": "step_jump",
+     "cost": 2797.061321924766,
+     "log_cost_ratio": -0.11296217406415354,
+     "tuned_hpa_log_cost_ratio": -0.1105388915177317,
+     "pod_seconds": 36075,
+     "scaling_events": 56
+    },
+    {
+     "index": 2,
+     "name": "gradual_ramp",
+     "cost": 2695.1190965364376,
+     "log_cost_ratio": -0.3815149663468053,
+     "tuned_hpa_log_cost_ratio": -0.3819115243056829,
+     "pod_seconds": 35160,
+     "scaling_events": 51
+    },
+    {
+     "index": 3,
+     "name": "flash_crowd",
+     "cost": 470.96753984160046,
+     "log_cost_ratio": -0.10417654936070142,
+     "tuned_hpa_log_cost_ratio": -0.07658507681925275,
+     "pod_seconds": 13570,
+     "scaling_events": 66
+    },
+    {
+     "index": 4,
+     "name": "burst_and_drop",
+     "cost": 593.5540622946363,
+     "log_cost_ratio": 0.01600506283967072,
+     "tuned_hpa_log_cost_ratio": 0.02517498432483301,
+     "pod_seconds": 13820,
+     "scaling_events": 54
+    },
+    {
+     "index": 5,
+     "name": "db_bottleneck",
+     "cost": 673.0305059938306,
+     "log_cost_ratio": -0.11085832522852863,
+     "tuned_hpa_log_cost_ratio": -0.10965540563077024,
+     "pod_seconds": 15135,
+     "scaling_events": 58
+    },
+    {
+     "index": 6,
+     "name": "seeded_bursty_poisson",
+     "cost": 1248.826383076621,
+     "log_cost_ratio": -0.39413520444842753,
+     "tuned_hpa_log_cost_ratio": -0.4015335870713079,
+     "pod_seconds": 26180,
+     "scaling_events": 342
+    },
+    {
+     "index": 7,
+     "name": "constant",
+     "cost": 32.385714285714286,
+     "log_cost_ratio": -0.5802595095930518,
+     "tuned_hpa_log_cost_ratio": -0.4007540006002662,
+     "pod_seconds": 9040,
+     "scaling_events": 4
+    },
+    {
+     "index": 8,
+     "name": "step_jump",
+     "cost": 2479.947315183861,
+     "log_cost_ratio": -0.029174831507798753,
+     "tuned_hpa_log_cost_ratio": 0.003351185418267852,
+     "pod_seconds": 32475,
+     "scaling_events": 23
+    },
+    {
+     "index": 9,
+     "name": "gradual_ramp",
+     "cost": 3036.9365389791747,
+     "log_cost_ratio": -0.34913084004984823,
+     "tuned_hpa_log_cost_ratio": -0.35030638816907717,
+     "pod_seconds": 37740,
+     "scaling_events": 53
+    },
+    {
+     "index": 10,
+     "name": "flash_crowd",
+     "cost": 796.0553010463186,
+     "log_cost_ratio": -0.013503425730609737,
+     "tuned_hpa_log_cost_ratio": 0.010457063705037644,
+     "pod_seconds": 15625,
+     "scaling_events": 52
+    },
+    {
+     "index": 11,
+     "name": "burst_and_drop",
+     "cost": 1175.0380703626076,
+     "log_cost_ratio": -0.1242328940095347,
+     "tuned_hpa_log_cost_ratio": -0.17200624673454257,
+     "pod_seconds": 23260,
+     "scaling_events": 51
+    },
+    {
+     "index": 12,
+     "name": "db_bottleneck",
+     "cost": 1091.4788103107692,
+     "log_cost_ratio": -0.05460041772075396,
+     "tuned_hpa_log_cost_ratio": -0.047767007083260794,
+     "pod_seconds": 22690,
+     "scaling_events": 43
+    },
+    {
+     "index": 13,
+     "name": "seeded_bursty_poisson",
+     "cost": 2778.652283794383,
+     "log_cost_ratio": 0.009503812927789193,
+     "tuned_hpa_log_cost_ratio": 0.00593072315607029,
+     "pod_seconds": 38360,
+     "scaling_events": 541
+    },
+    {
+     "index": 14,
+     "name": "constant",
+     "cost": 89.68062756543885,
+     "log_cost_ratio": -3.750381777177931,
+     "tuned_hpa_log_cost_ratio": -3.4683018655708913,
+     "pod_seconds": 18200,
+     "scaling_events": 11
+    },
+    {
+     "index": 15,
+     "name": "step_jump",
+     "cost": 2276.5647322720197,
+     "log_cost_ratio": -0.11594240451703401,
+     "tuned_hpa_log_cost_ratio": -0.11276505479126511,
+     "pod_seconds": 32425,
+     "scaling_events": 36
+    },
+    {
+     "index": 16,
+     "name": "gradual_ramp",
+     "cost": 2886.7904057516566,
+     "log_cost_ratio": -0.3830101637213957,
+     "tuned_hpa_log_cost_ratio": -0.3857506171825882,
+     "pod_seconds": 36575,
+     "scaling_events": 53
+    },
+    {
+     "index": 17,
+     "name": "flash_crowd",
+     "cost": 167.70110821972514,
+     "log_cost_ratio": -0.05483670983372502,
+     "tuned_hpa_log_cost_ratio": -0.05718008202513079,
+     "pod_seconds": 15690,
+     "scaling_events": 43
+    },
+    {
+     "index": 18,
+     "name": "burst_and_drop",
+     "cost": 712.5827518937601,
+     "log_cost_ratio": -0.22689474720510053,
+     "tuned_hpa_log_cost_ratio": -0.32136734434546416,
+     "pod_seconds": 19490,
+     "scaling_events": 53
+    },
+    {
+     "index": 19,
+     "name": "db_bottleneck",
+     "cost": 1415.3016476651371,
+     "log_cost_ratio": -0.10109212350100052,
+     "tuned_hpa_log_cost_ratio": -0.09959308051541794,
+     "pod_seconds": 22150,
+     "scaling_events": 74
+    },
+    {
+     "index": 20,
+     "name": "seeded_bursty_poisson",
+     "cost": 1797.7789731145488,
+     "log_cost_ratio": -0.30964024828835396,
+     "tuned_hpa_log_cost_ratio": -0.29893849287754704,
+     "pod_seconds": 34390,
+     "scaling_events": 491
+    }
+   ],
+   "validation_score": -0.4583592496334833,
+   "dev_score": -0.4840386767598333
+  },
+  {
+   "run": 1,
+   "traces": [
+    {
+     "index": 0,
+     "name": "constant",
+     "cost": 394.3366361396423,
+     "log_cost_ratio": -2.4559096354491974,
+     "tuned_hpa_log_cost_ratio": -2.687665203972573,
+     "pod_seconds": 25800,
+     "scaling_events": 27
+    },
+    {
+     "index": 1,
+     "name": "step_jump",
+     "cost": 2788.702421951117,
+     "log_cost_ratio": -0.11595510630998422,
+     "tuned_hpa_log_cost_ratio": -0.1105388915177317,
+     "pod_seconds": 33150,
+     "scaling_events": 142
+    },
+    {
+     "index": 2,
+     "name": "gradual_ramp",
+     "cost": 2699.5691999182413,
+     "log_cost_ratio": -0.3798651567019691,
+     "tuned_hpa_log_cost_ratio": -0.3819115243056829,
+     "pod_seconds": 35130,
+     "scaling_events": 51
+    },
+    {
+     "index": 3,
+     "name": "flash_crowd",
+     "cost": 466.8455418516854,
+     "log_cost_ratio": -0.1129672660075016,
+     "tuned_hpa_log_cost_ratio": -0.07658507681925275,
+     "pod_seconds": 12080,
+     "scaling_events": 46
+    },
+    {
+     "index": 4,
+     "name": "burst_and_drop",
+     "cost": 592.5164372890983,
+     "log_cost_ratio": 0.014255377183350139,
+     "tuned_hpa_log_cost_ratio": 0.02517498432483301,
+     "pod_seconds": 13835,
+     "scaling_events": 54
+    },
+    {
+     "index": 5,
+     "name": "db_bottleneck",
+     "cost": 668.8074745570519,
+     "log_cost_ratio": -0.11715274443698917,
+     "tuned_hpa_log_cost_ratio": -0.10965540563077024,
+     "pod_seconds": 12945,
+     "scaling_events": 44
+    },
+    {
+     "index": 6,
+     "name": "seeded_bursty_poisson",
+     "cost": 1238.1923250822456,
+     "log_cost_ratio": -0.4026869075510805,
+     "tuned_hpa_log_cost_ratio": -0.4015335870713079,
+     "pod_seconds": 26430,
+     "scaling_events": 331
+    },
+    {
+     "index": 7,
+     "name": "constant",
+     "cost": 32.385714285714286,
+     "log_cost_ratio": -0.5802595095930518,
+     "tuned_hpa_log_cost_ratio": -0.4007540006002662,
+     "pod_seconds": 9040,
+     "scaling_events": 4
+    },
+    {
+     "index": 8,
+     "name": "step_jump",
+     "cost": 2478.348090491114,
+     "log_cost_ratio": -0.02981990188677299,
+     "tuned_hpa_log_cost_ratio": 0.003351185418267852,
+     "pod_seconds": 32470,
+     "scaling_events": 25
+    },
+    {
+     "index": 9,
+     "name": "gradual_ramp",
+     "cost": 3032.7217579883895,
+     "log_cost_ratio": -0.3505196436569106,
+     "tuned_hpa_log_cost_ratio": -0.35030638816907717,
+     "pod_seconds": 37640,
+     "scaling_events": 49
+    },
+    {
+     "index": 10,
+     "name": "flash_crowd",
+     "cost": 796.5785943102732,
+     "log_cost_ratio": -0.012846283766833179,
+     "tuned_hpa_log_cost_ratio": 0.010457063705037644,
+     "pod_seconds": 15690,
+     "scaling_events": 58
+    },
+    {
+     "index": 11,
+     "name": "burst_and_drop",
+     "cost": 1173.6131316783174,
+     "log_cost_ratio": -0.12544630437705778,
+     "tuned_hpa_log_cost_ratio": -0.17200624673454257,
+     "pod_seconds": 23145,
+     "scaling_events": 55
+    },
+    {
+     "index": 12,
+     "name": "db_bottleneck",
+     "cost": 1092.5624764338424,
+     "log_cost_ratio": -0.05360806815430638,
+     "tuned_hpa_log_cost_ratio": -0.047767007083260794,
+     "pod_seconds": 22650,
+     "scaling_events": 41
+    },
+    {
+     "index": 13,
+     "name": "seeded_bursty_poisson",
+     "cost": 2772.655370230721,
+     "log_cost_ratio": 0.007343271206746877,
+     "tuned_hpa_log_cost_ratio": 0.00593072315607029,
+     "pod_seconds": 38595,
+     "scaling_events": 545
+    },
+    {
+     "index": 14,
+     "name": "constant",
+     "cost": 89.68062756543885,
+     "log_cost_ratio": -3.750381777177931,
+     "tuned_hpa_log_cost_ratio": -3.4683018655708913,
+     "pod_seconds": 18200,
+     "scaling_events": 11
+    },
+    {
+     "index": 15,
+     "name": "step_jump",
+     "cost": 2267.8953214652615,
+     "log_cost_ratio": -0.11975778465947112,
+     "tuned_hpa_log_cost_ratio": -0.11276505479126511,
+     "pod_seconds": 29115,
+     "scaling_events": 117
+    },
+    {
+     "index": 16,
+     "name": "gradual_ramp",
+     "cost": 2880.26570908101,
+     "log_cost_ratio": -0.38527291245302436,
+     "tuned_hpa_log_cost_ratio": -0.3857506171825882,
+     "pod_seconds": 36495,
+     "scaling_events": 45
+    },
+    {
+     "index": 17,
+     "name": "flash_crowd",
+     "cost": 163.20870093448042,
+     "log_cost_ratio": -0.08199023132930615,
+     "tuned_hpa_log_cost_ratio": -0.05718008202513079,
+     "pod_seconds": 15430,
+     "scaling_events": 37
+    },
+    {
+     "index": 18,
+     "name": "burst_and_drop",
+     "cost": 712.0082564941913,
+     "log_cost_ratio": -0.22770128806816792,
+     "tuned_hpa_log_cost_ratio": -0.32136734434546416,
+     "pod_seconds": 19435,
+     "scaling_events": 61
+    },
+    {
+     "index": 19,
+     "name": "db_bottleneck",
+     "cost": 1409.4939541226083,
+     "log_cost_ratio": -0.1052040682533461,
+     "tuned_hpa_log_cost_ratio": -0.09959308051541794,
+     "pod_seconds": 17310,
+     "scaling_events": 46
+    },
+    {
+     "index": 20,
+     "name": "seeded_bursty_poisson",
+     "cost": 1778.8410596979484,
+     "log_cost_ratio": -0.32023018528362135,
+     "tuned_hpa_log_cost_ratio": -0.29893849287754704,
+     "pod_seconds": 33065,
+     "scaling_events": 481
+    }
+   ],
+   "validation_score": -0.462189339367925,
+   "dev_score": -0.4811854087852468
+  },
+  {
+   "run": 2,
+   "traces": [
+    {
+     "index": 0,
+     "name": "constant",
+     "cost": 395.37949328249937,
+     "log_cost_ratio": -2.4532685402247294,
+     "tuned_hpa_log_cost_ratio": -2.687665203972573,
+     "pod_seconds": 26050,
+     "scaling_events": 33
+    },
+    {
+     "index": 1,
+     "name": "step_jump",
+     "cost": 2791.7961399857586,
+     "log_cost_ratio": -0.11484634575131958,
+     "tuned_hpa_log_cost_ratio": -0.1105388915177317,
+     "pod_seconds": 33775,
+     "scaling_events": 140
+    },
+    {
+     "index": 2,
+     "name": "gradual_ramp",
+     "cost": 2724.2841645827702,
+     "log_cost_ratio": -0.37075165968665286,
+     "tuned_hpa_log_cost_ratio": -0.3819115243056829,
+     "pod_seconds": 35605,
+     "scaling_events": 77
+    },
+    {
+     "index": 3,
+     "name": "flash_crowd",
+     "cost": 472.467404378128,
+     "log_cost_ratio": -0.10099696435736297,
+     "tuned_hpa_log_cost_ratio": -0.07658507681925275,
+     "pod_seconds": 13445,
+     "scaling_events": 70
+    },
+    {
+     "index": 4,
+     "name": "burst_and_drop",
+     "cost": 589.8140271548269,
+     "log_cost_ratio": 0.009684041297848644,
+     "tuned_hpa_log_cost_ratio": 0.02517498432483301,
+     "pod_seconds": 13875,
+     "scaling_events": 72
+    },
+    {
+     "index": 5,
+     "name": "db_bottleneck",
+     "cost": 672.7877214712163,
+     "log_cost_ratio": -0.11121912361911865,
+     "tuned_hpa_log_cost_ratio": -0.10965540563077024,
+     "pod_seconds": 14735,
+     "scaling_events": 76
+    },
+    {
+     "index": 6,
+     "name": "seeded_bursty_poisson",
+     "cost": 1232.1322890037939,
+     "log_cost_ratio": -0.40759318440238845,
+     "tuned_hpa_log_cost_ratio": -0.4015335870713079,
+     "pod_seconds": 26990,
+     "scaling_events": 345
+    },
+    {
+     "index": 7,
+     "name": "constant",
+     "cost": 32.385714285714286,
+     "log_cost_ratio": -0.5802595095930518,
+     "tuned_hpa_log_cost_ratio": -0.4007540006002662,
+     "pod_seconds": 9040,
+     "scaling_events": 4
+    },
+    {
+     "index": 8,
+     "name": "step_jump",
+     "cost": 2479.2981642130044,
+     "log_cost_ratio": -0.0294366257574527,
+     "tuned_hpa_log_cost_ratio": 0.003351185418267852,
+     "pod_seconds": 32495,
+     "scaling_events": 29
+    },
+    {
+     "index": 9,
+     "name": "gradual_ramp",
+     "cost": 3063.55834297294,
+     "log_cost_ratio": -0.340403032388055,
+     "tuned_hpa_log_cost_ratio": -0.35030638816907717,
+     "pod_seconds": 38430,
+     "scaling_events": 85
+    },
+    {
+     "index": 10,
+     "name": "flash_crowd",
+     "cost": 797.287595266401,
+     "log_cost_ratio": -0.011956621877361046,
+     "tuned_hpa_log_cost_ratio": 0.010457063705037644,
+     "pod_seconds": 15535,
+     "scaling_events": 60
+    },
+    {
+     "index": 11,
+     "name": "burst_and_drop",
+     "cost": 1191.3052107192486,
+     "log_cost_ratio": -0.11048391959839142,
+     "tuned_hpa_log_cost_ratio": -0.17200624673454257,
+     "pod_seconds": 23245,
+     "scaling_events": 95
+    },
+    {
+     "index": 12,
+     "name": "db_bottleneck",
+     "cost": 1103.112140896734,
+     "log_cost_ratio": -0.043998497079835545,
+     "tuned_hpa_log_cost_ratio": -0.047767007083260794,
+     "pod_seconds": 21540,
+     "scaling_events": 50
+    },
+    {
+     "index": 13,
+     "name": "seeded_bursty_poisson",
+     "cost": 2741.781174383127,
+     "log_cost_ratio": -0.0038544343804608862,
+     "tuned_hpa_log_cost_ratio": 0.00593072315607029,
+     "pod_seconds": 38125,
+     "scaling_events": 591
+    },
+    {
+     "index": 14,
+     "name": "constant",
+     "cost": 91.07348470829601,
+     "log_cost_ratio": -3.734969848836307,
+     "tuned_hpa_log_cost_ratio": -3.4683018655708913,
+     "pod_seconds": 18520,
+     "scaling_events": 21
+    },
+    {
+     "index": 15,
+     "name": "step_jump",
+     "cost": 2274.5289178268217,
+     "log_cost_ratio": -0.11683705302902046,
+     "tuned_hpa_log_cost_ratio": -0.11276505479126511,
+     "pod_seconds": 30850,
+     "scaling_events": 118
+    },
+    {
+     "index": 16,
+     "name": "gradual_ramp",
+     "cost": 2935.983138396725,
+     "log_cost_ratio": -0.3661130947598596,
+     "tuned_hpa_log_cost_ratio": -0.3857506171825882,
+     "pod_seconds": 37025,
+     "scaling_events": 67
+    },
+    {
+     "index": 17,
+     "name": "flash_crowd",
+     "cost": 164.63502317245292,
+     "log_cost_ratio": -0.07328894390318941,
+     "tuned_hpa_log_cost_ratio": -0.05718008202513079,
+     "pod_seconds": 15605,
+     "scaling_events": 41
+    },
+    {
+     "index": 18,
+     "name": "burst_and_drop",
+     "cost": 715.0043315637163,
+     "log_cost_ratio": -0.22350219480588618,
+     "tuned_hpa_log_cost_ratio": -0.32136734434546416,
+     "pod_seconds": 19830,
+     "scaling_events": 57
+    },
+    {
+     "index": 19,
+     "name": "db_bottleneck",
+     "cost": 1414.0638162722146,
+     "log_cost_ratio": -0.10196711224860062,
+     "tuned_hpa_log_cost_ratio": -0.09959308051541794,
+     "pod_seconds": 21140,
+     "scaling_events": 92
+    },
+    {
+     "index": 20,
+     "name": "seeded_bursty_poisson",
+     "cost": 1754.6708563638435,
+     "log_cost_ratio": -0.33391095438169616,
+     "tuned_hpa_log_cost_ratio": -0.29893849287754704,
+     "pod_seconds": 34145,
+     "scaling_events": 507
+    }
+   ],
+   "validation_score": -0.4580939818753758,
+   "dev_score": -0.4787364252582245
+  }
+ ],
+ "pass_mark": -0.4494145672670743,
+ "mean_validation_score": -0.45954752362559464,
+ "passed": true
+}

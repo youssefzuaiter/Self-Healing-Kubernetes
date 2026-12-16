@@ -1,0 +1,524 @@
+{
+ "settings": {
+  "iterations": 2000000,
+  "seeds": [
+   0,
+   1
+  ],
+  "starts": [
+   "sim_hpa",
+   "hold",
+   "const_quota",
+   "planner"
+  ]
+ },
+ "score": -0.5733862516050204,
+ "git_commit": "03cf246018459259f68b100ea3db5001dc5881aa",
+ "seconds": 1689.839915041,
+ "traces": [
+  {
+   "index": 0,
+   "name": "constant",
+   "static_cost": 4596.794935112884,
+   "log_cost_ratio": -2.943467959786181,
+   "best_start": "sim_hpa",
+   "best_seed": 0,
+   "known_future": {
+    "cost": 242.17161473123335,
+    "slo": 132.1454574384682,
+    "failure": 19.22258586419367,
+    "resources": 90.42857142857143,
+    "scaling": 0.37500000000000006,
+    "pod_seconds": 25320.0
+   },
+   "sim_hpa": {
+    "cost": 408.91124268481764,
+    "slo": 288.7011953528633,
+    "failure": 8.499333046234796,
+    "resources": 110.91071428571473,
+    "scaling": 0.8000000000000003,
+    "pod_seconds": 31055.0
+   }
+  },
+  {
+   "index": 1,
+   "name": "step_jump",
+   "static_cost": 3131.5607179871863,
+   "log_cost_ratio": -0.15413320286546733,
+   "best_start": "hold",
+   "best_seed": 0,
+   "known_future": {
+    "cost": 2684.2418131135387,
+    "slo": 2352.4868941437667,
+    "failure": 241.07277611262853,
+    "resources": 84.98214285714286,
+    "scaling": 5.700000000000004,
+    "pod_seconds": 23795.0
+   },
+   "sim_hpa": {
+    "cost": 2810.1667721149374,
+    "slo": 2363.317993546006,
+    "failure": 331.30592142607463,
+    "resources": 114.89285714285778,
+    "scaling": 0.6500000000000001,
+    "pod_seconds": 32170.0
+   }
+  },
+  {
+   "index": 2,
+   "name": "gradual_ramp",
+   "static_cost": 3947.006175936355,
+   "log_cost_ratio": -0.44040177487948,
+   "best_start": "planner",
+   "best_seed": 1,
+   "known_future": {
+    "cost": 2540.994618621425,
+    "slo": 2092.8980912944526,
+    "failure": 366.50367018411544,
+    "resources": 79.64285714285698,
+    "scaling": 1.9499999999999988,
+    "pod_seconds": 22300.0
+   },
+   "sim_hpa": {
+    "cost": 2697.559405049323,
+    "slo": 2122.5431054501573,
+    "failure": 431.14844245630917,
+    "resources": 140.64285714285717,
+    "scaling": 3.2249999999999956,
+    "pod_seconds": 39380.0
+   }
+  },
+  {
+   "index": 3,
+   "name": "flash_crowd",
+   "static_cost": 522.6780667918836,
+   "log_cost_ratio": -0.20439348698864726,
+   "best_start": "sim_hpa",
+   "best_seed": 1,
+   "known_future": {
+    "cost": 426.0566149913456,
+    "slo": 343.1264708323882,
+    "failure": 41.92300130181274,
+    "resources": 39.8571428571431,
+    "scaling": 1.1500000000000001,
+    "pod_seconds": 11160.0
+   },
+   "sim_hpa": {
+    "cost": 483.59201032131347,
+    "slo": 358.1672492255908,
+    "failure": 62.796189667145526,
+    "resources": 61.55357142857207,
+    "scaling": 1.075,
+    "pod_seconds": 17235.0
+   }
+  },
+  {
+   "index": 4,
+   "name": "burst_and_drop",
+   "static_cost": 584.1298112708805,
+   "log_cost_ratio": -0.21198032104206962,
+   "best_start": "planner",
+   "best_seed": 1,
+   "known_future": {
+    "cost": 472.54969530839895,
+    "slo": 342.6967213705454,
+    "failure": 88.8565453664235,
+    "resources": 39.946428571428775,
+    "scaling": 1.0500000000000003,
+    "pod_seconds": 11185.0
+   },
+   "sim_hpa": {
+    "cost": 610.2325690320276,
+    "slo": 434.0635269559817,
+    "failure": 115.20118493318887,
+    "resources": 59.76785714285715,
+    "scaling": 1.1999999999999997,
+    "pod_seconds": 16735.0
+   }
+  },
+  {
+   "index": 5,
+   "name": "db_bottleneck",
+   "static_cost": 751.9343218852989,
+   "log_cost_ratio": -0.18787336846111136,
+   "best_start": "sim_hpa",
+   "best_seed": 0,
+   "known_future": {
+    "cost": 623.1427425156169,
+    "slo": 520.6013351612404,
+    "failure": 56.38426449724437,
+    "resources": 44.3571428571431,
+    "scaling": 1.7999999999999998,
+    "pod_seconds": 12420.0
+   },
+   "sim_hpa": {
+    "cost": 675.7067231766487,
+    "slo": 537.1735288320311,
+    "failure": 85.3296229160567,
+    "resources": 51.30357142857166,
+    "scaling": 1.8999999999999995,
+    "pod_seconds": 14365.0
+   }
+  },
+  {
+   "index": 6,
+   "name": "seeded_bursty_poisson",
+   "static_cost": 1852.1357287254614,
+   "log_cost_ratio": -0.5948261784374618,
+   "best_start": "const_quota",
+   "best_seed": 1,
+   "known_future": {
+    "cost": 1021.746320978734,
+    "slo": 873.2185452148442,
+    "failure": 71.83134719246527,
+    "resources": 72.5714285714288,
+    "scaling": 4.124999999999997,
+    "pod_seconds": 20320.0
+   },
+   "sim_hpa": {
+    "cost": 1182.6868756392594,
+    "slo": 973.2590100007164,
+    "failure": 88.52072278140166,
+    "resources": 111.85714285714249,
+    "scaling": 9.050000000000006,
+    "pod_seconds": 31320.0
+   }
+  },
+  {
+   "index": 7,
+   "name": "constant",
+   "static_cost": 57.85714285714263,
+   "log_cost_ratio": -0.5802595095930481,
+   "best_start": "sim_hpa",
+   "best_seed": 0,
+   "known_future": {
+    "cost": 32.38571428571441,
+    "slo": 0.0,
+    "failure": 0.0,
+    "resources": 32.285714285714405,
+    "scaling": 0.1,
+    "pod_seconds": 9040.0
+   },
+   "sim_hpa": {
+    "cost": 46.15714285714286,
+    "slo": 0.0,
+    "failure": 0.0,
+    "resources": 45.85714285714286,
+    "scaling": 0.3,
+    "pod_seconds": 12840.0
+   }
+  },
+  {
+   "index": 8,
+   "name": "step_jump",
+   "static_cost": 2553.3651289074064,
+   "log_cost_ratio": -0.06901546558648726,
+   "best_start": "const_quota",
+   "best_seed": 1,
+   "known_future": {
+    "cost": 2383.086942668381,
+    "slo": 1821.902465990095,
+    "failure": 486.7416195354337,
+    "resources": 72.39285714285708,
+    "scaling": 2.049999999999998,
+    "pod_seconds": 20270.0
+   },
+   "sim_hpa": {
+    "cost": 2605.9049724626357,
+    "slo": 1825.794266396038,
+    "failure": 649.6285632094625,
+    "resources": 129.1071428571429,
+    "scaling": 1.3750000000000002,
+    "pod_seconds": 36150.0
+   }
+  },
+  {
+   "index": 9,
+   "name": "gradual_ramp",
+   "static_cost": 4305.873969513856,
+   "log_cost_ratio": -0.4063795547438655,
+   "best_start": "sim_hpa",
+   "best_seed": 0,
+   "known_future": {
+    "cost": 2867.958851542122,
+    "slo": 2349.354647472053,
+    "failure": 433.4256326414987,
+    "resources": 82.9285714285713,
+    "scaling": 2.249999999999998,
+    "pod_seconds": 23220.0
+   },
+   "sim_hpa": {
+    "cost": 3041.322099073748,
+    "slo": 2378.9437279664276,
+    "failure": 508.67479967874607,
+    "resources": 150.42857142857144,
+    "scaling": 3.2749999999999955,
+    "pod_seconds": 42120.0
+   }
+  },
+  {
+   "index": 10,
+   "name": "flash_crowd",
+   "static_cost": 806.877679827701,
+   "log_cost_ratio": -0.07498024436588664,
+   "best_start": "sim_hpa",
+   "best_seed": 1,
+   "known_future": {
+    "cost": 748.5903004540409,
+    "slo": 534.185057130663,
+    "failure": 171.7766718948171,
+    "resources": 41.67857142857166,
+    "scaling": 0.9500000000000004,
+    "pod_seconds": 11670.0
+   },
+   "sim_hpa": {
+    "cost": 815.7221532677476,
+    "slo": 550.9942064038586,
+    "failure": 208.4850897210418,
+    "resources": 54.892857142857345,
+    "scaling": 1.3499999999999999,
+    "pod_seconds": 15370.0
+   }
+  },
+  {
+   "index": 11,
+   "name": "burst_and_drop",
+   "static_cost": 1330.4715674572994,
+   "log_cost_ratio": -0.2502868858506358,
+   "best_start": "sim_hpa",
+   "best_seed": 0,
+   "known_future": {
+    "cost": 1035.8750780549196,
+    "slo": 826.2691092488585,
+    "failure": 146.57382594892294,
+    "resources": 61.85714285714328,
+    "scaling": 1.1750000000000003,
+    "pod_seconds": 17320.0
+   },
+   "sim_hpa": {
+    "cost": 1118.8271767462647,
+    "slo": 840.0629083897236,
+    "failure": 180.14998264226975,
+    "resources": 96.58928571428595,
+    "scaling": 2.0250000000000004,
+    "pod_seconds": 27045.0
+   }
+  },
+  {
+   "index": 12,
+   "name": "db_bottleneck",
+   "static_cost": 1152.7309902363506,
+   "log_cost_ratio": -0.11745531751450282,
+   "best_start": "sim_hpa",
+   "best_seed": 0,
+   "known_future": {
+    "cost": 1024.9856204466698,
+    "slo": 808.0689408374517,
+    "failure": 159.08096532350376,
+    "resources": 56.535714285714306,
+    "scaling": 1.3000000000000003,
+    "pod_seconds": 15830.0
+   },
+   "sim_hpa": {
+    "cost": 1098.4493492107613,
+    "slo": 823.183291199995,
+    "failure": 193.63748658219953,
+    "resources": 80.55357142857115,
+    "scaling": 1.0750000000000002,
+    "pod_seconds": 22555.0
+   }
+  },
+  {
+   "index": 13,
+   "name": "seeded_bursty_poisson",
+   "static_cost": 2752.369583059555,
+   "log_cost_ratio": -0.15102104107155967,
+   "best_start": "hold",
+   "best_seed": 1,
+   "known_future": {
+    "cost": 2366.5688561848265,
+    "slo": 1858.5148553298482,
+    "failure": 411.8147151406924,
+    "resources": 90.21428571428585,
+    "scaling": 6.025,
+    "pod_seconds": 25260.0
+   },
+   "sim_hpa": {
+    "cost": 2793.192231351568,
+    "slo": 2130.809746883337,
+    "failure": 516.1253416110812,
+    "resources": 132.48214285714263,
+    "scaling": 13.77500000000001,
+    "pod_seconds": 37095.0
+   }
+  },
+  {
+   "index": 14,
+   "name": "constant",
+   "static_cost": 3814.773433989679,
+   "log_cost_ratio": -3.7507800950752874,
+   "best_start": "sim_hpa",
+   "best_seed": 0,
+   "known_future": {
+    "cost": 89.64491327972517,
+    "slo": 24.405627565438845,
+    "failure": 0.0,
+    "resources": 64.96428571428596,
+    "scaling": 0.275,
+    "pod_seconds": 18190.0
+   },
+   "sim_hpa": {
+    "cost": 123.49809566224309,
+    "slo": 30.19452423367164,
+    "failure": 0.0,
+    "resources": 92.42857142857143,
+    "scaling": 0.8750000000000002,
+    "pod_seconds": 25880.0
+   }
+  },
+  {
+   "index": 15,
+   "name": "step_jump",
+   "static_cost": 2556.425554180947,
+   "log_cost_ratio": -0.15735990867691432,
+   "best_start": "sim_hpa",
+   "best_seed": 0,
+   "known_future": {
+    "cost": 2184.2010428348626,
+    "slo": 1912.35710540283,
+    "failure": 189.68322314631848,
+    "resources": 78.1607142857142,
+    "scaling": 3.9999999999999964,
+    "pod_seconds": 21885.0
+   },
+   "sim_hpa": {
+    "cost": 2288.5409365339506,
+    "slo": 1923.294151274219,
+    "failure": 261.29321383116525,
+    "resources": 103.30357142857189,
+    "scaling": 0.6500000000000001,
+    "pod_seconds": 28925.0
+   }
+  },
+  {
+   "index": 16,
+   "name": "gradual_ramp",
+   "static_cost": 4234.035098862627,
+   "log_cost_ratio": -0.4445476848729965,
+   "best_start": "hold",
+   "best_seed": 1,
+   "known_future": {
+    "cost": 2714.5000087037333,
+    "slo": 2239.7633946854867,
+    "failure": 389.4901854468172,
+    "resources": 82.6964285714284,
+    "scaling": 2.5499999999999967,
+    "pod_seconds": 23155.0
+   },
+   "sim_hpa": {
+    "cost": 2883.2163192660823,
+    "slo": 2273.708977085358,
+    "failure": 459.5323421807223,
+    "resources": 146.75,
+    "scaling": 3.2249999999999956,
+    "pod_seconds": 41090.0
+   }
+  },
+  {
+   "index": 17,
+   "name": "flash_crowd",
+   "static_cost": 177.15410207552722,
+   "log_cost_ratio": -0.21945931544914737,
+   "best_start": "sim_hpa",
+   "best_seed": 0,
+   "known_future": {
+    "cost": 142.2463866870785,
+    "slo": 76.8785996489669,
+    "failure": 11.128501323827004,
+    "resources": 53.71428571428612,
+    "scaling": 0.5250000000000001,
+    "pod_seconds": 15040.0
+   },
+   "sim_hpa": {
+    "cost": 166.51536407931255,
+    "slo": 94.76002840930803,
+    "failure": 15.12319281286274,
+    "resources": 55.60714285714331,
+    "scaling": 1.0250000000000001,
+    "pod_seconds": 15570.0
+   }
+  },
+  {
+   "index": 18,
+   "name": "burst_and_drop",
+   "static_cost": 894.0760115037763,
+   "log_cost_ratio": -0.43503529271718644,
+   "best_start": "sim_hpa",
+   "best_seed": 0,
+   "known_future": {
+    "cost": 578.6833882588852,
+    "slo": 460.92176755942114,
+    "failure": 58.92233498518705,
+    "resources": 57.96428571428623,
+    "scaling": 0.8750000000000003,
+    "pod_seconds": 16230.0
+   },
+   "sim_hpa": {
+    "cost": 636.9379776439663,
+    "slo": 467.8497560950187,
+    "failure": 72.01322154896077,
+    "resources": 94.74999999999928,
+    "scaling": 2.3249999999999997,
+    "pod_seconds": 26530.0
+   }
+  },
+  {
+   "index": 19,
+   "name": "db_bottleneck",
+   "static_cost": 1565.8593996668835,
+   "log_cost_ratio": -0.15511812487213092,
+   "best_start": "sim_hpa",
+   "best_seed": 1,
+   "known_future": {
+    "cost": 1340.8673565398078,
+    "slo": 1145.4491104734775,
+    "failure": 139.79324606631684,
+    "resources": 53.375000000000234,
+    "scaling": 2.2499999999999987,
+    "pod_seconds": 14945.0
+   },
+   "sim_hpa": {
+    "cost": 1423.2444784863305,
+    "slo": 1160.722577319591,
+    "failure": 186.72190116672533,
+    "resources": 74.24999999999935,
+    "scaling": 1.55,
+    "pod_seconds": 20790.0
+   }
+  },
+  {
+   "index": 20,
+   "name": "seeded_bursty_poisson",
+   "static_cost": 2450.25535946697,
+   "log_cost_ratio": -0.492336550855363,
+   "best_start": "hold",
+   "best_seed": 0,
+   "known_future": {
+    "cost": 1497.5878243856014,
+    "slo": 1250.393261596136,
+    "failure": 160.3838485037533,
+    "resources": 82.03571428571429,
+    "scaling": 4.774999999999998,
+    "pod_seconds": 22970.0
+   },
+   "sim_hpa": {
+    "cost": 1798.163432984756,
+    "slo": 1471.122898631523,
+    "failure": 190.32624863894733,
+    "resources": 124.71428571428581,
+    "scaling": 12.000000000000016,
+    "pod_seconds": 34920.0
+   }
+  }
+ ]
+}
