@@ -134,7 +134,7 @@ def table(caption_md, rows, label):
            r"\midrule"]
     for r in body:
         line = " & ".join(inline(c) for c in r) + r" \\"
-        if r[0].startswith("M1") or r[0].startswith("CONST") or r[0].startswith("M3-self-loop F0"):
+        if r[0].startswith("M1") or r[0].startswith("CONST") or r[0].startswith("M3-self-loop F0") or r[0].startswith("M4, PPO"):
             out.append(r"\midrule")
         out.append(line)
     out += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]

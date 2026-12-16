@@ -6,8 +6,8 @@ in that folder. The IDs match `paper/check_numbers.py`.
 
 ## How to check
 
-1. **Run the script (2 minutes).** It recomputes 59 values from the result files and prints
-   OK or DIFFERS for each. On 2026-12-14 every check matched. The AI assistant wrote it, so
+1. **Run the script (2 minutes).** It recomputes 78 values from the result files and prints
+   OK or DIFFERS for each. On 2026-12-16 every check matched. The AI assistant wrote it, so
    it shows the paper matches the files. It is not a check you did yourself.
    ```bash
    python3 -I paper/check_numbers.py
@@ -86,6 +86,21 @@ they are for the author's own check.
 | C8, C9 | Table 2 | Table 2 | `results/stage3/podseconds` report, Results table | ☐ |
 | C10–C13 | 29 of 30 above `sim_hpa`; mean 42,193; median SLO + failure 1,300.9; M4 F123 seed 13002 at 15,019 | | Same report, findings 1, 2 and 4 | ☐ |
 | C14 | Runs ending worse than their selected checkpoint | 26 of 30; 4 worse than `static`; 2 at exactly 0 | `results/stage3/gate3b` report §2, "Worse at the end" | ☐ |
+
+## F. Section 7 and Table 3 (imitation follow-up, added 2026-12-16)
+
+The same numbers appear in the abstract and in Sections 1, 8 and 9. `headroom/README.md` is
+the report. The result files are in `headroom/results/`.
+
+| ID | Claim | Paper says | Where to look | ✓ |
+|---|---|---|---|---|
+| F1, F2 | Room above the rules on the validation traces | −0.4870, −0.4275, −0.4494; −0.5734 | Report, "Headroom check" (it lists the 48-step planner, −0.4875) | ☐ |
+| F3, F4 | First round, and PPO fine-tuning | −0.4595; −0.0004 ± 0.0009 | Report, the two results | ☐ |
+| F7 ★ | Table 3 | Table 3 | `check_replay.json`, `means`; scores also in `check.json`, `scores` | ☐ |
+| F8 ★ | The networks beat the tuned rule | −0.0167 [−0.0223, −0.0112], 287 of 420 | `check.json`, `against_tuned_rule`: the interval is the gap ± 1.97 standard errors | ☐ |
+| F9 ★ | Size of the gain | 1.7% typical, 0.3% summed, 4.8% fewer pods, PPO 72% more | Calculator, from `means` | ☐ |
+| F10 | All six imitation networks beat the rule; no PPO network beats any rule | 6 of 6; 10 of 10 | `check_replay.json`, `by_run`, first column | ☐ |
+| F11–F13 | Gap by traffic type, without constant traffic, and near the limit | Section 7, limits | `check.json`, `by_type`, `without_steady_traffic`; report | ☐ |
 
 ## D. Dates and tests (by hand)
 
