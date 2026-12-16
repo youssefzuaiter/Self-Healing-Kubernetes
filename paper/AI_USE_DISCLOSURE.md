@@ -15,6 +15,12 @@ paper (the imitation follow-up) is new, so the paper statement gained two claims
 
 The form version below names the follow-up too.
 
+**EuroMLSys 2027 version, confirmed by the author on 2026-12-16** ("Yes, it's accurate"). The
+author chose EuroMLSys 2027 over an ICLR workshop that day. The short paragraph under
+"Acknowledgments and AI use" in `euromlsys2027/main.tex` is confirmed as written. Appendix A
+there repeats the paper statement; only its section numbers differ. The 2027 call was not out
+yet, so check its AI rule, and ACM's, before submitting.
+
 Written 2026-12-14 with ARS disclosure mode, venue track (`--venue=ICLR`). The paper's own
 statement is in `DRAFT.md`, under Statements. This file records where each fact comes
 from, gives the shorter form version, and says where each one goes.
@@ -77,7 +83,7 @@ For the OpenReview field (plain text):
 
 1. **Paper:** the "AI-use statement" paragraph under Statements, after the main text. ICLR
    says this section does not count toward the page limit.
-2. **Submission form:** the version above, in the AI-use field of the OpenReview form.
+2. **Submission form:** the version above, if the venue's form has an AI-use field.
 3. **Workshop:** if the chosen workshop sets its own policy, follow it and re-check both.
 
 ## If you check things yourself
