@@ -5,8 +5,11 @@
 
 A deterministic simulator of a five-service microservice application, a safety shield,
 three non-RL autoscaling baselines, and a PPO training pipeline for comparing graph-based
-and non-graph reinforcement learning autoscalers on it. **The RL models are trained and
-evaluated in simulation only, and nothing here runs on a real Kubernetes cluster.**
+and non-graph reinforcement learning autoscalers on it. Every PPO model scored worse than
+the three baselines. In an exploratory follow-up, one of those networks (M4), trained to copy
+a planner instead, beat a tuned scaling rule by about 1.7% on a typical trace. **All models
+are trained and evaluated in simulation only, and nothing here runs on a real Kubernetes
+cluster.**
 
 ## Status
 
@@ -21,6 +24,8 @@ evaluated in simulation only, and nothing here runs on a real Kubernetes cluster
 | 3 | Training fixes for over-provisioning: [specification](docs/SPEC_04_STAGE3.md) | Spec `1.0.2`, signed off. Closed after Gate 3B |
 | 3A | `rl3/` code, 108 tests, mutation check, diagnostics D1 to D6 | Done, audited |
 | 3B | Screening: 30 runs, arm selection, exit rule | Done, audited. Exit rule not met, so Stage 3 stopped after 3B: [report](results/stage3/gate3b/GATE3B_REPORT.md) |
+| Follow-up | `headroom/`: a planner, and networks trained to copy it, 72 tests | Exploratory, done. Not a stage, no signed-off specification: [report](headroom/README.md) |
+| Paper | [Full draft](paper/DRAFT.md) and a [short version](paper/euromlsys2027/main.pdf) | Draft, not submitted |
 
 The frozen Stage 1A/1B code is tagged `stage-1b-frozen`. Stage 2 work happened on the
 `stage-2-rl` branch and is frozen as the tag `stage-2-frozen` (`8404789`). Stage 3 work
@@ -201,6 +206,23 @@ campaign directory.
 
 The full numbers are in the [Gate 3B report](results/stage3/gate3b/GATE3B_REPORT.md).
 
+### Follow-up: copying a planner
+
+This work came after Stage 3 and asks whether the network or its PPO training was at fault.
+It lives in `headroom/` and changes no frozen file.
+
+- **Planner:** at each step it assumes that traffic stays at the last interval's mean, tries
+  every joint action in an exact copy of the simulator, and lets an HPA rule finish the
+  lookahead. It cannot see future traffic.
+- **Imitation:** M4 keeps its Stage 2 architecture and observation. It drives the simulator on
+  training traces, the planner prices the actions at each state it reaches, and the network
+  learns to pick the cheap ones (DAgger). At run time it sees only its normal observation.
+- **Second round:** the first three networks did worst when traffic settled just below the
+  database's limit. Three new ones were trained with half of their episodes of that kind.
+- **Opponent:** an HPA rule tuned on 210 other traces, the best of 1,388 settings.
+
+Details: [headroom/README.md](headroom/README.md).
+
 ## Results
 
 ### Stage 1B baselines
@@ -285,6 +307,35 @@ the arms, so the scores are optimistic. Lower is better, and `static` scores 0.
 
 The best arm per model is in bold. Neither is below the exit threshold, and every arm
 scored worse than both baselines on average.
+
+### Imitation follow-up (exploratory, new traces)
+
+From the [follow-up report](headroom/README.md). Every controller was scored on the same 420
+new traces, 60 per traffic type. S is the mean over these traces of ln(cost / `static` cost),
+so lower is better. The gap is S minus the tuned rule's S, with its standard error over traces
+in brackets.
+
+| Controller | S | Gap to the tuned rule | SLO + failure cost | Pod-seconds |
+|---|---:|---:|---:|---:|
+| Planner (the teacher) | −0.5378 | −0.0343 (0.0045) | 1,348.4 | 24,052 |
+| **M4 copying the planner, second round (3 runs)** | **−0.5202** | **−0.0167** (0.0028) | 1,360.3 | 24,542 |
+| M4 copying the planner, first round (3 runs) | −0.5179 | −0.0144 (0.0029) | 1,362.1 | 24,985 |
+| Tuned HPA rule | −0.5035 | reference | 1,360.3 | 25,778 |
+| `sim_hpa` | −0.5014 | +0.0021 (0.0036) | 1,356.2 | 27,877 |
+| `tuned_reactive_threshold` | −0.4661 | +0.0374 (0.0063) | 1,354.7 | 32,039 |
+| M4 trained with PPO (Stage 2, 10 runs) | −0.3694 | +0.1341 (0.0119) | 1,360.5 | 44,403 |
+
+- **The same network wins or loses depending on how it is trained.** Copying the planner, it
+  costs about 1.7% less than the tuned rule on a typical trace, with the same SLO + failure
+  cost and 4.8% fewer pod-seconds. Trained with PPO, it uses 72% more pod-seconds than the
+  rule. The PPO row was added after the others were judged.
+- **The gain is small and uneven.** Summed over all traces, cost falls by only 0.3%. The gap is
+  largest at constant load (−0.0919), and on bursty Poisson traffic the networks lose to the
+  rule (+0.0132).
+- **What it does not show.** The traces come from the training generator, so other kinds of
+  traffic are untested. The planner knows the simulator exactly, which a real cluster would
+  not offer. The rule for calling a win was written before these traces were scored, but it
+  reached this repository only with the results.
 
 ## How to run
 
@@ -418,6 +469,17 @@ Then select the arms and the primary pair, apply the exit rule and compute N. Th
 python -B -m rl3.launcher select-screening --output-dir ~/autoscaler-stage3-screening
 ```
 
+### Follow-up
+
+The follow-up uses the Stage 2 environment and a C compiler (`cc`). Run its 72 tests in their
+own process. Expected: `72 passed`, in about 2 minutes on an Apple M2.
+
+```bash
+python -B -m pytest -q -p no:cacheprovider -o python_files='check_*.py' headroom
+```
+
+The training and scoring commands are in [headroom/README.md](headroom/README.md#running-it).
+
 ## Project structure
 
 ```
@@ -475,6 +537,8 @@ rl3/analysis.py                   primary test, secondary intervals and guards
 rl3/diagnostics.py                Gate 3A diagnostics D1 to D5
 rl3/mutation_check.py             Stage 3 mutation check
 rl3/tests/check_*.py              the 108 Stage 3 tests
+headroom/                         follow-up: planner, imitation training, tests and results
+paper/                            paper drafts, figures and the scripts that check their numbers
 requirements.txt                  pinned direct dependencies
 requirements-rl.txt               Stage 2 pins: the frozen three plus torch
 .github/workflows/tests.yml       CI: the test suite on Python 3.11 to 3.13
@@ -571,7 +635,10 @@ On the M2's four performance cores alone the figures become 1.5 h, 1.7 h and 3.3
   its default configuration only.
 - **Learned models cost more than the baselines:** on the canonical suite every learned
   model had a higher S (cost relative to `static`) than all three frozen baselines, so
-  nothing here shows an RL controller autoscaling better than the simple rules.
+  nothing here shows a PPO-trained controller autoscaling better than the simple rules.
+- **The follow-up is exploratory:** its small win over a tuned rule comes from three networks
+  and traffic like their training traffic. It had no signed-off specification, and the sealed
+  suite was not used to confirm it.
 - **Stage 3 stopped at screening:** no training fix brought the primary pair below the
   Gate 3B exit threshold on the validation traces. The sealed suite was never used, and no
   Stage 3 result is confirmatory.

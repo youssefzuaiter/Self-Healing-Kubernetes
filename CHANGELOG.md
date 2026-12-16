@@ -75,6 +75,13 @@ releases; milestones are git tags.
   checkpoints and four reference controllers on the 21 validation traces at `8dbba42`. 28
   of the 30 runs use more pod-seconds than `tuned_reactive_threshold`, and 29 more than
   `sim_hpa`. Descriptive only.
+- The paper draft in `paper/`, with its figures and the script that checks its numbers against
+  the result files (pull request #8).
+- The imitation follow-up in `headroom/`: a planner, networks trained to copy it, 72 tests and
+  the results. On 420 new traces the second-round networks beat a tuned HPA rule by 0.0167
+  (standard error 0.0028). Exploratory, not a stage, and the sealed suite stays unspent
+  (pull request #9).
+- A short version of the paper for a workshop in `paper/euromlsys2027/` (pull request #10).
 
 ### Changed
 
@@ -127,6 +134,8 @@ releases; milestones are git tags.
   and load only at `870be2c` to `8dbba42`.
 - `README.md` describes Gate 3B: its runs, the selection, the exit rule, the screening scores
   and how to run the campaign.
+- `README.md` reports the imitation follow-up and links the paper, and its limitations now
+  cover the follow-up.
 
 ## [stage-1b-frozen] - 2026-11-25
 
