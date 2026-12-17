@@ -7,9 +7,10 @@ A deterministic simulator of a five-service microservice application, a safety s
 three non-RL autoscaling baselines, and a PPO training pipeline for comparing graph-based
 and non-graph reinforcement learning autoscalers on it. Every PPO model scored worse than
 the three baselines. In an exploratory follow-up, one of those networks (M4), trained to copy
-a planner instead, beat a tuned scaling rule by about 1.7% on a typical trace. **All models
-are trained and evaluated in simulation only, and nothing here runs on a real Kubernetes
-cluster.**
+a planner instead, beat a tuned scaling rule by about 1.7% on average, on traffic from the
+training generator. On recorded real traffic, in a test fixed in advance, it lost to the same
+rule by about 3.8%. **All models are trained and evaluated in simulation only, and nothing here
+runs on a real Kubernetes cluster.**
 
 ## Status
 
@@ -24,7 +25,8 @@ cluster.**
 | 3 | Training fixes for over-provisioning: [specification](docs/SPEC_04_STAGE3.md) | Spec `1.0.2`, signed off. Closed after Gate 3B |
 | 3A | `rl3/` code, 108 tests, mutation check, diagnostics D1 to D6 | Done, audited |
 | 3B | Screening: 30 runs, arm selection, exit rule | Done, audited. Exit rule not met, so Stage 3 stopped after 3B: [report](results/stage3/gate3b/GATE3B_REPORT.md) |
-| Follow-up | `headroom/`: a planner, and networks trained to copy it, 72 tests | Exploratory, done. Not a stage, no signed-off specification: [report](headroom/README.md) |
+| Follow-up | `headroom/`: a planner, and networks trained to copy it | Exploratory, done. Not a stage, no signed-off specification: [report](headroom/README.md) |
+| Follow-up test | The same networks on recorded real traffic and in a changed simulator, 102 tests in `headroom/` | Scored once. The win does not hold on real traffic: [plan](headroom/PLAN_UNFAMILIAR.md), [result](headroom/README.md#test-on-unfamiliar-conditions) |
 | Paper | [Full draft](paper/DRAFT.md) and a [short version](paper/euromlsys2027/main.pdf) | Draft, not submitted |
 
 The frozen Stage 1A/1B code is tagged `stage-1b-frozen`. Stage 2 work happened on the
@@ -220,6 +222,10 @@ It lives in `headroom/` and changes no frozen file.
 - **Second round:** the first three networks did worst when traffic settled just below the
   database's limit. Three new ones were trained with half of their episodes of that kind.
 - **Opponent:** an HPA rule tuned on 210 other traces, the best of 1,388 settings.
+- **Test on unfamiliar conditions:** ten networks of the second kind (three from before and seven
+  new) met the same rule on 255 half-hour windows of recorded traffic, from the 1998 World Cup web
+  site and from Azure Functions in 2019. The [plan](headroom/PLAN_UNFAMILIAR.md) and a lock on every
+  file that can change a score were public before the one scoring run.
 
 Details: [headroom/README.md](headroom/README.md).
 
@@ -326,16 +332,49 @@ in brackets.
 | M4 trained with PPO (Stage 2, 10 runs) | −0.3694 | +0.1341 (0.0119) | 1,360.5 | 44,403 |
 
 - **The same network wins or loses depending on how it is trained.** Copying the planner, it
-  costs about 1.7% less than the tuned rule on a typical trace, with the same SLO + failure
+  costs about 1.7% less than the tuned rule on average (median 0.6%), with the same SLO + failure
   cost and 4.8% fewer pod-seconds. Trained with PPO, it uses 72% more pod-seconds than the
   rule. The PPO row was added after the others were judged.
 - **The gain is small and uneven.** Summed over all traces, cost falls by only 0.3%. The gap is
   largest at constant load (−0.0919), and on bursty Poisson traffic the networks lose to the
   rule (+0.0132).
-- **What it does not show.** The traces come from the training generator, so other kinds of
-  traffic are untested. The planner knows the simulator exactly, which a real cluster would
-  not offer. The rule for calling a win was written before these traces were scored, but it
-  reached this repository only with the results.
+- **What it does not show.** The traces come from the training generator, and the win does not
+  carry over to real traffic (next section). The planner knows the simulator exactly, which a real
+  cluster would not offer. The rule for calling a win was written before these traces were scored,
+  but it reached this repository only with the results.
+
+### The same networks on real traffic (plan fixed in advance)
+
+Ten imitation networks and the same tuned rule on 255 windows of recorded traffic, replayed in the
+simulator. D is the networks' S minus the tuned rule's, so above 0 means that the networks lose.
+
+| Controller | S | SLO + failure cost | Pod-seconds |
+|---|---:|---:|---:|
+| `sim_hpa` | −0.6043 | 2,213.9 | 32,998 |
+| **Tuned HPA rule** | **−0.5789** | 2,219.5 | 31,121 |
+| `tuned_reactive_threshold` | −0.5776 | 2,226.5 | 36,016 |
+| **M4 copying the planner (10 runs)** | **−0.5419** | 2,226.5 | 30,037 |
+| Planner (the teacher) | −0.4212 | 2,245.6 | 30,393 |
+| M4 trained with PPO (Stage 2, 10 runs) | −0.4098 | 2,221.0 | 44,173 |
+
+| Comparison | D | Interval | Result |
+|---|---:|---|---|
+| **Real traffic, against the tuned rule** | **+0.0370** | [+0.0148, +0.0591] | **The win does not hold** |
+| Real traffic, against a rule retuned on real traffic | +0.0647 | [+0.0341, +0.0954] | behind |
+| New generated traffic, simulator unchanged | −0.0124 | [−0.0242, −0.0005] | ahead |
+| Pods boot in 40 s instead of 20 s | +0.0093 | [−0.0117, +0.0304] | unclear |
+| All services at 80% speed | −0.0168 | [−0.0244, −0.0093] | ahead |
+| 25% more database calls | +0.0025 | [−0.0171, +0.0222] | unclear |
+| 20% fewer database calls | −0.0164 | [−0.0414, +0.0086] | unclear |
+
+- **On real traffic the simple rules win.** The networks cost about 3.8% more than the tuned rule on
+  average. All ten lose, and the two other scaling rules also score better than they do.
+- **A minority of windows causes the loss.** The networks are cheaper on 164 of the 255 windows, but
+  on 36 they cost over 10% more. There they run too few pods. Their teacher is weak on the same
+  windows.
+- **The earlier win repeats on generated traffic**, and it survives slower pods.
+- The intervals cover days or function owners, and the networks. They are 95% intervals, and 98.75%
+  for the four changed settings.
 
 ## How to run
 
@@ -471,8 +510,8 @@ python -B -m rl3.launcher select-screening --output-dir ~/autoscaler-stage3-scre
 
 ### Follow-up
 
-The follow-up uses the Stage 2 environment and a C compiler (`cc`). Run its 72 tests in their
-own process. Expected: `72 passed`, in about 2 minutes on an Apple M2.
+The follow-up uses the Stage 2 environment and a C compiler (`cc`). Run its 102 tests in their
+own process. Expected: `102 passed`, in about 4 minutes on an Apple M2.
 
 ```bash
 python -B -m pytest -q -p no:cacheprovider -o python_files='check_*.py' headroom
@@ -636,9 +675,9 @@ On the M2's four performance cores alone the figures become 1.5 h, 1.7 h and 3.3
 - **Learned models cost more than the baselines:** on the canonical suite every learned
   model had a higher S (cost relative to `static`) than all three frozen baselines, so
   nothing here shows a PPO-trained controller autoscaling better than the simple rules.
-- **The follow-up is exploratory:** its small win over a tuned rule comes from three networks
-  and traffic like their training traffic. It had no signed-off specification, and the sealed
-  suite was not used to confirm it.
+- **The follow-up's win is limited to generated traffic:** on recorded real traffic the same kind of
+  network loses to the tuned rule. That test covers two recordings, scaled to fit this simulator.
+  The follow-up had no signed-off specification, and the sealed suite was not used.
 - **Stage 3 stopped at screening:** no training fix brought the primary pair below the
   Gate 3B exit threshold on the validation traces. The sealed suite was never used, and no
   Stage 3 result is confirmatory.

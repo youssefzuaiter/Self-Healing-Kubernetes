@@ -21,6 +21,19 @@ author chose EuroMLSys 2027 over an ICLR workshop that day. The short paragraph 
 there repeats the paper statement; only its section numbers differ. The 2027 call was not out
 yet, so check its AI rule, and ACM's, before submitting.
 
+**Addition of 2026-12-17: NOT YET CONFIRMED by the author.** Section 8 of the paper (the test on
+real traffic) is new, so the statement in `DRAFT.md`, its copy in `euromlsys2027/main.tex` and the
+form version below changed:
+
+1. Claude Code proposed the test, its plan, its pass rule and its two recordings, and wrote the code
+   that turns the recordings into traffic.
+2. The paper now uses two external datasets, so the sentence that said it has none is gone. No AI
+   tool made them.
+3. The author approved the plan, with its training runs and downloads, before any of them ran, and
+   merged the plan and the lock before scoring. Source: the author's reply "Approve and publish" and
+   pull requests 12 and 13, all on 17 December.
+4. The short paragraph in the EuroMLSys version now also names the test on real traffic.
+
 Written 2026-12-14 with ARS disclosure mode, venue track (`--venue=ICLR`). The paper's own
 statement is in `DRAFT.md`, under Statements. This file records where each fact comes
 from, gives the shorter form version, and says where each one goes.
@@ -45,7 +58,7 @@ from, gives the shorter form version, and says where each one goes.
 |---|---|---|
 | Tools | Gemini (Google), ChatGPT (OpenAI), Claude Code (Anthropic). No versions are given; ICLR does not require them. | Author, 2026-12-14; session record |
 | Gemini and ChatGPT tasks | The research idea and designs behind SPEC_01–03 and the long prompts of 6–28 Nov, plus the "independent audit" critiques | Author: "it was a mix of the best ideas that i got from gemini and chatgpt"; "i just made the ai fight with each other about who got the best idea" |
-| Claude Code tasks | Specs, all code and tests, Stage 3 proposals and reports, the imitation follow-up, literature and citations, figures, simulated review, the whole manuscript | Session record and git history (34 of 41 commits on main carry a Claude co-author line) |
+| Claude Code tasks | Specs, all code and tests, Stage 3 proposals and reports, the imitation follow-up, the test on real traffic, literature and citations, figures, simulated review, the whole manuscript | Session record and git history (34 of 41 commits on main carry a Claude co-author line) |
 | Author's own checking | None by hand | Author, 2026-12-14: "nothing" |
 | Full responsibility | Accepted | Author, 2026-12-14: "yes i do but i just supervised" |
 | AI listed as an author | No | Author line |
@@ -54,7 +67,7 @@ from, gives the shorter form version, and says where each one goes.
 
 | Category | Status | Tool and use |
 |---|---|---|
-| Research design (models, hypotheses, experiments) | USED | Gemini and ChatGPT: idea and designs. Claude Code: specs, Stage 3 design, Section 7 explanations |
+| Research design (models, hypotheses, experiments) | USED | Gemini and ChatGPT: idea and designs. Claude Code: specs, Stage 3 design, the follow-up, the test on real traffic, Section 9 explanations |
 | Implementation and synthetic data | USED | Claude Code: simulator, shield, workload generators, training and analysis code |
 | Analysis and interpretation | USED | Claude Code: statistics, stage reports, interpretation |
 | Research assistance | USED | Claude Code: literature search, summaries, research gap |
@@ -62,7 +75,8 @@ from, gives the shorter form version, and says where each one goes.
 | Drafting, revision and editing | USED | Claude Code: whole manuscript, title, abstract, structure |
 | Figures | USED | Claude Code: all four figures, from the result files |
 | Simulated peer review | USED | Claude Code (ARS reviewer): two rounds on the draft |
-| Theory or proofs, translation, external datasets | NOT USED | The paper has none of these |
+| External datasets | USED, not made by AI | Two public recordings in Section 8. Claude Code chose them, and wrote the code that fetches and scales them |
+| Theory or proofs, translation | NOT USED | The paper has none of these |
 
 ## Submission-form version
 
@@ -72,10 +86,11 @@ For the OpenReview field (plain text):
 > designs of the simulator, workloads, baselines and Stage 2 training protocol; the author
 > had the tools critique one another and chose among their proposals. Claude Code
 > (Anthropic) wrote the specifications and all code and tests, proposed the Stage 3 fixes
-> and exit rule and the imitation follow-up with its judging rules, interpreted the
-> results, searched the literature and checked every citation, made the figures, ran
-> simulated reviews, and drafted the whole paper. The author approved each stage on the basis of automated tests, cross-review between the AI
-> tools and a script that recomputes the reported numbers, and did not re-check results
+> and exit rule, the imitation follow-up with its judging rules, and the test on two public
+> traffic recordings with its plan and pass rule, interpreted the results, searched the
+> literature and checked every citation, made the figures, ran simulated reviews, and drafted
+> the whole paper. The author approved each stage on the basis of automated tests,
+> cross-review between the AI tools and a script that recomputes the reported numbers, and did not re-check results
 > or text by hand. No AI tool is an author. The author takes full responsibility for the
 > content.
 

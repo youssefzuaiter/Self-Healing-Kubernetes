@@ -78,6 +78,17 @@ Notes for the author, not paper text:
   - Sections 1-9 now have about 5,900 words. The abstract has 316. In the ICLR style the main
     text runs about 12.5 pages (10.5 before), so the cut for a workshop is now larger. The
     counts above are from before this change.
+- 2026-12-17, the test on real traffic (headroom/README.md) is in:
+  - New Section 8 with Tables 4 and 5. Discussion is now Section 9 and Conclusion Section 10.
+  - New contribution C7, and two sources: the World Cup logs and the Azure Functions paper.
+  - The abstract, Sections 1, 7, 9 and 10, the statements and the appendix outline now say that
+    the follow-up's win does not hold on real traffic.
+  - Corrected: "about 1.7% on a typical trace" now reads "on average". It is the geometric mean
+    over traces. The median gain is 0.6%, which Section 7 now gives.
+  - Corrected: the networks cost less on 277 of the 420 traces, not 287. Ten traces are exact ties
+    that rounding noise had counted as wins.
+  - The AI-use statement has new text. THE AUTHOR HAS NOT CONFIRMED IT YET: see
+    AI_USE_DISCLOSURE.md.
 -->
 
 # Do Graph-Based PPO Autoscalers Beat Simple Rules? A Negative Result Under a Protocol Fixed in Advance
@@ -102,11 +113,14 @@ screened three targeted fixes in 30 runs against an exit rule fixed in advance. 
 met the rule, and 28 of the 30 policies still used more pods than both scaling rules on
 the validation traces. In an exploratory follow-up, the best of these architectures learned
 from a planner that tries every action in the simulator, instead of from PPO. On 420 new
-traces it beat a scaling rule tuned for the purpose, by about 1.7% on a typical trace, with
-equal service-level-objective and failure costs and 5% fewer pod-seconds. So the network was able to beat the
-rules, and our PPO training was what fell short. Both findings are bounded to this
-simulator, its traffic generator and these baselines. The simulator, code, specifications
-and results are public.
+traces from the training generator it beat a scaling rule tuned for the purpose, by about
+1.7% on average, with equal service-level-objective and failure costs and 5% fewer
+pod-seconds. The win did not carry over to real traffic. In a test whose plan was public in
+advance, ten such networks cost about 3.8% more than the same rule on 255 windows recorded
+from a web site and a serverless platform (95% interval 1.5% to 6.1%). So the architecture
+can beat a tuned rule on its training traffic, where PPO could not, but the simple rules won
+outside it. The findings are bounded to this simulator and these baselines. The simulator,
+code, specifications and results are public.
 
 **Keywords:** deep reinforcement learning, microservices, Kubernetes, resource
 provisioning, over-provisioning, reproducibility
@@ -156,8 +170,12 @@ threshold rule. The finding is scoped to PPO, this simulator and these baselines
 
 We then asked whether the network or its training was at fault. We trained the same
 architecture, on the same observations, to copy a planner that tries every action in the
-simulator. On 420 new traces it beat a rule tuned for the purpose (Section 7). The gain is
-small, about 1.7% on a typical trace, and the follow-up is exploratory.
+simulator. On 420 new traces from the training generator it beat a rule tuned for the purpose
+(Section 7). The gain is small, about 1.7% on average, and the follow-up is exploratory.
+
+Last, we tested ten such networks on traffic recorded from real systems, with a plan and a
+pass rule published in advance (Section 8). There they lost to the same rule, by about 3.8% on
+average.
 
 **Contributions** (proposed):
 
@@ -173,8 +191,10 @@ small, about 1.7% on a typical trace, and the follow-up is exploratory.
 - **C5, an artefact.** The simulator, shield, training code, specifications and results,
   with 1,288 tests and mutation checks.
 - **C6, a positive control (exploratory).** The architecture that loses to the rules under
-  PPO beats a tuned rule when it copies a planner, so neither the architecture nor the
-  observation explains the loss.
+  PPO beats a tuned rule when it copies a planner, on new traces from the same generator. So
+  neither the architecture nor the observation explains PPO's loss.
+- **C7, a test outside the training traffic.** Under a plan published in advance, that win does
+  not hold on recorded web and serverless traffic. The simple rules are better there.
 
 ## 2 Related work
 
@@ -357,7 +377,7 @@ parameters. Step 0 always holds.
   three unseen families.
 
 We write S for the score on the canonical traces, S_gen on the generalization traces and
-S_val on the validation traces. Where the suite does not matter, as in Sections 3, 7 and 8,
+S_val on the validation traces. Where the suite does not matter, as in Sections 3 and 7 to 9,
 S means the score in general. No policy saw a test trace before a commit that pinned
 every checkpoint's hash and the analysis code. The suite then ran once: 5,350 episodes
 with no invalid episode and no rerun.
@@ -414,7 +434,7 @@ those as endpoints only, without intervals.
 > seeds, selected checkpoints. S_gen is the score on the 18 generalization traces. Costs
 > are weighted episode sums. Pod-s: pod-seconds per episode. Overrides: shield overrides
 > per episode. The canonical traces were unseen by the policies but known to the
-> designers (Section 8).
+> designers (Section 9).
 >
 > | Controller | S | S_gen | Total cost | SLO + failure | Resource | Pod-s | Overrides |
 > |---|---|---|---|---|---|---|---|
@@ -617,9 +637,9 @@ generator and scored each controller on them once. The main opponent was an HPA 
 on 210 other traces, the best of 1,388 settings. Our rule for a win was a mean gap of at
 least two standard errors over traces. Table 3 shows the result.
 - The second-round networks beat the tuned rule by 0.0167, with a 95% t-interval over
-  traces of [−0.0223, −0.0112]. That is about 1.7% lower cost on a typical trace. They cost
-  less on 287 of the 420 traces, and each of the six imitation networks beats the rule on
-  average.
+  traces of [−0.0223, −0.0112]. That is about 1.7% lower cost on average, and the median gain is
+  0.6%. They cost less on 277 of the 420 traces and the same on 10, and each of the six
+  imitation networks beats the rule on average.
 - Their SLO + failure cost equals the rule's, with 4.8% fewer pod-seconds.
 - Afterwards we scored the ten Stage 2 M4 networks on the same traces. Every one is worse
   than every rule. On average they use 72% more pod-seconds than the tuned rule, for the
@@ -650,13 +670,103 @@ least two standard errors over traces. Table 3 shows the result.
 - **The teacher is privileged.** In training, the planner uses the simulator's exact dynamics
   and full state. A real cluster offers neither.
 - **The traces are in distribution.** They come from the training generator. The interval is
-  over traces, and there are only three networks per round.
+  over traces, and there are only three networks per round. Section 8 tests both points.
 
-## 8 Discussion and threats to validity
+## 8 Test on real traffic
 
-**Why might the rules beat PPO here?** Section 7 removes two explanations. The M4
-architecture can express a controller that beats a tuned rule, and its observation carries
-enough information for one. What fails is learning such a controller with our PPO setup. The
+Section 7 leaves two doubts. Its traces come from the training generator, and nothing
+independent dates its judging rules. We therefore tested the same kind of network once more, on
+recorded traffic and in a changed simulator. The plan fixed the opponent, the traffic, the score,
+the pass rule and our expectations. It was pushed and merged on 2026-12-17, before any training
+or download for this test. It changed once after that, still before any training: one run was
+replaced, because an earlier trial had used half of its training traces. A lock with the hashes of
+the code, networks and windows followed the same day, before the only scoring run.
+
+**Networks and opponent.** We used ten networks: the three of the second round, and seven more
+trained in the same way from other seeds. The opponent is the tuned HPA rule of Section 7,
+unchanged.
+
+**Traffic.** The test has 255 windows of 30 minutes, from two public recordings:
+- 90 windows from 33 tournament days of the 1998 World Cup web site's request logs (Arlitt &
+  Jin, 1998)<!--ref:arlitt1998worldcup-->.
+- 165 windows of calls to HTTP functions on Azure Functions in 2019, one per owner (Shahrad et
+  al., 2020)<!--ref:shahrad2020serverless-->.
+
+Each window keeps its recorded shape. We scaled it so that its highest one-minute mean lies between
+100 and 800 requests/s, as in the training traces, and drew each second's arrivals from a Poisson
+distribution.
+
+**Score and pass rule.** D is the networks' mean S minus the rule's, averaged within each day or
+owner, then within each recording, then over the two recordings. Its standard error covers days or
+owners, and networks. The win holds if the 95% interval lies entirely below zero, and does not
+hold if it lies entirely above zero. An interval that includes zero shows neither.
+
+**Result.** The win does not hold. D is +0.0370, with a 95% interval of [+0.0148, +0.0591], so the
+networks cost about 3.8% more than the tuned rule on average (Table 4).
+- All ten networks lose, by 0.0287 to 0.0439. D is +0.0382 on Azure and +0.0357 on the World Cup
+  logs. The second interval, taken alone, just includes zero: [−0.0008, +0.0721].
+- The networks also score worse than `sim_hpa` and the threshold rule. They still beat the PPO
+  networks and the planner that taught them.
+- Tuning on generated traffic did not pay off for the rule either: `sim_hpa`, with its default
+  target, scores better. A rule retuned on half of the windows and scored on the other half beats
+  the networks by 0.0647, with an interval of [+0.0341, +0.0954].
+- Summed over windows, cost is nearly equal: the networks cost 0.1% more and use 3.5% fewer
+  pod-seconds.
+
+> **Table 4.** Real traffic, 255 windows. S is averaged as D is, for both recordings together and
+> for each alone. Gap: S minus the tuned rule's S. The other columns are means per window.
+>
+> | Controller | S | Azure | World Cup | Gap | SLO + failure | Pod-s |
+> |---|---|---|---|---|---|---|
+> | `sim_hpa` | −0.6043 | −0.6539 | −0.5548 | −0.0254 | 2,213.9 | 32,998 |
+> | threshold rule | −0.5776 | −0.6484 | −0.5067 | +0.0013 | 2,226.5 | 36,016 |
+> | tuned HPA rule | −0.5789 | −0.5827 | −0.5751 | reference | 2,219.5 | 31,121 |
+> | planner (teacher) | −0.4212 | −0.4442 | −0.3982 | +0.1577 | 2,245.6 | 30,393 |
+> | M4, PPO (10 runs) | −0.4098 | −0.4278 | −0.3918 | +0.1691 | 2,221.0 | 44,173 |
+> | M4, imitation (10 runs) | −0.5419 | −0.5444 | −0.5394 | +0.0370 | 2,226.5 | 30,037 |
+
+**Where the loss comes from.** We looked at this after scoring, so it describes the result and
+tests nothing. Most windows are close. The networks cost less on 164 of the 255, and the median gap
+is −0.0038. But on 36 windows the gap is above 0.1, and on only 16 is it below −0.1. On those 36
+the networks run 14% fewer pod-seconds than the rule and pay 52% more SLO + failure cost. The
+teacher has the same weakness: its gap is above 0.1 on 70 windows, among them 35 of those 36.
+
+**A changed simulator.** We also ran the networks and the rule on 140 new traces from the training
+generator, under five settings (Table 5). On the unchanged simulator the win of Section 7 repeats.
+The networks stay ahead when every service works at 80% speed. With slower pod starts, or with more
+or fewer Database calls, the test shows no clear difference.
+
+> **Table 5.** D for real traffic and for the changed simulator. Below zero the networks win. The
+> four changed settings have 98.75% intervals, which allow for testing four at once. The others
+> have 95% intervals.
+>
+> | Condition | D (standard error) | Interval | Reading |
+> |---|---|---|---|
+> | Real traffic | +0.0370 (0.0113) | [+0.0148, +0.0591] | behind |
+> | Generated traffic, simulator unchanged | −0.0124 (0.0061) | [−0.0242, −0.0005] | ahead |
+> | Pods boot in 40 s instead of 20 s | +0.0093 (0.0084) | [−0.0117, +0.0304] | unclear |
+> | All services at 80% speed | −0.0168 (0.0030) | [−0.0244, −0.0093] | ahead |
+> | 25% more Database calls | +0.0025 (0.0079) | [−0.0171, +0.0222] | unclear |
+> | 20% fewer Database calls | −0.0164 (0.0100) | [−0.0414, +0.0086] | unclear |
+
+**Our expectations were partly wrong.** The plan expected an unclear result on real traffic, and
+the networks to fall behind with slower pods. The first was too optimistic, and the second did not
+happen.
+
+**What limits this test.**
+- **Two recordings.** One web site from 1998 and one serverless platform from 2019. Neither records
+  a microservice mesh, and other traffic may behave differently.
+- **The shape is real, the level is ours.** The scaling and the Poisson arrivals are our choices.
+  Azure counts calls per minute, so any burst within a minute is lost.
+- **The same simulator.** The traffic is recorded, but every controller still runs in our model of
+  a mesh.
+
+## 9 Discussion and threats to validity
+
+**Why might the rules beat PPO here?** Section 7 removes two explanations. On the generator's
+traffic, the M4 architecture can express a controller that beats a tuned rule, and its
+observation carries enough information for one. What fails is learning such a controller with
+our PPO setup. The
 imitation networks differ from it in three ways at once: the teacher, its access to the
 simulator's dynamics, and a loss aligned with the score. So the follow-up does not say which
 of them matters most. Three hypotheses about PPO fit the results, and none was tested
@@ -685,6 +795,13 @@ directly.
    formally. Dulac-Arnold et al. (2021)<!--ref:dulacarnold2021challenges--> formalize
    challenges that real-world systems pose for RL.
 
+**Why might the win not carry over?** Section 8 does not test this, but its results fit one
+explanation. The planner assumes that traffic stays at the last step's mean. Six of the seven
+training families have no random noise, so the assumption costs little there. Recorded traffic
+moves all the time, and there the planner itself loses to the tuned rule, by 0.1577. A network that
+copies it learns to keep little spare capacity. A utilization target keeps some spare capacity
+whatever the traffic does.
+
 **Three objections.**
 - **Scope.** The claim covers PPO in this simulator against these baselines. It is not a
   claim about RL autoscaling in general, about other algorithms, or about real clusters.
@@ -704,7 +821,8 @@ directly.
 - **Rule tuning.** In Sections 5 and 6 the rules were not tuned on the training
   distribution. The asymmetry favours RL, yet the rules win. Systems work that tunes its
   rule baselines (Wang et al., 2024)<!--ref:wang2024autothrottle--> would set a higher bar
-  still. Section 7 tunes one, and on new traces it scores only 0.0021 below `sim_hpa`.
+  still. Section 7 tunes one, and on new generated traces it scores only 0.0021 below `sim_hpa`.
+  On real traffic it scores worse than `sim_hpa` (Section 8).
 
 **Other threats.**
 - **Checkpoint selection.** Validation traces chose the checkpoints, so validation scores
@@ -717,8 +835,9 @@ directly.
   raw total cost the learned models beat `static`, but they still lose to both rules
   (Table 1).
 - **The baselines.** `sim_hpa` imitates the HPA and is not the real controller.
-- **The simulator.** We ran one simulator configuration. Its latency is a model, and its
-  bottleneck is fixed by design. Real microservice benchmarks such as DeathStarBench
+- **The simulator.** Except for four changed settings in Section 8, we ran one simulator
+  configuration. Its latency is a model, and its bottleneck is fixed by design. Real
+  microservice benchmarks such as DeathStarBench
   (Gan et al., 2019)<!--ref:gan2019deathstarbench--> differ in all of these. Nothing ran on
   a cluster.
 - **Designer knowledge.** The canonical traces were unseen by the policies but known to
@@ -728,6 +847,9 @@ directly.
 - **Measure the headroom first.** A planner in the simulator shows how much any controller
   could gain, and whether a trained network falls short because of its design or its
   training. Ours came after every PPO run. It should have come first.
+- **Test outside the training generator before claiming a win.** Our networks won on 420 new
+  traces from the generator they were trained on, and lost on recorded traffic. Held-out traces
+  from the same generator gave no warning.
 - **Compare learned autoscalers against simple rules, tuned where possible.** Simple
   policies can be competitive even in continuous control (Rajeswaran et al.,
   2017)<!--ref:rajeswaran2017simplicity-->.
@@ -736,7 +858,7 @@ directly.
 - **Fix stopping rules before screening.** Our exit rule ended Stage 3 after 30 runs,
   instead of an open-ended search through further arms.
 
-## 9 Conclusion
+## 10 Conclusion
 
 In a simulated five-service mesh, PPO autoscalers lost to simple rules:
 - six architectures, including GATv2 over the call graph and GATv2 with a GRU;
@@ -748,14 +870,17 @@ failure costs within 2% of theirs. Three fixes aimed at the diagnosed causes did
 change this, and the protocol stopped the study there, as it said it would. The result is
 bounded to PPO, this simulator and these baselines.
 
-The network was not the obstacle. In an exploratory follow-up, the same architecture with
-the same observation copied a planner and beat a tuned rule on 420 new traces, by about
-1.7% on a typical trace and with 5% fewer pod-seconds. The gain is small, and it rests on a
-teacher that knows the simulator exactly.
+On the traffic it was trained on, the network was not the obstacle. In an exploratory follow-up,
+the same architecture with the same observation copied a planner and beat a tuned rule on 420 new
+traces, by about 1.7% on average and with 5% fewer pod-seconds. But that win did not carry over.
+Under a plan published in advance, ten such networks lost to the same rule on recorded web and
+serverless traffic, by about 3.8% on average. In this study, the simple rules remain the better
+choice for traffic that the training did not cover.
 
-Two steps follow. The first is a confirmatory test of the imitation result, with its
-protocol fixed in advance and traffic from outside the training generator. The second is to
-relax the perfect teacher, by planning in a learned or deliberately wrong model. Residual RL
+Two steps follow. The first is a teacher that plans for uncertain traffic instead of steady
+traffic, with recorded traffic among the training traces. Any result needs recordings that nobody
+has used yet, because the windows of Section 8 are spent. The second is to relax the perfect
+teacher, by planning in a learned or deliberately wrong model. Residual RL
 (Johannink et al., 2019)<!--ref:johannink2019residual--> is an untested alternative. It
 learns a correction on top of a rule, so it starts from the rule's low pod count. Systems
 that put a learned layer over heuristics, such as Autothrottle (Wang et al.,
@@ -764,22 +889,26 @@ that put a learned layer over heuristics, such as Autothrottle (Wang et al.,
 
 ## Statements
 
-**Limitations.** Section 8 lists them: scope, validation reuse in Stage 3, intervals over
-seeds on seven traces, the choice of score, an imitation of the HPA, one simulator
+**Limitations.** Section 9 lists them: scope, validation reuse in Stage 3, intervals over
+seeds on seven traces, the choice of score, an imitation of the HPA, essentially one simulator
 configuration, no cluster experiment, and designer knowledge of the canonical traces.
 Section 4 states which parts of the protocol were pushed to the repository before the
 runs. Section 7 gives the limits of the imitation study, whose rules have no independent
-date.
+date, and Section 8 those of the test on real traffic.
 
 **Data and code availability.** The simulator, shield, training and evaluation code,
 specifications, result files and analysis scripts are in a public repository [anonymized
 link for review]. The checkpoints and episode manifests of the Stage 2 final runs and of
 Stage 3 (about 2.2 GB) are kept outside the repository [archive and DOI to be added].
-So are the imitation networks of Section 7, and the tuning diagnostic behind one count in
-Section 5 (the 9 selected checkpoints).
+So are the imitation networks of Sections 7 and 8, and the tuning diagnostic behind one count in
+Section 5 (the 9 selected checkpoints). The two recordings of Section 8 are public and are not
+copied into the repository. It holds the script that fetches them, the list of windows with a hash
+of each trace, and the costs per window.
 
-**Ethics.** This study uses simulation only. It involves no human participants, no
-personal data and no deployed system. All runs used the CPU of one Apple M2 computer
+**Ethics.** This study uses simulation only. It involves no human participants and no
+deployed system. From the two public recordings it uses only the number of requests or calls
+over time. The World Cup logs replace client addresses with integers, and we did not use them.
+All runs used the CPU of one Apple M2 computer
 (8 GB), with one thread per process.
 
 **Author contributions (CRediT).** The sole author: conceptualization and methodology,
@@ -798,19 +927,24 @@ tools named in the AI-use statement, under the author's direction.
 - **Claude Code (Anthropic)** wrote the specifications from those designs. It implemented
   the simulator, the safety shield, the synthetic workload generators, and the training,
   evaluation and analysis code with its tests. It proposed the Stage 3 diagnoses, fixes
-  and exit rule, and the follow-up in Section 7 with its judging rules. It interpreted the
-  results and proposed the explanations in Section 8. It searched and summarized the literature, identified the research gap, checked every
+  and exit rule, the follow-up in Section 7 with its judging rules, and the test in Section 8
+  with its plan, its pass rule and its two recordings. It wrote the code that turns the
+  recordings into traffic. It interpreted the results and proposed the explanations in Section 9.
+  It searched and summarized the literature, identified the research gap, checked every
   citation against Crossref, the arXiv API or a publisher record, and formatted the
   references. It made the figures, ran simulated peer reviews of the draft, and drafted
   and edited the whole manuscript, including the title, abstract and structure.
 
-No AI tool was used for theoretical results or proofs, translation, or external
-datasets; the paper has none of these. No AI tool is an author.
+No AI tool was used for theoretical results or proofs, or for translation; the paper has
+none of these. The two recordings in Section 8 are external datasets and were not made by an AI
+tool. No AI tool is an author.
 
 The author signed off each specification before its runs and approved each stage after
 it, choosing among AI-proposed options. The follow-up in Section 7 had no specification.
 The author approved the planner study, the two training rounds and the fine-tuning before
-each one ran; Claude Code added the comparison with the PPO networks while drafting. Checking
+each one ran; Claude Code added the comparison with the PPO networks while drafting. The author
+approved the plan of the test in Section 8, with its training runs and downloads, before any of
+them ran, and merged the plan and the lock into the public repository before scoring. Checking
 relied on automated tests and mutation checks, cross-review between the AI tools, and a script that recomputes the reported
 numbers from the result files. The author approved stages on the basis of these checks
 and did not re-check results or text by hand. Every number in the paper comes from
@@ -837,6 +971,9 @@ Hussenot, L., Geist, M., Pietquin, O., Michalski, M., Gelly, S., & Bachem, O. (2
 matters for on-policy deep actor-critic methods? A large-scale study. In *9th
 International Conference on Learning Representations (ICLR 2021)*.
 https://arxiv.org/abs/2006.05990
+
+Arlitt, M., & Jin, T. (1998). *1998 World Cup web site access logs* [Data set]. Internet Traffic
+Archive. https://ita.ee.lbl.gov/html/contrib/WorldCup.html
 
 Bai, H., Xu, M., Ye, K., Buyya, R., & Xu, C. (2024). DRPC: Distributed reinforcement
 learning approach for scalable resource provisioning in container-based clusters. *IEEE
@@ -1014,6 +1151,12 @@ Schulman, J., Wolski, F., Dhariwal, P., Radford, A., & Klimov, O. (2017). *Proxi
 policy optimization algorithms* (arXiv:1707.06347). arXiv.
 https://arxiv.org/abs/1707.06347
 
+Shahrad, M., Fonseca, R., Goiri, Í., Chaudhry, G., Batum, P., Cooke, J., Laureano, E., Tresness,
+C., Russinovich, M., & Bianchini, R. (2020). Serverless in the wild: Characterizing and
+optimizing the serverless workload at a large cloud provider. In *2020 USENIX Annual Technical
+Conference (USENIX ATC 20)* (pp. 205–218). USENIX Association.
+https://www.usenix.org/conference/atc20/presentation/shahrad
+
 Towers, M., Kwiatkowski, A., Terry, J., Balis, J. U., De Cola, G., Deleu, T., Goulão, M.,
 Kallinteris, A., Krimmel, M., KG, A., Perez-Vicente, R., Pierré, A., Schulhoff, S., Tai,
 J. J., Tan, H., & Younis, O. G. (2024). *Gymnasium: A standard interface for
@@ -1062,5 +1205,7 @@ https://doi.org/10.1145/3445814.3446693
   software versions (PyTorch 2.15.0, Python 3.13.0; Harris et al.,
   2020<!--ref:harris2020numpy-->; Paszke et al., 2019<!--ref:paszke2019pytorch-->).
 - **G.** The imitation study: the planner, the loss, the settings tried on development
-  traces, the rules written before scoring, per-run scores, the gap by traffic family with
-  standard errors, and its 72 tests.
+  traces, the rules written before scoring, per-run scores, and the gap by traffic family with
+  standard errors.
+- **H.** The test on real traffic: the plan, the choice of windows, per-network scores, the
+  steady and unsteady windows apart, and the 102 tests of the follow-up's code.

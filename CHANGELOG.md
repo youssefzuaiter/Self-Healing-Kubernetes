@@ -85,7 +85,11 @@ releases; milestones are git tags.
 - `headroom/PLAN_UNFAMILIAR.md`: the approved plan, with its pass rule, for testing the imitation
   networks on real traffic and in a changed simulator. Published before any of it runs.
 - `headroom/recordings.py` and `headroom/unfamiliar.py`: the code for that test, its window list and
-  its lock. Nothing is scored yet.
+  its lock (pull request #13).
+- The result of that test, scored once on 2026-12-17. On 255 windows of real traffic the imitation
+  networks lose to the tuned rule: +0.0370, 95% interval [+0.0148, +0.0591]. They stay ahead on new
+  generated traffic and with slower pods. Reported in `headroom/README.md`, `README.md` and both
+  versions of the paper, with the costs per window in `paper/analysis/real_traffic.json`.
 
 ### Changed
 
@@ -140,6 +144,9 @@ releases; milestones are git tags.
   and how to run the campaign.
 - `README.md` reports the imitation follow-up and links the paper, and its limitations now
   cover the follow-up.
+- Two corrections to the imitation follow-up of 2026-12-16. Its 1.7% gain is an average, not the
+  gain "on a typical trace" (the median is 0.6%). The networks cost less than the tuned rule on 277
+  of the 420 traces, not 287: ten traces are exact ties. Scores and intervals do not change.
 
 ## [stage-1b-frozen] - 2026-11-25
 
