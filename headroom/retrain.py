@@ -198,7 +198,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("action", choices=("train", "rule", "judge"))
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--run", type=int, choices=RUNS)
+    parser.add_argument("--run", type=int, choices=range(20))  # the run numbers with their own seeds
     parser.add_argument("--pilot", type=Path)
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)

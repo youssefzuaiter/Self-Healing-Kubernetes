@@ -22,7 +22,7 @@ Nothing is tuned or trained on the new conditions, except where Section 5 says s
 
 | Controller | Where it comes from |
 |---|---|
-| **M4 copying the planner, 10 networks** | Runs 3 to 5 exist. Runs 6 to 11 and 13 are trained first, with the same code and settings and their own seeds. Run 12's seeds were used in tuning trials |
+| **M4 copying the planner, 10 networks** | Runs 3 to 5 exist. Runs 6 to 9, 11, 13 and 14 are trained first, with the same code and settings and their own seeds. Runs 10 and 12 are left out because tuning trials used their seeds |
 | **Tuned HPA rule (the opponent)** | Targets 0.85 / 0.75 / 0.85 / 0.85, tolerance 0.10, as tuned for the last test |
 | `sim_hpa`, `tuned_reactive_threshold`, `static` | Frozen Stage 1B baselines |
 | M4 trained with PPO, 10 networks | The selected Stage 2 checkpoints. Primary test only, for description |
@@ -157,7 +157,7 @@ Each step needs the one before it.
 
 1. **Approve and publish this plan.** It goes to GitHub before any download, training or scoring.
 2. **Write the code, tests first** (Section 8), in new files in this folder.
-3. **Train runs 6 to 11 and 13.**
+3. **Train runs 6 to 9, 11, 13 and 14.**
 4. **Download the recordings and build the windows.** Plot them and check them for gaps. Score
    nothing.
 5. **Publish the lock:** the code, the hash of every network and downloaded file, and the list of
@@ -214,7 +214,9 @@ still pass.
 
 ## 11. Changes after approval
 
-None.
+| Date | Change | Reason |
+|---|---|---|
+| 2026-12-17 | Run 14 replaces run 10 in Section 2. Made before any training | Half of run 10's training traces were used in a pilot trial, which the plan had missed. It had left out run 12 for the same reason |
 
 ## Sources
 

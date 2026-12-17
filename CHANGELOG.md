@@ -84,6 +84,8 @@ releases; milestones are git tags.
 - A short version of the paper for a workshop in `paper/euromlsys2027/` (pull request #10).
 - `headroom/PLAN_UNFAMILIAR.md`: the approved plan, with its pass rule, for testing the imitation
   networks on real traffic and in a changed simulator. Published before any of it runs.
+- `headroom/recordings.py` and `headroom/unfamiliar.py`: the code for that test, its window list and
+  its lock. Nothing is scored yet.
 
 ### Changed
 

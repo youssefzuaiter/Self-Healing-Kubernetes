@@ -227,6 +227,10 @@ and PPO uses 72% more. All ten PPO networks score worse than every rule.
 [PLAN_UNFAMILIAR.md](PLAN_UNFAMILIAR.md) sets out a test on recorded traffic and in a changed
 simulator, with its pass rule. It was approved on 2026-12-17, before any of it ran.
 
+The ten networks are trained and the 255 windows are chosen: 90 from 33 World Cup days and 165
+from 165 Azure owners (`unfamiliar_windows.json`). `unfamiliar_lock.json` holds the hash of every
+file that can change a score. Nothing has been scored yet.
+
 ## Results in this folder
 
 `results/` holds the outputs behind the tables above: `validation_*.json` (21 validation
@@ -248,4 +252,14 @@ $P -B -m headroom.retrain train --run 3 --out DIR3          # then 4 and 5; reru
 $P -B -m headroom.retrain rule --out DIR3
 $P -B -m headroom.retrain judge --out DIR3 --pilot DIR
 $P -B -m headroom.replay --new DIR3 --pilot DIR
+```
+
+For the test on unfamiliar conditions. Downloads go to `~/rl_autoscaler_artifacts/recordings`:
+
+```bash
+$P -B -m headroom.retrain train --run 6 --out ~/rl_autoscaler_artifacts/headroom/unfamiliar  # also 7, 8, 9, 11, 13, 14
+SSL_CERT_FILE=/etc/ssl/cert.pem $P -B -m headroom.recordings fetch    # about 1.4 GB; the variable is for macOS
+$P -B -m headroom.recordings build
+$P -B -m headroom.unfamiliar lock
+$P -B -m headroom.unfamiliar score    # once, after the lock is on GitHub's main
 ```
