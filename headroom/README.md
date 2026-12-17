@@ -222,6 +222,11 @@ observation). This was done after judging and decides nothing.
 At equal SLO and failure cost, the new networks use 4.8% fewer pod-seconds than the tuned rule
 and PPO uses 72% more. All ten PPO networks score worse than every rule.
 
+## Next: conditions the networks have not seen
+
+[PLAN_UNFAMILIAR.md](PLAN_UNFAMILIAR.md) sets out a test on recorded traffic and in a changed
+simulator, with its pass rule. It was approved on 2026-12-17, before any of it ran.
+
 ## Results in this folder
 
 `results/` holds the outputs behind the tables above: `validation_*.json` (21 validation

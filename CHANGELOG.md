@@ -82,6 +82,8 @@ releases; milestones are git tags.
   (standard error 0.0028). Exploratory, not a stage, and the sealed suite stays unspent
   (pull request #9).
 - A short version of the paper for a workshop in `paper/euromlsys2027/` (pull request #10).
+- `headroom/PLAN_UNFAMILIAR.md`: the approved plan, with its pass rule, for testing the imitation
+  networks on real traffic and in a changed simulator. Published before any of it runs.
 
 ### Changed
 
