@@ -90,6 +90,9 @@ releases; milestones are git tags.
   networks lose to the tuned rule: +0.0370, 95% interval [+0.0148, +0.0591]. They stay ahead on new
   generated traffic and with slower pods. Reported in `headroom/README.md`, `README.md` and both
   versions of the paper, with the costs per window in `paper/analysis/real_traffic.json`.
+- `headroom/PLAN_REAL_TRAFFIC.md`: the approved plan, with its pass rule and two stopping points, for
+  training the imitation networks on recorded traffic and testing them on recordings from Huawei
+  Cloud. Published before any of it runs.
 
 ### Changed
 
