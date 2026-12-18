@@ -161,7 +161,8 @@ Rules fixed on 2026-12-16, before any controller was scored on the check traces:
 4. Retraining **helped** if they are below the pilot networks by at least two standard errors.
 
 The check traces come from the same generator as the training traces, so this says nothing about
-other kinds of traffic. The sealed suite stays closed either way.
+other kinds of traffic. The [test on unfamiliar conditions](#test-on-unfamiliar-conditions) does
+that. The sealed suite stays closed either way.
 
 ### Result, 2026-12-16
 
@@ -176,8 +177,8 @@ other kinds of traffic. The sealed suite stays closed either way.
 | Threshold rule | -0.4661 |
 
 - **Rule 3 is met: the networks beat the tuned HPA rule.** The difference is -0.0167 with a
-  standard error of 0.0028, about 1.7% lower cost on a typical trace. All three networks beat
-  it, and so did all three pilot networks.
+  standard error of 0.0028, about 1.7% lower cost on average. All three networks beat it, and so
+  did all three pilot networks.
 - **Rule 4 is met, barely: -0.0023 with a standard error of 0.0011.** That error covers the
   traces, not the luck of each training run, and the two groups' scores overlap.
 - **All of that gain is near the Database limit**, where it was aimed. On the 29 near-limit
@@ -202,6 +203,9 @@ Checks made afterwards:
 - A rule tuned on the check traces themselves (-0.5080) still loses, by 0.0122 (standard error
   0.0053).
 - Without the constant traces the gap is -0.0042 (standard error 0.0020).
+- The median gap is -0.0058, or 0.6%. An earlier version of this page called the 1.7% the gain "on
+  a typical trace". It is the average (the geometric mean over traces), which a minority of traces
+  pulls up.
 - Summed over all traces, plain cost is only 0.3% lower (1,450.6 against 1,455.2 per trace),
   because overloaded traces dominate the sum and no controller can do much there.
 
@@ -222,19 +226,101 @@ observation). This was done after judging and decides nothing.
 At equal SLO and failure cost, the new networks use 4.8% fewer pod-seconds than the tuned rule
 and PPO uses 72% more. All ten PPO networks score worse than every rule.
 
-## Next: conditions the networks have not seen
+## Test on unfamiliar conditions
 
-[PLAN_UNFAMILIAR.md](PLAN_UNFAMILIAR.md) sets out a test on recorded traffic and in a changed
-simulator, with its pass rule. It was approved on 2026-12-17, before any of it ran.
+[PLAN_UNFAMILIAR.md](PLAN_UNFAMILIAR.md) fixed this test in advance: the opponent, the traffic, the
+score and the pass rule. Both the plan and a lock with the hash of every file that can change a
+score (`unfamiliar_lock.json`) were on GitHub's `main` before the single scoring run on 2026-12-17.
+The plan changed once after approval, before any training: run 14 replaced run 10 (its Section 11).
 
-The ten networks are trained and the 255 windows are chosen: 90 from 33 World Cup days and 165
-from 165 Azure owners (`unfamiliar_windows.json`). `unfamiliar_lock.json` holds the hash of every
-file that can change a score. Nothing has been scored yet.
+D is the networks' mean score minus the tuned rule's, so **above 0 means that the networks lose**.
+
+### Result, 2026-12-17
+
+**The win does not hold: the tuned rule is better on these recordings.** D is +0.0370 with a 95%
+interval of [+0.0148, +0.0591], about 3.8% higher cost on average. All ten networks lose to the
+rule, by 0.0287 to 0.0439.
+
+| 255 windows of real traffic | Both | Azure (165 owners) | World Cup (33 days) | SLO + failure | Pod-seconds |
+|---|---|---|---|---|---|
+| HPA rule, target 0.70 (`sim_hpa`) | -0.6043 | -0.6539 | -0.5548 | 2,213.9 | 32,998 |
+| **Tuned HPA rule (the opponent)** | -0.5789 | -0.5827 | -0.5751 | 2,219.5 | 31,121 |
+| Threshold rule | -0.5776 | -0.6484 | -0.5067 | 2,226.5 | 36,016 |
+| **Networks that copied the planner, ten** | -0.5419 | -0.5444 | -0.5394 | 2,226.5 | 30,037 |
+| Planner (the teacher) | -0.4212 | -0.4442 | -0.3982 | 2,245.6 | 30,393 |
+| Stage 2 M4 with PPO, ten | -0.4098 | -0.4278 | -0.3918 | 2,221.0 | 44,173 |
+
+The first three columns are scores, and the last two are means per window.
+
+| Networks against the tuned rule | D | 95% interval |
+|---|---|---|
+| Azure alone | +0.0382 | [+0.0127, +0.0637] |
+| World Cup alone | +0.0357 | [-0.0008, +0.0721] |
+| Steady windows (48) | -0.0073 | [-0.0482, +0.0335] |
+| Other windows (207) | +0.0493 | [+0.0242, +0.0745] |
+| Against a rule retuned on the other half of these windows | +0.0647 | [+0.0341, +0.0954] |
+
+- **The networks lose to all three scaling rules here**, and still beat the PPO networks.
+- **Tuning did not transfer well for the rule either.** The default target of 0.70 scores better
+  than the rule tuned on generated traffic. All of that comes from the Azure windows.
+- **Summed cost is nearly equal:** 0.1% higher for the networks, with 3.5% fewer pod-seconds.
+  Expensive windows dominate the sum, and no controller can do much there.
+
+### Where the loss comes from
+
+Looked at after scoring, so this describes the result and tests nothing. The numbers per window are
+in [`paper/analysis/real_traffic.json`](../paper/analysis/real_traffic.json).
+
+- **Most windows are close, and a few are bad.** The networks are cheaper on 164 of the 255 windows,
+  and the median gap is -0.0038. On 36 windows they cost over 10% more (a gap above 0.1). On only
+  16 is the gap below -0.1.
+- **On those 36 they run too few pods:** 14% fewer pod-seconds than the rule, and 52% more SLO and
+  failure cost. 35 of them peak below 450 requests/s.
+- **The teacher has the same weakness.** The planner's gap is above 0.1 on 70 windows, among them
+  35 of those 36.
+
+A likely reason, not tested: the planner assumes that traffic stays at the last step's mean, so it keeps little
+spare capacity. That is cheap on smooth traffic and expensive when traffic moves.
+
+### Changed simulator
+
+The same networks and rule on 140 new traces from the training generator. The four changed settings
+have 98.75% intervals, and the control has a 95% interval.
+
+| Setting | Networks | Tuned rule | D | Interval | Result |
+|---|---|---|---|---|---|
+| Unchanged (control) | -0.4781 | -0.4658 | -0.0124 | [-0.0242, -0.0005] | ahead |
+| Pods boot in 40 s instead of 20 s | -0.4288 | -0.4381 | +0.0093 | [-0.0117, +0.0304] | unclear |
+| All services at 80% speed | -0.5506 | -0.5338 | -0.0168 | [-0.0244, -0.0093] | ahead |
+| 25% more database calls | -0.1807 | -0.1832 | +0.0025 | [-0.0171, +0.0222] | unclear |
+| 20% fewer database calls | -0.8341 | -0.8177 | -0.0164 | [-0.0414, +0.0086] | unclear |
+
+So the earlier win repeats on new generated traffic, and it survives slower pods.
+
+### Against the predictions in the plan
+
+| Prediction | Outcome |
+|---|---|
+| Real traffic: "not shown" more likely than a win | Worse than predicted: a clear loss |
+| Slower pods: most likely behind | Wrong: ahead |
+| More or fewer database calls: a smaller lead, possibly none | No clear lead in either |
+| Slower start: both get worse, no view on the gap | Both got worse, and the gap is unclear |
+
+### Checks
+
+- A separate script, written before any score was seen, recomputed D, the standard errors and the
+  intervals from the raw costs. They match.
+- Drawing days, owners and networks again 20,000 times gives a 95% interval of [+0.0163, +0.0599].
+- Twelve network episodes and every tuned-rule and `static` episode, rerun through other code, give
+  the same costs.
+
+These windows are now spent. Nothing should be tuned on them and then tested on them.
 
 ## Results in this folder
 
 `results/` holds the outputs behind the tables above: `validation_*.json` (21 validation
-traces), `tuned_rule.json`, `check.json` (the judging) and `check_replay.json`.
+traces), `tuned_rule.json`, `check.json` (the judging), `check_replay.json` and
+`unfamiliar.json` (the test on unfamiliar conditions).
 `validation_foresight.json` leaves out the 360-step schedules. The trained networks, logs and
 development trials stay in `~/rl_autoscaler_artifacts/headroom`.
 

@@ -1,0 +1,7655 @@
+{
+ "peak": "highest one-minute mean of the trace, requests/s",
+ "windows": [
+  {
+   "source": "world_cup",
+   "unit": "46",
+   "peak": 351.8333333333333,
+   "networks": {
+    "cost": 875.2174042452198,
+    "slo_failure": 781.3102613880767,
+    "pod_seconds": 25748.0
+   },
+   "tuned_rule": {
+    "cost": 774.8042442587637,
+    "slo_failure": 674.6971014016209,
+    "pod_seconds": 27750.0
+   },
+   "planner": {
+    "cost": 1025.5647207694878,
+    "slo_failure": 932.8754350552017,
+    "pod_seconds": 25120.0
+   },
+   "ppo_networks": {
+    "cost": 1088.6495006139412,
+    "slo_failure": 916.8298577567982,
+    "pod_seconds": 47868.0
+   },
+   "static": {
+    "cost": 4554.802773492445,
+    "slo_failure": 4496.945630635303,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "46",
+   "peak": 523.8166666666667,
+   "networks": {
+    "cost": 4485.057645441705,
+    "slo_failure": 4305.751574013133,
+    "pod_seconds": 48668.5
+   },
+   "tuned_rule": {
+    "cost": 4522.352783690259,
+    "slo_failure": 4350.184926547401,
+    "pod_seconds": 47080.0
+   },
+   "planner": {
+    "cost": 4421.1524272211955,
+    "slo_failure": 4234.827427221194,
+    "pod_seconds": 49700.0
+   },
+   "ppo_networks": {
+    "cost": 4549.893772541576,
+    "slo_failure": 4375.712701113005,
+    "pod_seconds": 48563.5
+   },
+   "static": {
+    "cost": 4786.554657316159,
+    "slo_failure": 4728.697514459016,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "46",
+   "peak": 602.0333333333333,
+   "networks": {
+    "cost": 4632.459924598194,
+    "slo_failure": 4450.844567455338,
+    "pod_seconds": 50009.5
+   },
+   "tuned_rule": {
+    "cost": 4652.315596025158,
+    "slo_failure": 4473.504881739444,
+    "pod_seconds": 49780.0
+   },
+   "planner": {
+    "cost": 4614.520557486142,
+    "slo_failure": 4431.316986057573,
+    "pod_seconds": 49540.0
+   },
+   "ppo_networks": {
+    "cost": 4717.96461839654,
+    "slo_failure": 4543.6414041108255,
+    "pod_seconds": 48656.5
+   },
+   "static": {
+    "cost": 4852.681575228913,
+    "slo_failure": 4794.82443237177,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "47",
+   "peak": 660.4333333333333,
+   "networks": {
+    "cost": 4328.751865404411,
+    "slo_failure": 4178.352222547268,
+    "pod_seconds": 41165.5
+   },
+   "tuned_rule": {
+    "cost": 4348.90113694229,
+    "slo_failure": 4197.9475655137185,
+    "pod_seconds": 41525.0
+   },
+   "planner": {
+    "cost": 4327.172756298167,
+    "slo_failure": 4168.3048991553105,
+    "pod_seconds": 42250.0
+   },
+   "ppo_networks": {
+    "cost": 4421.535883285994,
+    "slo_failure": 4247.485169000278,
+    "pod_seconds": 48534.0
+   },
+   "static": {
+    "cost": 4784.527072740002,
+    "slo_failure": 4726.669929882859,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "47",
+   "peak": 441.8666666666667,
+   "networks": {
+    "cost": 4026.8559639724836,
+    "slo_failure": 3902.7220354010556,
+    "pod_seconds": 33623.5
+   },
+   "tuned_rule": {
+    "cost": 4043.7682276617606,
+    "slo_failure": 3917.8753705189038,
+    "pod_seconds": 34270.0
+   },
+   "planner": {
+    "cost": 3984.8007268248784,
+    "slo_failure": 3841.9935839677337,
+    "pod_seconds": 36955.0
+   },
+   "ppo_networks": {
+    "cost": 4090.054634509152,
+    "slo_failure": 3917.96749165201,
+    "pod_seconds": 47938.0
+   },
+   "static": {
+    "cost": 4688.144975565487,
+    "slo_failure": 4630.287832708344,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "48",
+   "peak": 488.95,
+   "networks": {
+    "cost": 4414.525588016565,
+    "slo_failure": 4248.163445159421,
+    "pod_seconds": 45029.5
+   },
+   "tuned_rule": {
+    "cost": 4438.329911436563,
+    "slo_failure": 4278.176340007991,
+    "pod_seconds": 43730.0
+   },
+   "planner": {
+    "cost": 4353.17041258322,
+    "slo_failure": 4169.006126868933,
+    "pod_seconds": 49060.0
+   },
+   "ppo_networks": {
+    "cost": 4474.117986664268,
+    "slo_failure": 4300.076200949981,
+    "pod_seconds": 48493.0
+   },
+   "static": {
+    "cost": 4761.689500155017,
+    "slo_failure": 4703.832357297875,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "48",
+   "peak": 251.46666666666667,
+   "networks": {
+    "cost": 139.65712813243968,
+    "slo_failure": 70.20498527529682,
+    "pod_seconds": 19105.0
+   },
+   "tuned_rule": {
+    "cost": 151.41595015075376,
+    "slo_failure": 68.81595015075376,
+    "pod_seconds": 22470.0
+   },
+   "planner": {
+    "cost": 329.6432575996331,
+    "slo_failure": 257.764686171062,
+    "pod_seconds": 19405.0
+   },
+   "ppo_networks": {
+    "cost": 264.76897407459944,
+    "slo_failure": 96.86968836031373,
+    "pod_seconds": 46781.5
+   },
+   "static": {
+    "cost": 3918.016417383872,
+    "slo_failure": 3860.159274526729,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "48",
+   "peak": 589.95,
+   "networks": {
+    "cost": 4620.293589868327,
+    "slo_failure": 4438.8596612968995,
+    "pod_seconds": 49965.0
+   },
+   "tuned_rule": {
+    "cost": 4645.364562411769,
+    "slo_failure": 4466.710990983198,
+    "pod_seconds": 49680.0
+   },
+   "planner": {
+    "cost": 4617.607628801697,
+    "slo_failure": 4433.368343087418,
+    "pod_seconds": 49830.0
+   },
+   "ppo_networks": {
+    "cost": 4704.561567750335,
+    "slo_failure": 4530.227282036048,
+    "pod_seconds": 48661.0
+   },
+   "static": {
+    "cost": 4845.806112637978,
+    "slo_failure": 4787.948969780835,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "49",
+   "peak": 245.48333333333332,
+   "networks": {
+    "cost": 138.4441562681835,
+    "slo_failure": 73.55487055389777,
+    "pod_seconds": 17665.0
+   },
+   "tuned_rule": {
+    "cost": 98.59241318681319,
+    "slo_failure": 15.635270329670327,
+    "pod_seconds": 22115.0
+   },
+   "planner": {
+    "cost": 181.80359846318945,
+    "slo_failure": 117.26074132033239,
+    "pod_seconds": 17365.0
+   },
+   "ppo_networks": {
+    "cost": 160.32882285714288,
+    "slo_failure": 2.4316799999999996,
+    "pod_seconds": 44004.0
+   },
+   "static": {
+    "cost": 1853.0147245830942,
+    "slo_failure": 1795.1575817259509,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "49",
+   "peak": 185.2,
+   "networks": {
+    "cost": 51.883928571428555,
+    "slo_failure": 0.0,
+    "pod_seconds": 14492.5
+   },
+   "tuned_rule": {
+    "cost": 55.21785714285713,
+    "slo_failure": 0.0,
+    "pod_seconds": 15230.0
+   },
+   "planner": {
+    "cost": 51.87500000000035,
+    "slo_failure": 0.0,
+    "pod_seconds": 14490.0
+   },
+   "ppo_networks": {
+    "cost": 150.6175,
+    "slo_failure": 0.0,
+    "pod_seconds": 41975.5
+   },
+   "static": {
+    "cost": 57.85714285714287,
+    "slo_failure": 0.0,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "49",
+   "peak": 603.1666666666666,
+   "networks": {
+    "cost": 4555.3358566045445,
+    "slo_failure": 4376.010856604544,
+    "pod_seconds": 49017.5
+   },
+   "tuned_rule": {
+    "cost": 4588.483023194674,
+    "slo_failure": 4413.415166051816,
+    "pod_seconds": 48200.0
+   },
+   "planner": {
+    "cost": 4540.704733644416,
+    "slo_failure": 4357.8440193586985,
+    "pod_seconds": 49570.0
+   },
+   "ppo_networks": {
+    "cost": 4637.243019405842,
+    "slo_failure": 4461.759447977271,
+    "pod_seconds": 48948.5
+   },
+   "static": {
+    "cost": 4843.066098642548,
+    "slo_failure": 4785.208955785405,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "50",
+   "peak": 384.3,
+   "networks": {
+    "cost": 3402.3368143990547,
+    "slo_failure": 3300.979314399055,
+    "pod_seconds": 27814.5
+   },
+   "tuned_rule": {
+    "cost": 3409.047227766194,
+    "slo_failure": 3298.722227766194,
+    "pod_seconds": 30205.0
+   },
+   "planner": {
+    "cost": 3499.624265302138,
+    "slo_failure": 3379.8064081592815,
+    "pod_seconds": 31400.0
+   },
+   "ppo_networks": {
+    "cost": 3481.0596783567416,
+    "slo_failure": 3308.980749785313,
+    "pod_seconds": 47938.5
+   },
+   "static": {
+    "cost": 4647.177485952261,
+    "slo_failure": 4589.320343095118,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "50",
+   "peak": 794.8833333333333,
+   "networks": {
+    "cost": 4822.081300239263,
+    "slo_failure": 4641.6313002392635,
+    "pod_seconds": 50176.0
+   },
+   "tuned_rule": {
+    "cost": 4809.168777830617,
+    "slo_failure": 4629.858063544903,
+    "pod_seconds": 49990.0
+   },
+   "planner": {
+    "cost": 4833.176357883686,
+    "slo_failure": 4653.447786455121,
+    "pod_seconds": 49925.0
+   },
+   "ppo_networks": {
+    "cost": 4924.188057438831,
+    "slo_failure": 4749.948414581689,
+    "pod_seconds": 48641.5
+   },
+   "static": {
+    "cost": 4950.774565925885,
+    "slo_failure": 4892.917423068742,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "50",
+   "peak": 579.15,
+   "networks": {
+    "cost": 4590.346581980279,
+    "slo_failure": 4408.879081980279,
+    "pod_seconds": 49840.0
+   },
+   "tuned_rule": {
+    "cost": 4627.093438884475,
+    "slo_failure": 4449.039867455904,
+    "pod_seconds": 49400.0
+   },
+   "planner": {
+    "cost": 4582.026297289858,
+    "slo_failure": 4399.819154432717,
+    "pod_seconds": 49975.0
+   },
+   "ppo_networks": {
+    "cost": 4680.298555146062,
+    "slo_failure": 4504.776769431776,
+    "pod_seconds": 48993.5
+   },
+   "static": {
+    "cost": 4847.796459389257,
+    "slo_failure": 4789.9393165321135,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "51",
+   "peak": 365.1666666666667,
+   "networks": {
+    "cost": 1850.0718624343804,
+    "slo_failure": 1765.035433862952,
+    "pod_seconds": 23428.0
+   },
+   "tuned_rule": {
+    "cost": 1864.9180504957944,
+    "slo_failure": 1773.0716219243661,
+    "pod_seconds": 25360.0
+   },
+   "planner": {
+    "cost": 1831.3830249353682,
+    "slo_failure": 1742.6901677925111,
+    "pod_seconds": 23945.0
+   },
+   "ppo_networks": {
+    "cost": 1965.843608963292,
+    "slo_failure": 1794.8457518204348,
+    "pod_seconds": 47626.0
+   },
+   "static": {
+    "cost": 3862.252736793491,
+    "slo_failure": 3804.3955939363473,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "51",
+   "peak": 720.3166666666667,
+   "networks": {
+    "cost": 4791.476844671442,
+    "slo_failure": 4611.243987528586,
+    "pod_seconds": 50177.5
+   },
+   "tuned_rule": {
+    "cost": 4823.084952769461,
+    "slo_failure": 4643.824238483747,
+    "pod_seconds": 49990.0
+   },
+   "planner": {
+    "cost": 4781.095924821557,
+    "slo_failure": 4601.542353392982,
+    "pod_seconds": 49960.0
+   },
+   "ppo_networks": {
+    "cost": 4877.017088133344,
+    "slo_failure": 4705.852088133343,
+    "pod_seconds": 47785.5
+   },
+   "static": {
+    "cost": 4944.3634817464235,
+    "slo_failure": 4886.50633888928,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "52",
+   "peak": 258.4166666666667,
+   "networks": {
+    "cost": 147.84271267084145,
+    "slo_failure": 76.75414124227004,
+    "pod_seconds": 19601.0
+   },
+   "tuned_rule": {
+    "cost": 90.76361640540372,
+    "slo_failure": 8.560044976832295,
+    "pod_seconds": 22520.0
+   },
+   "planner": {
+    "cost": 244.71989167329028,
+    "slo_failure": 170.6484631018611,
+    "pod_seconds": 20005.0
+   },
+   "ppo_networks": {
+    "cost": 181.21475848852975,
+    "slo_failure": 17.233329917101198,
+    "pod_seconds": 45705.5
+   },
+   "static": {
+    "cost": 3972.8761379351718,
+    "slo_failure": 3915.018995078028,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "52",
+   "peak": 683.3,
+   "networks": {
+    "cost": 4769.472924559326,
+    "slo_failure": 4589.034710273611,
+    "pod_seconds": 50175.5
+   },
+   "tuned_rule": {
+    "cost": 4772.927201278853,
+    "slo_failure": 4593.666486993139,
+    "pod_seconds": 49990.0
+   },
+   "planner": {
+    "cost": 4758.131741483389,
+    "slo_failure": 4578.442455769097,
+    "pod_seconds": 49970.0
+   },
+   "ppo_networks": {
+    "cost": 4813.894626927691,
+    "slo_failure": 4639.647841213404,
+    "pod_seconds": 48643.5
+   },
+   "static": {
+    "cost": 4916.054622147484,
+    "slo_failure": 4858.197479290341,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "52",
+   "peak": 471.53333333333336,
+   "networks": {
+    "cost": 4196.280967492834,
+    "slo_failure": 4054.320610349976,
+    "pod_seconds": 37980.0
+   },
+   "tuned_rule": {
+    "cost": 4208.184074928525,
+    "slo_failure": 4066.726932071382,
+    "pod_seconds": 38180.0
+   },
+   "planner": {
+    "cost": 4173.073321889696,
+    "slo_failure": 4015.9554647468376,
+    "pod_seconds": 40325.0
+   },
+   "ppo_networks": {
+    "cost": 4284.872076526822,
+    "slo_failure": 4112.73350509825,
+    "pod_seconds": 47933.5
+   },
+   "static": {
+    "cost": 4727.8408025923,
+    "slo_failure": 4669.983659735158,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "53",
+   "peak": 713.95,
+   "networks": {
+    "cost": 4784.375659866989,
+    "slo_failure": 4603.97923129556,
+    "pod_seconds": 50175.0
+   },
+   "tuned_rule": {
+    "cost": 4820.677116043062,
+    "slo_failure": 4641.416401757347,
+    "pod_seconds": 49990.0
+   },
+   "planner": {
+    "cost": 4766.7146679864045,
+    "slo_failure": 4586.8396679864045,
+    "pod_seconds": 50050.0
+   },
+   "ppo_networks": {
+    "cost": 4843.999739624655,
+    "slo_failure": 4669.75795391037,
+    "pod_seconds": 48643.5
+   },
+   "static": {
+    "cost": 4941.699740693419,
+    "slo_failure": 4883.842597836276,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "53",
+   "peak": 246.71666666666667,
+   "networks": {
+    "cost": 74.62139240304253,
+    "slo_failure": 11.894963831613968,
+    "pod_seconds": 17128.0
+   },
+   "tuned_rule": {
+    "cost": 76.59473333333332,
+    "slo_failure": 0.6197333333333356,
+    "pod_seconds": 20580.0
+   },
+   "planner": {
+    "cost": 113.68420218395894,
+    "slo_failure": 51.80205932681624,
+    "pod_seconds": 16830.0
+   },
+   "ppo_networks": {
+    "cost": 161.97594868715262,
+    "slo_failure": 1.0759486871525996,
+    "pod_seconds": 44845.5
+   },
+   "static": {
+    "cost": 1390.1142169560544,
+    "slo_failure": 1332.2570740989113,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "54",
+   "peak": 785.2,
+   "networks": {
+    "cost": 4853.669901606971,
+    "slo_failure": 4673.600615892686,
+    "pod_seconds": 50173.0
+   },
+   "tuned_rule": {
+    "cost": 4933.99282962693,
+    "slo_failure": 4754.782115341215,
+    "pod_seconds": 49990.0
+   },
+   "planner": {
+    "cost": 4824.541407031506,
+    "slo_failure": 4644.8806927457945,
+    "pod_seconds": 49920.0
+   },
+   "ppo_networks": {
+    "cost": 4943.115816721207,
+    "slo_failure": 4771.940816721206,
+    "pod_seconds": 47785.5
+   },
+   "static": {
+    "cost": 4986.204732696313,
+    "slo_failure": 4928.347589839169,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "54",
+   "peak": 732.4166666666666,
+   "networks": {
+    "cost": 4567.979548388577,
+    "slo_failure": 4393.630262674291,
+    "pod_seconds": 47831.5
+   },
+   "tuned_rule": {
+    "cost": 4585.499371417936,
+    "slo_failure": 4412.635085703651,
+    "pod_seconds": 47555.0
+   },
+   "planner": {
+    "cost": 4513.970790280008,
+    "slo_failure": 4329.299361708576,
+    "pod_seconds": 49545.0
+   },
+   "ppo_networks": {
+    "cost": 4652.079462329619,
+    "slo_failure": 4478.169105186762,
+    "pod_seconds": 48497.5
+   },
+   "static": {
+    "cost": 4860.364427952869,
+    "slo_failure": 4802.507285095726,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "54",
+   "peak": 670.95,
+   "networks": {
+    "cost": 4730.939765344021,
+    "slo_failure": 4550.229051058307,
+    "pod_seconds": 50168.5
+   },
+   "tuned_rule": {
+    "cost": 4733.817547821365,
+    "slo_failure": 4554.55683353565,
+    "pod_seconds": 49990.0
+   },
+   "planner": {
+    "cost": 4726.147545793494,
+    "slo_failure": 4546.226117222066,
+    "pod_seconds": 49895.0
+   },
+   "ppo_networks": {
+    "cost": 4812.632007588054,
+    "slo_failure": 4638.3845075880545,
+    "pod_seconds": 48639.5
+   },
+   "static": {
+    "cost": 4902.979147351725,
+    "slo_failure": 4845.122004494582,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "55",
+   "peak": 418.2,
+   "networks": {
+    "cost": 2851.029654773113,
+    "slo_failure": 2740.1896547731135,
+    "pod_seconds": 30068.5
+   },
+   "tuned_rule": {
+    "cost": 2855.297538687703,
+    "slo_failure": 2735.8296815448457,
+    "pod_seconds": 32520.0
+   },
+   "planner": {
+    "cost": 2896.6728855685287,
+    "slo_failure": 2770.047885568529,
+    "pod_seconds": 33110.0
+   },
+   "ppo_networks": {
+    "cost": 2998.8665579324597,
+    "slo_failure": 2826.814415075317,
+    "pod_seconds": 47945.0
+   },
+   "static": {
+    "cost": 4634.145584475114,
+    "slo_failure": 4576.288441617971,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "55",
+   "peak": 737.2333333333333,
+   "networks": {
+    "cost": 4802.387631226202,
+    "slo_failure": 4622.121202654773,
+    "pod_seconds": 50189.0
+   },
+   "tuned_rule": {
+    "cost": 4822.746974741585,
+    "slo_failure": 4643.486260455871,
+    "pod_seconds": 49990.0
+   },
+   "planner": {
+    "cost": 4790.334215008262,
+    "slo_failure": 4610.252072151121,
+    "pod_seconds": 50010.0
+   },
+   "ppo_networks": {
+    "cost": 4895.779869975727,
+    "slo_failure": 4723.355941404298,
+    "pod_seconds": 48138.0
+   },
+   "static": {
+    "cost": 4949.342552227876,
+    "slo_failure": 4891.485409370733,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "55",
+   "peak": 452.06666666666666,
+   "networks": {
+    "cost": 4283.161170963086,
+    "slo_failure": 4124.951170963087,
+    "pod_seconds": 42402.5
+   },
+   "tuned_rule": {
+    "cost": 4303.269651537798,
+    "slo_failure": 4152.62322296637,
+    "pod_seconds": 40690.0
+   },
+   "planner": {
+    "cost": 4250.934910406944,
+    "slo_failure": 4085.2170532640876,
+    "pod_seconds": 42530.0
+   },
+   "ppo_networks": {
+    "cost": 4364.5346876916865,
+    "slo_failure": 4192.064687691687,
+    "pod_seconds": 48051.5
+   },
+   "static": {
+    "cost": 4752.728072572457,
+    "slo_failure": 4694.870929715314,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "56",
+   "peak": 697.45,
+   "networks": {
+    "cost": 4715.867814890983,
+    "slo_failure": 4534.826029176697,
+    "pod_seconds": 50127.5
+   },
+   "tuned_rule": {
+    "cost": 4710.6207498635795,
+    "slo_failure": 4531.277892720722,
+    "pod_seconds": 49985.0
+   },
+   "planner": {
+    "cost": 4732.092899931572,
+    "slo_failure": 4552.742899931573,
+    "pod_seconds": 50015.0
+   },
+   "ppo_networks": {
+    "cost": 4799.508371335873,
+    "slo_failure": 4625.204085621588,
+    "pod_seconds": 48654.0
+   },
+   "static": {
+    "cost": 4901.790590293008,
+    "slo_failure": 4843.933447435865,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "56",
+   "peak": 451.15,
+   "networks": {
+    "cost": 4235.6585995841015,
+    "slo_failure": 4085.0039567269587,
+    "pod_seconds": 40154.0
+   },
+   "tuned_rule": {
+    "cost": 4251.677834255963,
+    "slo_failure": 4103.449262827392,
+    "pod_seconds": 39880.0
+   },
+   "planner": {
+    "cost": 4207.706130949293,
+    "slo_failure": 4036.8525595207207,
+    "pod_seconds": 43800.0
+   },
+   "ppo_networks": {
+    "cost": 4320.55758666305,
+    "slo_failure": 4148.3833009487635,
+    "pod_seconds": 47957.5
+   },
+   "static": {
+    "cost": 4740.61772721709,
+    "slo_failure": 4682.760584359947,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "56",
+   "peak": 407.6666666666667,
+   "networks": {
+    "cost": 3993.5091237599468,
+    "slo_failure": 3879.407338045661,
+    "pod_seconds": 31000.0
+   },
+   "tuned_rule": {
+    "cost": 4013.204354578498,
+    "slo_failure": 3885.3686402927838,
+    "pod_seconds": 34450.0
+   },
+   "planner": {
+    "cost": 4005.4219339135548,
+    "slo_failure": 3859.3969339135547,
+    "pod_seconds": 37310.0
+   },
+   "ppo_networks": {
+    "cost": 4064.002384363082,
+    "slo_failure": 3891.7938129345102,
+    "pod_seconds": 47979.0
+   },
+   "static": {
+    "cost": 4679.559413669023,
+    "slo_failure": 4621.702270811881,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "57",
+   "peak": 333.53333333333336,
+   "networks": {
+    "cost": 442.2626965043946,
+    "slo_failure": 354.25019650439464,
+    "pod_seconds": 24097.5
+   },
+   "tuned_rule": {
+    "cost": 479.43809994846316,
+    "slo_failure": 383.36667137703455,
+    "pod_seconds": 26445.0
+   },
+   "planner": {
+    "cost": 611.7709636583024,
+    "slo_failure": 522.5031065154467,
+    "pod_seconds": 24085.0
+   },
+   "ppo_networks": {
+    "cost": 541.190896077552,
+    "slo_failure": 369.7255389346949,
+    "pod_seconds": 47766.0
+   },
+   "static": {
+    "cost": 4429.524213988143,
+    "slo_failure": 4371.667071131,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "57",
+   "peak": 517.0333333333333,
+   "networks": {
+    "cost": 4450.296203995749,
+    "slo_failure": 4275.505846852892,
+    "pod_seconds": 47356.5
+   },
+   "tuned_rule": {
+    "cost": 4483.28065554744,
+    "slo_failure": 4315.866369833155,
+    "pod_seconds": 45630.0
+   },
+   "planner": {
+    "cost": 4363.273364608338,
+    "slo_failure": 4179.71979317977,
+    "pod_seconds": 49645.0
+   },
+   "ppo_networks": {
+    "cost": 4507.815267997667,
+    "slo_failure": 4333.648125140523,
+    "pod_seconds": 48540.0
+   },
+   "static": {
+    "cost": 4800.6310016730795,
+    "slo_failure": 4742.7738588159355,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "57",
+   "peak": 661.6166666666667,
+   "networks": {
+    "cost": 4667.0116579580745,
+    "slo_failure": 4485.529872243789,
+    "pod_seconds": 49987.5
+   },
+   "tuned_rule": {
+    "cost": 4686.391086954916,
+    "slo_failure": 4507.341086954916,
+    "pod_seconds": 49805.0
+   },
+   "planner": {
+    "cost": 4638.827227035337,
+    "slo_failure": 4455.366512749623,
+    "pod_seconds": 49780.0
+   },
+   "ppo_networks": {
+    "cost": 4746.502368268397,
+    "slo_failure": 4572.659153982682,
+    "pod_seconds": 48523.5
+   },
+   "static": {
+    "cost": 4865.694140218814,
+    "slo_failure": 4807.836997361671,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "58",
+   "peak": 761.3333333333334,
+   "networks": {
+    "cost": 4809.6659891685,
+    "slo_failure": 4629.532060597071,
+    "pod_seconds": 50178.5
+   },
+   "tuned_rule": {
+    "cost": 4836.980455563922,
+    "slo_failure": 4657.769741278207,
+    "pod_seconds": 49990.0
+   },
+   "planner": {
+    "cost": 4804.293585940361,
+    "slo_failure": 4624.697157368926,
+    "pod_seconds": 50000.0
+   },
+   "ppo_networks": {
+    "cost": 4898.829703272354,
+    "slo_failure": 4727.654703272353,
+    "pod_seconds": 47785.5
+   },
+   "static": {
+    "cost": 4953.795073425843,
+    "slo_failure": 4895.9379305687,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "58",
+   "peak": 687.2666666666667,
+   "networks": {
+    "cost": 4724.1703630653365,
+    "slo_failure": 4543.260363065337,
+    "pod_seconds": 50116.5
+   },
+   "tuned_rule": {
+    "cost": 4728.204114042798,
+    "slo_failure": 4548.893399757084,
+    "pod_seconds": 49990.0
+   },
+   "planner": {
+    "cost": 4725.111134427346,
+    "slo_failure": 4543.707562998774,
+    "pod_seconds": 49960.0
+   },
+   "ppo_networks": {
+    "cost": 4816.097644188454,
+    "slo_failure": 4641.165501331311,
+    "pod_seconds": 48823.5
+   },
+   "static": {
+    "cost": 4908.069481079047,
+    "slo_failure": 4850.212338221904,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "58",
+   "peak": 428.3,
+   "networks": {
+    "cost": 4138.04216034551,
+    "slo_failure": 4000.685374631224,
+    "pod_seconds": 36729.5
+   },
+   "tuned_rule": {
+    "cost": 4152.008014148546,
+    "slo_failure": 4013.59372843426,
+    "pod_seconds": 37335.0
+   },
+   "planner": {
+    "cost": 4127.0468258275805,
+    "slo_failure": 3968.0789686847215,
+    "pod_seconds": 40395.0
+   },
+   "ppo_networks": {
+    "cost": 4229.070550737825,
+    "slo_failure": 4057.2041221663967,
+    "pod_seconds": 47886.0
+   },
+   "static": {
+    "cost": 4713.827793025222,
+    "slo_failure": 4655.9706501680785,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "59",
+   "peak": 222.91666666666666,
+   "networks": {
+    "cost": 157.7681743142842,
+    "slo_failure": 91.22353145714135,
+    "pod_seconds": 18146.0
+   },
+   "tuned_rule": {
+    "cost": 127.29155999999998,
+    "slo_failure": 49.26656,
+    "pod_seconds": 21245.0
+   },
+   "planner": {
+    "cost": 291.83812333303746,
+    "slo_failure": 222.13455190446578,
+    "pod_seconds": 18565.0
+   },
+   "ppo_networks": {
+    "cost": 214.4762509612216,
+    "slo_failure": 50.7319652469359,
+    "pod_seconds": 45623.0
+   },
+   "static": {
+    "cost": 2544.0500380491335,
+    "slo_failure": 2486.1928951919904,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "59",
+   "peak": 641.8166666666667,
+   "networks": {
+    "cost": 4716.510417799956,
+    "slo_failure": 4535.520417799957,
+    "pod_seconds": 50134.0
+   },
+   "tuned_rule": {
+    "cost": 4726.226313010666,
+    "slo_failure": 4546.965598724952,
+    "pod_seconds": 49990.0
+   },
+   "planner": {
+    "cost": 4700.053528946035,
+    "slo_failure": 4517.378528946041,
+    "pod_seconds": 49840.0
+   },
+   "ppo_networks": {
+    "cost": 4800.669598798964,
+    "slo_failure": 4627.261741656106,
+    "pod_seconds": 48406.5
+   },
+   "static": {
+    "cost": 4899.523902003915,
+    "slo_failure": 4841.666759146773,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "59",
+   "peak": 371.96666666666664,
+   "networks": {
+    "cost": 3261.3126753958672,
+    "slo_failure": 3162.853746824439,
+    "pod_seconds": 27131.0
+   },
+   "tuned_rule": {
+    "cost": 3256.0408793268716,
+    "slo_failure": 3151.3908793268715,
+    "pod_seconds": 28840.0
+   },
+   "planner": {
+    "cost": 3451.5652561376583,
+    "slo_failure": 3329.604541851945,
+    "pod_seconds": 31685.0
+   },
+   "ppo_networks": {
+    "cost": 3332.8307902596616,
+    "slo_failure": 3160.8782902596613,
+    "pod_seconds": 47911.5
+   },
+   "static": {
+    "cost": 4634.3750286668455,
+    "slo_failure": 4576.5178858097015,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "60",
+   "peak": 228.95,
+   "networks": {
+    "cost": 111.83534290304658,
+    "slo_failure": 45.447842903046556,
+    "pod_seconds": 18427.5
+   },
+   "tuned_rule": {
+    "cost": 131.1366188679245,
+    "slo_failure": 54.636618867924525,
+    "pod_seconds": 21070.0
+   },
+   "planner": {
+    "cost": 399.88441268239876,
+    "slo_failure": 326.23084125382627,
+    "pod_seconds": 19650.0
+   },
+   "ppo_networks": {
+    "cost": 222.8023694963941,
+    "slo_failure": 55.71701235353695,
+    "pod_seconds": 46551.5
+   },
+   "static": {
+    "cost": 3823.1923218475895,
+    "slo_failure": 3765.3351789904464,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "60",
+   "peak": 792.45,
+   "networks": {
+    "cost": 4837.075675548609,
+    "slo_failure": 4656.948889834323,
+    "pod_seconds": 50155.5
+   },
+   "tuned_rule": {
+    "cost": 4915.362772662491,
+    "slo_failure": 4736.152058376776,
+    "pod_seconds": 49990.0
+   },
+   "planner": {
+    "cost": 4816.583509571252,
+    "slo_failure": 4636.901366714108,
+    "pod_seconds": 50010.0
+   },
+   "ppo_networks": {
+    "cost": 4929.392005388681,
+    "slo_failure": 4758.207005388681,
+    "pod_seconds": 47785.5
+   },
+   "static": {
+    "cost": 4951.604980708964,
+    "slo_failure": 4893.747837851822,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "60",
+   "peak": 773.2666666666667,
+   "networks": {
+    "cost": 4839.642942193788,
+    "slo_failure": 4659.490442193788,
+    "pod_seconds": 50186.5
+   },
+   "tuned_rule": {
+    "cost": 4915.999339096279,
+    "slo_failure": 4736.788624810564,
+    "pod_seconds": 49990.0
+   },
+   "planner": {
+    "cost": 4804.394185095158,
+    "slo_failure": 4624.394185095158,
+    "pod_seconds": 49945.0
+   },
+   "ppo_networks": {
+    "cost": 4937.899567284146,
+    "slo_failure": 4765.465638712718,
+    "pod_seconds": 48138.0
+   },
+   "static": {
+    "cost": 4972.882379906621,
+    "slo_failure": 4915.025237049479,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "61",
+   "peak": 205.46666666666667,
+   "networks": {
+    "cost": 65.12278352182103,
+    "slo_failure": 6.341354950392462,
+    "pod_seconds": 16092.0
+   },
+   "tuned_rule": {
+    "cost": 65.35,
+    "slo_failure": 0.0,
+    "pod_seconds": 17955.0
+   },
+   "planner": {
+    "cost": 75.02457485698685,
+    "slo_failure": 17.421003428415393,
+    "pod_seconds": 15730.0
+   },
+   "ppo_networks": {
+    "cost": 155.8003104761905,
+    "slo_failure": 6.062453333333333,
+    "pod_seconds": 41599.0
+   },
+   "static": {
+    "cost": 395.7147428571428,
+    "slo_failure": 337.85760000000005,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "61",
+   "peak": 476.03333333333336,
+   "networks": {
+    "cost": 4319.536380598083,
+    "slo_failure": 4160.502809169511,
+    "pod_seconds": 42876.0
+   },
+   "tuned_rule": {
+    "cost": 4335.05109427764,
+    "slo_failure": 4188.261808563354,
+    "pod_seconds": 40100.0
+   },
+   "planner": {
+    "cost": 4289.123734939679,
+    "slo_failure": 4116.116592082538,
+    "pod_seconds": 45355.0
+   },
+   "ppo_networks": {
+    "cost": 4382.50500472406,
+    "slo_failure": 4209.343576152631,
+    "pod_seconds": 48250.0
+   },
+   "static": {
+    "cost": 4729.750868233126,
+    "slo_failure": 4671.893725375983,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "61",
+   "peak": 177.28333333333333,
+   "networks": {
+    "cost": 51.4892857142857,
+    "slo_failure": 0.0,
+    "pod_seconds": 14410.0
+   },
+   "tuned_rule": {
+    "cost": 52.33214285714284,
+    "slo_failure": 0.0,
+    "pod_seconds": 14590.0
+   },
+   "planner": {
+    "cost": 51.489285714286055,
+    "slo_failure": 0.0,
+    "pod_seconds": 14410.0
+   },
+   "ppo_networks": {
+    "cost": 147.97,
+    "slo_failure": 0.0,
+    "pod_seconds": 41254.5
+   },
+   "static": {
+    "cost": 57.85714285714287,
+    "slo_failure": 0.0,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "62",
+   "peak": 157.78333333333333,
+   "networks": {
+    "cost": 55.424502777428145,
+    "slo_failure": 12.37271706314244,
+    "pod_seconds": 11963.5
+   },
+   "tuned_rule": {
+    "cost": 43.02857142857142,
+    "slo_failure": 0.0,
+    "pod_seconds": 12020.0
+   },
+   "planner": {
+    "cost": 86.06728571428475,
+    "slo_failure": 43.17085714285715,
+    "pod_seconds": 11885.0
+   },
+   "ppo_networks": {
+    "cost": 139.23714285714286,
+    "slo_failure": 0.0,
+    "pod_seconds": 38656.0
+   },
+   "static": {
+    "cost": 57.85714285714287,
+    "slo_failure": 0.0,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "62",
+   "peak": 639.4333333333333,
+   "networks": {
+    "cost": 4616.22818099796,
+    "slo_failure": 4434.851038140818,
+    "pod_seconds": 49859.5
+   },
+   "tuned_rule": {
+    "cost": 4652.803288058534,
+    "slo_failure": 4475.985430915678,
+    "pod_seconds": 49110.0
+   },
+   "planner": {
+    "cost": 4600.185357556313,
+    "slo_failure": 4418.363928984882,
+    "pod_seconds": 49755.0
+   },
+   "ppo_networks": {
+    "cost": 4696.612795199881,
+    "slo_failure": 4522.649223771308,
+    "pod_seconds": 48553.0
+   },
+   "static": {
+    "cost": 4842.3357360409245,
+    "slo_failure": 4784.478593183781,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "63",
+   "peak": 481.8833333333333,
+   "networks": {
+    "cost": 4262.374004602334,
+    "slo_failure": 4108.544718888048,
+    "pod_seconds": 41489.5
+   },
+   "tuned_rule": {
+    "cost": 4284.408340759542,
+    "slo_failure": 4136.590483616685,
+    "pod_seconds": 40080.0
+   },
+   "planner": {
+    "cost": 4238.814449516304,
+    "slo_failure": 4068.375163802017,
+    "pod_seconds": 44090.0
+   },
+   "ppo_networks": {
+    "cost": 4329.053322690211,
+    "slo_failure": 4156.105822690211,
+    "pod_seconds": 48195.0
+   },
+   "static": {
+    "cost": 4745.756614965065,
+    "slo_failure": 4687.899472107922,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "63",
+   "peak": 713.4166666666666,
+   "networks": {
+    "cost": 4773.717377831178,
+    "slo_failure": 4593.365592116893,
+    "pod_seconds": 50180.0
+   },
+   "tuned_rule": {
+    "cost": 4778.2629738640435,
+    "slo_failure": 4598.902259578329,
+    "pod_seconds": 49990.0
+   },
+   "planner": {
+    "cost": 4760.970623952034,
+    "slo_failure": 4580.45633823775,
+    "pod_seconds": 49970.0
+   },
+   "ppo_networks": {
+    "cost": 4811.598896177559,
+    "slo_failure": 4637.338896177559,
+    "pod_seconds": 48643.0
+   },
+   "static": {
+    "cost": 4916.141734456742,
+    "slo_failure": 4858.284591599599,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "63",
+   "peak": 719.7,
+   "networks": {
+    "cost": 4810.812529288613,
+    "slo_failure": 4630.523600717186,
+    "pod_seconds": 50185.5
+   },
+   "tuned_rule": {
+    "cost": 4847.45658923557,
+    "slo_failure": 4668.245874949857,
+    "pod_seconds": 49990.0
+   },
+   "planner": {
+    "cost": 4794.220216304601,
+    "slo_failure": 4614.263073447454,
+    "pod_seconds": 49975.0
+   },
+   "ppo_networks": {
+    "cost": 4875.684557788854,
+    "slo_failure": 4701.437772074567,
+    "pod_seconds": 48643.5
+   },
+   "static": {
+    "cost": 4946.863177322324,
+    "slo_failure": 4889.006034465181,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "64",
+   "peak": 617.5833333333334,
+   "networks": {
+    "cost": 4680.178383020615,
+    "slo_failure": 4499.138740163472,
+    "pod_seconds": 50087.0
+   },
+   "tuned_rule": {
+    "cost": 4681.776568260541,
+    "slo_failure": 4502.415853974827,
+    "pod_seconds": 49990.0
+   },
+   "planner": {
+    "cost": 4676.29205310553,
+    "slo_failure": 4493.4956245341,
+    "pod_seconds": 49860.0
+   },
+   "ppo_networks": {
+    "cost": 4762.621524774311,
+    "slo_failure": 4588.341167631455,
+    "pod_seconds": 48651.5
+   },
+   "static": {
+    "cost": 4889.425441694961,
+    "slo_failure": 4831.568298837818,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "64",
+   "peak": 271.73333333333335,
+   "networks": {
+    "cost": 185.62626616329405,
+    "slo_failure": 108.04269473472269,
+    "pod_seconds": 21347.5
+   },
+   "tuned_rule": {
+    "cost": 181.73410791984543,
+    "slo_failure": 96.83410791984544,
+    "pod_seconds": 23275.0
+   },
+   "planner": {
+    "cost": 293.3985981062042,
+    "slo_failure": 217.22359810620424,
+    "pod_seconds": 20790.0
+   },
+   "ppo_networks": {
+    "cost": 347.46720779534155,
+    "slo_failure": 177.17613636677015,
+    "pod_seconds": 47457.5
+   },
+   "static": {
+    "cost": 4216.335873730055,
+    "slo_failure": 4158.478730872912,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "64",
+   "peak": 536.5,
+   "networks": {
+    "cost": 4531.9435209867825,
+    "slo_failure": 4350.505663843926,
+    "pod_seconds": 49554.5
+   },
+   "tuned_rule": {
+    "cost": 4574.480440031847,
+    "slo_failure": 4400.373297174705,
+    "pod_seconds": 48050.0
+   },
+   "planner": {
+    "cost": 4469.462595220866,
+    "slo_failure": 4283.712595220867,
+    "pod_seconds": 49875.0
+   },
+   "ppo_networks": {
+    "cost": 4620.87799997059,
+    "slo_failure": 4446.698357113448,
+    "pod_seconds": 48620.5
+   },
+   "static": {
+    "cost": 4816.032323902769,
+    "slo_failure": 4758.175181045626,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "65",
+   "peak": 498.5833333333333,
+   "networks": {
+    "cost": 4417.656042982783,
+    "slo_failure": 4253.13890012564,
+    "pod_seconds": 44861.5
+   },
+   "tuned_rule": {
+    "cost": 4444.634549336905,
+    "slo_failure": 4284.188120765477,
+    "pod_seconds": 44050.0
+   },
+   "planner": {
+    "cost": 4356.359056254272,
+    "slo_failure": 4175.501913397133,
+    "pod_seconds": 47735.0
+   },
+   "ppo_networks": {
+    "cost": 4498.163287322194,
+    "slo_failure": 4324.646501607907,
+    "pod_seconds": 48353.0
+   },
+   "static": {
+    "cost": 4795.739161124988,
+    "slo_failure": 4737.882018267845,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "65",
+   "peak": 775.65,
+   "networks": {
+    "cost": 4866.875580026531,
+    "slo_failure": 4686.603437169389,
+    "pod_seconds": 50178.0
+   },
+   "tuned_rule": {
+    "cost": 4947.35592889301,
+    "slo_failure": 4768.1952146072945,
+    "pod_seconds": 49990.0
+   },
+   "planner": {
+    "cost": 4838.491990787722,
+    "slo_failure": 4658.831276502015,
+    "pod_seconds": 50060.0
+   },
+   "ppo_networks": {
+    "cost": 4971.085267588339,
+    "slo_failure": 4799.91526758834,
+    "pod_seconds": 47785.5
+   },
+   "static": {
+    "cost": 4998.843906393372,
+    "slo_failure": 4940.986763536229,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "66",
+   "peak": 785.6166666666667,
+   "networks": {
+    "cost": 4826.659600975549,
+    "slo_failure": 4646.385315261263,
+    "pod_seconds": 50201.0
+   },
+   "tuned_rule": {
+    "cost": 4849.086008077288,
+    "slo_failure": 4669.9252937915735,
+    "pod_seconds": 49990.0
+   },
+   "planner": {
+    "cost": 4817.04907898817,
+    "slo_failure": 4637.249078988176,
+    "pod_seconds": 50085.0
+   },
+   "ppo_networks": {
+    "cost": 4921.626391289546,
+    "slo_failure": 4748.557819860974,
+    "pod_seconds": 48315.0
+   },
+   "static": {
+    "cost": 4971.627108976291,
+    "slo_failure": 4913.769966119148,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "67",
+   "peak": 138.33333333333334,
+   "networks": {
+    "cost": 64.98895324773005,
+    "slo_failure": 13.310738962015781,
+    "pod_seconds": 14440.5
+   },
+   "tuned_rule": {
+    "cost": 51.4892857142857,
+    "slo_failure": 0.0,
+    "pod_seconds": 14410.0
+   },
+   "planner": {
+    "cost": 386.80217335997435,
+    "slo_failure": 333.63074478854486,
+    "pod_seconds": 14615.0
+   },
+   "ppo_networks": {
+    "cost": 137.68535714285713,
+    "slo_failure": 0.0,
+    "pod_seconds": 38218.0
+   },
+   "static": {
+    "cost": 57.85714285714287,
+    "slo_failure": 0.0,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "67",
+   "peak": 636.7166666666667,
+   "networks": {
+    "cost": 4604.988891325001,
+    "slo_failure": 4423.894962753572,
+    "pod_seconds": 49674.5
+   },
+   "tuned_rule": {
+    "cost": 4636.595600664816,
+    "slo_failure": 4459.942029236244,
+    "pod_seconds": 49050.0
+   },
+   "planner": {
+    "cost": 4546.014013219932,
+    "slo_failure": 4360.178298934219,
+    "pod_seconds": 49535.0
+   },
+   "ppo_networks": {
+    "cost": 4680.197553594789,
+    "slo_failure": 4506.126482166217,
+    "pod_seconds": 48574.0
+   },
+   "static": {
+    "cost": 4836.274971529504,
+    "slo_failure": 4778.41782867236,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "67",
+   "peak": 411.5,
+   "networks": {
+    "cost": 4059.5254077164013,
+    "slo_failure": 3934.91183628783,
+    "pod_seconds": 33590.5
+   },
+   "tuned_rule": {
+    "cost": 4073.675619505314,
+    "slo_failure": 3943.829190933886,
+    "pod_seconds": 35090.0
+   },
+   "planner": {
+    "cost": 4057.5186907456286,
+    "slo_failure": 3913.107976459918,
+    "pod_seconds": 37215.0
+   },
+   "ppo_networks": {
+    "cost": 4129.14738255389,
+    "slo_failure": 3956.9420254110323,
+    "pod_seconds": 47986.5
+   },
+   "static": {
+    "cost": 4698.146187401568,
+    "slo_failure": 4640.2890445444245,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "68",
+   "peak": 432.8333333333333,
+   "networks": {
+    "cost": 4117.265133057586,
+    "slo_failure": 3984.6951330575866,
+    "pod_seconds": 35388.5
+   },
+   "tuned_rule": {
+    "cost": 4134.360955389344,
+    "slo_failure": 3991.000241103629,
+    "pod_seconds": 38300.0
+   },
+   "planner": {
+    "cost": 4109.772651102284,
+    "slo_failure": 3954.3762225308537,
+    "pod_seconds": 39675.0
+   },
+   "ppo_networks": {
+    "cost": 4179.839516631372,
+    "slo_failure": 4007.4820166313716,
+    "pod_seconds": 48020.0
+   },
+   "static": {
+    "cost": 4710.156685794847,
+    "slo_failure": 4652.299542937704,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "68",
+   "peak": 427.4,
+   "networks": {
+    "cost": 4139.356685398207,
+    "slo_failure": 4003.199185398208,
+    "pod_seconds": 36337.0
+   },
+   "tuned_rule": {
+    "cost": 4155.250445397714,
+    "slo_failure": 4011.8718739691426,
+    "pod_seconds": 38340.0
+   },
+   "planner": {
+    "cost": 4123.171513340963,
+    "slo_failure": 3966.8857990552465,
+    "pod_seconds": 39875.0
+   },
+   "ppo_networks": {
+    "cost": 4231.465236133464,
+    "slo_failure": 4059.3595218477494,
+    "pod_seconds": 47928.5
+   },
+   "static": {
+    "cost": 4715.444535255216,
+    "slo_failure": 4657.587392398073,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "68",
+   "peak": 474.56666666666666,
+   "networks": {
+    "cost": 4287.840509283157,
+    "slo_failure": 4128.8626521403,
+    "pod_seconds": 42470.5
+   },
+   "tuned_rule": {
+    "cost": 4309.026404036045,
+    "slo_failure": 4153.890689750331,
+    "pod_seconds": 41695.0
+   },
+   "planner": {
+    "cost": 4265.198438548199,
+    "slo_failure": 4094.6127242624875,
+    "pod_seconds": 44215.0
+   },
+   "ppo_networks": {
+    "cost": 4371.473365103212,
+    "slo_failure": 4199.033365103211,
+    "pod_seconds": 48037.5
+   },
+   "static": {
+    "cost": 4749.549619749969,
+    "slo_failure": 4691.692476892826,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "69",
+   "peak": 239.41666666666666,
+   "networks": {
+    "cost": 106.15355820832659,
+    "slo_failure": 39.19855820832656,
+    "pod_seconds": 18557.0
+   },
+   "tuned_rule": {
+    "cost": 124.8286442137744,
+    "slo_failure": 47.01792992806013,
+    "pod_seconds": 21465.0
+   },
+   "planner": {
+    "cost": 178.42526191928926,
+    "slo_failure": 110.37883334786083,
+    "pod_seconds": 18710.0
+   },
+   "ppo_networks": {
+    "cost": 217.91773703065428,
+    "slo_failure": 51.022379887797115,
+    "pod_seconds": 46506.0
+   },
+   "static": {
+    "cost": 3896.893580126879,
+    "slo_failure": 3839.036437269736,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "70",
+   "peak": 186.53333333333333,
+   "networks": {
+    "cost": 52.055714285714274,
+    "slo_failure": 0.0,
+    "pod_seconds": 14528.0
+   },
+   "tuned_rule": {
+    "cost": 57.12142857142856,
+    "slo_failure": 0.0,
+    "pod_seconds": 15665.0
+   },
+   "planner": {
+    "cost": 51.489285714286055,
+    "slo_failure": 0.0,
+    "pod_seconds": 14410.0
+   },
+   "ppo_networks": {
+    "cost": 150.55428571428575,
+    "slo_failure": 0.0,
+    "pod_seconds": 41969.0
+   },
+   "static": {
+    "cost": 57.85714285714287,
+    "slo_failure": 0.0,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "70",
+   "peak": 659.05,
+   "networks": {
+    "cost": 4709.976683716721,
+    "slo_failure": 4528.820612288149,
+    "pod_seconds": 50061.5
+   },
+   "tuned_rule": {
+    "cost": 4720.561753923819,
+    "slo_failure": 4541.172468209534,
+    "pod_seconds": 49970.0
+   },
+   "planner": {
+    "cost": 4688.403612213098,
+    "slo_failure": 4506.432183641669,
+    "pod_seconds": 49895.0
+   },
+   "ppo_networks": {
+    "cost": 4795.311999203723,
+    "slo_failure": 4619.821999203722,
+    "pod_seconds": 48979.0
+   },
+   "static": {
+    "cost": 4893.0146405275145,
+    "slo_failure": 4835.157497670371,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "70",
+   "peak": 671.9833333333333,
+   "networks": {
+    "cost": 4738.876189056688,
+    "slo_failure": 4558.164403342402,
+    "pod_seconds": 50148.5
+   },
+   "tuned_rule": {
+    "cost": 4741.037974342232,
+    "slo_failure": 4561.677260056517,
+    "pod_seconds": 49990.0
+   },
+   "planner": {
+    "cost": 4733.121788753799,
+    "slo_failure": 4552.35036018237,
+    "pod_seconds": 49895.0
+   },
+   "ppo_networks": {
+    "cost": 4822.312406262967,
+    "slo_failure": 4649.852049120109,
+    "pod_seconds": 48137.0
+   },
+   "static": {
+    "cost": 4881.148316632447,
+    "slo_failure": 4823.291173775303,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "71",
+   "peak": 368.65,
+   "networks": {
+    "cost": 2252.4022613589273,
+    "slo_failure": 2154.344047073213,
+    "pod_seconds": 26907.5
+   },
+   "tuned_rule": {
+    "cost": 2083.5195322599784,
+    "slo_failure": 1977.8588179742644,
+    "pod_seconds": 29025.0
+   },
+   "planner": {
+    "cost": 2614.282914001447,
+    "slo_failure": 2500.822199715734,
+    "pod_seconds": 29795.0
+   },
+   "ppo_networks": {
+    "cost": 2215.429234151254,
+    "slo_failure": 2043.1403055798255,
+    "pod_seconds": 47886.0
+   },
+   "static": {
+    "cost": 4608.273154782048,
+    "slo_failure": 4550.416011924904,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "71",
+   "peak": 770.4166666666666,
+   "networks": {
+    "cost": 4799.322132735664,
+    "slo_failure": 4618.751775592806,
+    "pod_seconds": 50177.5
+   },
+   "tuned_rule": {
+    "cost": 4806.609258387007,
+    "slo_failure": 4627.248544101292,
+    "pod_seconds": 49990.0
+   },
+   "planner": {
+    "cost": 4781.412139796286,
+    "slo_failure": 4600.429996939143,
+    "pod_seconds": 50010.0
+   },
+   "ppo_networks": {
+    "cost": 4893.537990463179,
+    "slo_failure": 4721.08906189175,
+    "pod_seconds": 48138.0
+   },
+   "static": {
+    "cost": 4949.557470748258,
+    "slo_failure": 4891.700327891116,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "71",
+   "peak": 612.6833333333333,
+   "networks": {
+    "cost": 4651.604479467413,
+    "slo_failure": 4470.091979467412,
+    "pod_seconds": 49980.0
+   },
+   "tuned_rule": {
+    "cost": 4665.193127215214,
+    "slo_failure": 4485.828841500929,
+    "pod_seconds": 49935.0
+   },
+   "planner": {
+    "cost": 4648.645578557138,
+    "slo_failure": 4464.584864271424,
+    "pod_seconds": 49745.0
+   },
+   "ppo_networks": {
+    "cost": 4730.019351131137,
+    "slo_failure": 4555.415422559709,
+    "pod_seconds": 48733.0
+   },
+   "static": {
+    "cost": 4891.426196556889,
+    "slo_failure": 4833.569053699746,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "72",
+   "peak": 698.1666666666666,
+   "networks": {
+    "cost": 4722.037247088461,
+    "slo_failure": 4541.100818517031,
+    "pod_seconds": 50122.5
+   },
+   "tuned_rule": {
+    "cost": 4724.031962511541,
+    "slo_failure": 4544.642676797255,
+    "pod_seconds": 49970.0
+   },
+   "planner": {
+    "cost": 4722.01673530047,
+    "slo_failure": 4539.148878157611,
+    "pod_seconds": 49950.0
+   },
+   "ppo_networks": {
+    "cost": 4811.103286339063,
+    "slo_failure": 4636.79114348192,
+    "pod_seconds": 48652.0
+   },
+   "static": {
+    "cost": 4908.624137329451,
+    "slo_failure": 4850.7669944723075,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "72",
+   "peak": 577.9166666666666,
+   "networks": {
+    "cost": 4580.0840248600125,
+    "slo_failure": 4398.809024860013,
+    "pod_seconds": 49749.0
+   },
+   "tuned_rule": {
+    "cost": 4610.879521869717,
+    "slo_failure": 4434.108093298289,
+    "pod_seconds": 48915.0
+   },
+   "planner": {
+    "cost": 4589.002872744835,
+    "slo_failure": 4407.106444173405,
+    "pod_seconds": 49930.0
+   },
+   "ppo_networks": {
+    "cost": 4666.535698131918,
+    "slo_failure": 4492.20819813192,
+    "pod_seconds": 48660.5
+   },
+   "static": {
+    "cost": 4840.6782828185615,
+    "slo_failure": 4782.821139961418,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "72",
+   "peak": 116.4,
+   "networks": {
+    "cost": 246.27858805293482,
+    "slo_failure": 191.46144519579192,
+    "pod_seconds": 14180.5
+   },
+   "tuned_rule": {
+    "cost": 66.51851829573936,
+    "slo_failure": 5.789946867167933,
+    "pod_seconds": 16185.0
+   },
+   "planner": {
+    "cost": 324.8344493635596,
+    "slo_failure": 273.2237350778448,
+    "pod_seconds": 13240.0
+   },
+   "ppo_networks": {
+    "cost": 129.48714285714286,
+    "slo_failure": 0.0,
+    "pod_seconds": 35838.5
+   },
+   "static": {
+    "cost": 57.85714285714287,
+    "slo_failure": 0.0,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "73",
+   "peak": 326.46666666666664,
+   "networks": {
+    "cost": 326.45063674393066,
+    "slo_failure": 233.61027960107353,
+    "pod_seconds": 25250.5
+   },
+   "tuned_rule": {
+    "cost": 268.68291858189156,
+    "slo_failure": 164.56506143903445,
+    "pod_seconds": 28425.0
+   },
+   "planner": {
+    "cost": 402.2243985209884,
+    "slo_failure": 310.31725566384347,
+    "pod_seconds": 24775.0
+   },
+   "ppo_networks": {
+    "cost": 424.52378875410534,
+    "slo_failure": 252.86664589696247,
+    "pod_seconds": 47822.5
+   },
+   "static": {
+    "cost": 4502.45239279961,
+    "slo_failure": 4444.595249942466,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "73",
+   "peak": 566.8333333333334,
+   "networks": {
+    "cost": 4602.999222594806,
+    "slo_failure": 4421.401008309091,
+    "pod_seconds": 49895.5
+   },
+   "tuned_rule": {
+    "cost": 4632.884894740568,
+    "slo_failure": 4453.874180454854,
+    "pod_seconds": 49640.0
+   },
+   "planner": {
+    "cost": 4578.032651603136,
+    "slo_failure": 4394.504080174564,
+    "pod_seconds": 49645.0
+   },
+   "ppo_networks": {
+    "cost": 4687.445156550596,
+    "slo_failure": 4513.122656550596,
+    "pod_seconds": 48660.5
+   },
+   "static": {
+    "cost": 4845.638793879081,
+    "slo_failure": 4787.781651021937,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "73",
+   "peak": 138.56666666666666,
+   "networks": {
+    "cost": 92.75595338300937,
+    "slo_failure": 40.73488195443794,
+    "pod_seconds": 14487.5
+   },
+   "tuned_rule": {
+    "cost": 51.4892857142857,
+    "slo_failure": 0.0,
+    "pod_seconds": 14410.0
+   },
+   "planner": {
+    "cost": 475.09908723314675,
+    "slo_failure": 422.24194437600187,
+    "pod_seconds": 14485.0
+   },
+   "ppo_networks": {
+    "cost": 137.80535714285716,
+    "slo_failure": 0.0,
+    "pod_seconds": 38305.5
+   },
+   "static": {
+    "cost": 57.85714285714287,
+    "slo_failure": 0.0,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "74",
+   "peak": 768.6166666666667,
+   "networks": {
+    "cost": 4841.4165948841255,
+    "slo_failure": 4661.219809169839,
+    "pod_seconds": 50176.5
+   },
+   "tuned_rule": {
+    "cost": 4933.3950451250585,
+    "slo_failure": 4754.184330839344,
+    "pod_seconds": 49990.0
+   },
+   "planner": {
+    "cost": 4816.353665535994,
+    "slo_failure": 4636.146522678854,
+    "pod_seconds": 49905.0
+   },
+   "ppo_networks": {
+    "cost": 4928.290100903098,
+    "slo_failure": 4757.100100903099,
+    "pod_seconds": 47785.5
+   },
+   "static": {
+    "cost": 4979.987707652426,
+    "slo_failure": 4922.130564795283,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "74",
+   "peak": 271.76666666666665,
+   "networks": {
+    "cost": 187.2810741090424,
+    "slo_failure": 110.03285982332811,
+    "pod_seconds": 21279.5
+   },
+   "tuned_rule": {
+    "cost": 153.21048747810326,
+    "slo_failure": 68.22120176381758,
+    "pod_seconds": 23300.0
+   },
+   "planner": {
+    "cost": 430.54476840134254,
+    "slo_failure": 352.88762554419884,
+    "pod_seconds": 21100.0
+   },
+   "ppo_networks": {
+    "cost": 376.1841501534057,
+    "slo_failure": 206.57736443912,
+    "pod_seconds": 47268.0
+   },
+   "static": {
+    "cost": 4203.242354485982,
+    "slo_failure": 4145.385211628839,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "74",
+   "peak": 317.35,
+   "networks": {
+    "cost": 282.63580092693735,
+    "slo_failure": 192.57651521265174,
+    "pod_seconds": 24465.5
+   },
+   "tuned_rule": {
+    "cost": 211.44926352415303,
+    "slo_failure": 103.699263524153,
+    "pod_seconds": 29120.0
+   },
+   "planner": {
+    "cost": 387.37824756903746,
+    "slo_failure": 296.0568189976078,
+    "pod_seconds": 24590.0
+   },
+   "ppo_networks": {
+    "cost": 579.7575870139516,
+    "slo_failure": 408.1604441568087,
+    "pod_seconds": 47805.0
+   },
+   "static": {
+    "cost": 4464.499508856724,
+    "slo_failure": 4406.642365999581,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "75",
+   "peak": 591.7,
+   "networks": {
+    "cost": 4576.88411493596,
+    "slo_failure": 4395.940900650246,
+    "pod_seconds": 49514.0
+   },
+   "tuned_rule": {
+    "cost": 4610.985905669462,
+    "slo_failure": 4434.803762812319,
+    "pod_seconds": 48715.0
+   },
+   "planner": {
+    "cost": 4568.826118204503,
+    "slo_failure": 4387.065403918791,
+    "pod_seconds": 49220.0
+   },
+   "ppo_networks": {
+    "cost": 4666.039513303772,
+    "slo_failure": 4491.084870446628,
+    "pod_seconds": 48816.5
+   },
+   "static": {
+    "cost": 4826.3066596051085,
+    "slo_failure": 4768.449516747965,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "75",
+   "peak": 500.2,
+   "networks": {
+    "cost": 4373.219816227058,
+    "slo_failure": 4204.326959084201,
+    "pod_seconds": 45466.5
+   },
+   "tuned_rule": {
+    "cost": 4401.586936838976,
+    "slo_failure": 4240.633365410404,
+    "pod_seconds": 43450.0
+   },
+   "planner": {
+    "cost": 4343.143238466413,
+    "slo_failure": 4161.750381323561,
+    "pod_seconds": 48130.0
+   },
+   "ppo_networks": {
+    "cost": 4456.4339011574075,
+    "slo_failure": 4283.045686871692,
+    "pod_seconds": 48299.5
+   },
+   "static": {
+    "cost": 4781.6539240523825,
+    "slo_failure": 4723.79678119524,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "75",
+   "peak": 590.8666666666667,
+   "networks": {
+    "cost": 4607.165500051591,
+    "slo_failure": 4425.527285765876,
+    "pod_seconds": 49871.0
+   },
+   "tuned_rule": {
+    "cost": 4636.930960793609,
+    "slo_failure": 4458.888103650752,
+    "pod_seconds": 49425.0
+   },
+   "planner": {
+    "cost": 4604.0057238909285,
+    "slo_failure": 4422.487866748075,
+    "pod_seconds": 49600.0
+   },
+   "ppo_networks": {
+    "cost": 4680.813596119626,
+    "slo_failure": 4506.5593104053405,
+    "pod_seconds": 48640.0
+   },
+   "static": {
+    "cost": 4838.240853482239,
+    "slo_failure": 4780.383710625097,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "76",
+   "peak": 638.3,
+   "networks": {
+    "cost": 4649.011045277065,
+    "slo_failure": 4467.685688134208,
+    "pod_seconds": 49936.0
+   },
+   "tuned_rule": {
+    "cost": 4662.9365464966495,
+    "slo_failure": 4483.86154649665,
+    "pod_seconds": 49770.0
+   },
+   "planner": {
+    "cost": 4636.586108792688,
+    "slo_failure": 4452.846823078403,
+    "pod_seconds": 49830.0
+   },
+   "ppo_networks": {
+    "cost": 4722.787547236625,
+    "slo_failure": 4550.097547236624,
+    "pod_seconds": 48188.0
+   },
+   "static": {
+    "cost": 4879.253782634822,
+    "slo_failure": 4821.3966397776785,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "76",
+   "peak": 528.7,
+   "networks": {
+    "cost": 4424.61650830304,
+    "slo_failure": 4251.402579731612,
+    "pod_seconds": 46815.0
+   },
+   "tuned_rule": {
+    "cost": 4459.575290240811,
+    "slo_failure": 4288.003861669383,
+    "pod_seconds": 46185.0
+   },
+   "planner": {
+    "cost": 4377.167289440537,
+    "slo_failure": 4194.156575154821,
+    "pod_seconds": 48380.0
+   },
+   "ppo_networks": {
+    "cost": 4505.683163238947,
+    "slo_failure": 4331.966377524661,
+    "pod_seconds": 48398.5
+   },
+   "static": {
+    "cost": 4799.237083260179,
+    "slo_failure": 4741.379940403036,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "76",
+   "peak": 505.95,
+   "networks": {
+    "cost": 4334.150989365329,
+    "slo_failure": 4166.6595607939,
+    "pod_seconds": 44816.5
+   },
+   "tuned_rule": {
+    "cost": 4362.205280847138,
+    "slo_failure": 4197.96242370428,
+    "pod_seconds": 43895.0
+   },
+   "planner": {
+    "cost": 4306.170777786833,
+    "slo_failure": 4129.78863492969,
+    "pod_seconds": 46160.0
+   },
+   "ppo_networks": {
+    "cost": 4392.367836844535,
+    "slo_failure": 4218.9914082731075,
+    "pod_seconds": 48292.0
+   },
+   "static": {
+    "cost": 4739.140834530024,
+    "slo_failure": 4681.283691672881,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "77",
+   "peak": 504.1666666666667,
+   "networks": {
+    "cost": 4368.236532062367,
+    "slo_failure": 4204.400460633795,
+    "pod_seconds": 44094.0
+   },
+   "tuned_rule": {
+    "cost": 4397.510548477134,
+    "slo_failure": 4231.778405619991,
+    "pod_seconds": 44550.0
+   },
+   "planner": {
+    "cost": 4327.538688463044,
+    "slo_failure": 4150.302974177331,
+    "pod_seconds": 46595.0
+   },
+   "ppo_networks": {
+    "cost": 4446.398519174223,
+    "slo_failure": 4273.331376317079,
+    "pod_seconds": 48193.5
+   },
+   "static": {
+    "cost": 4782.337885634628,
+    "slo_failure": 4724.480742777484,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "77",
+   "peak": 656.0166666666667,
+   "networks": {
+    "cost": 4654.233417609348,
+    "slo_failure": 4473.30556046649,
+    "pod_seconds": 50034.0
+   },
+   "tuned_rule": {
+    "cost": 4664.019210219201,
+    "slo_failure": 4484.862067362058,
+    "pod_seconds": 49765.0
+   },
+   "planner": {
+    "cost": 4627.181942334588,
+    "slo_failure": 4444.814085191729,
+    "pod_seconds": 49810.0
+   },
+   "ppo_networks": {
+    "cost": 4717.7143571575925,
+    "slo_failure": 4543.465785729021,
+    "pod_seconds": 48630.0
+   },
+   "static": {
+    "cost": 4875.348044193552,
+    "slo_failure": 4817.490901336408,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "77",
+   "peak": 137.66666666666666,
+   "networks": {
+    "cost": 94.7601849536035,
+    "slo_failure": 41.97625638217494,
+    "pod_seconds": 14604.5
+   },
+   "tuned_rule": {
+    "cost": 51.4892857142857,
+    "slo_failure": 0.0,
+    "pod_seconds": 14410.0
+   },
+   "planner": {
+    "cost": 403.84259254312025,
+    "slo_failure": 350.66759254311876,
+    "pod_seconds": 14490.0
+   },
+   "ppo_networks": {
+    "cost": 137.34857142857146,
+    "slo_failure": 0.0,
+    "pod_seconds": 38154.5
+   },
+   "static": {
+    "cost": 57.85714285714287,
+    "slo_failure": 0.0,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "78",
+   "peak": 443.3833333333333,
+   "networks": {
+    "cost": 4145.426725346975,
+    "slo_failure": 4003.6795824898313,
+    "pod_seconds": 37952.5
+   },
+   "tuned_rule": {
+    "cost": 4163.984430847091,
+    "slo_failure": 4021.1308594185193,
+    "pod_seconds": 38340.0
+   },
+   "planner": {
+    "cost": 4139.357508868762,
+    "slo_failure": 3981.1860802973342,
+    "pod_seconds": 40620.0
+   },
+   "ppo_networks": {
+    "cost": 4212.20448941643,
+    "slo_failure": 4039.6705608450015,
+    "pod_seconds": 48057.5
+   },
+   "static": {
+    "cost": 4713.332664535803,
+    "slo_failure": 4655.47552167866,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "78",
+   "peak": 488.53333333333336,
+   "networks": {
+    "cost": 4361.440619599302,
+    "slo_failure": 4194.214548170732,
+    "pod_seconds": 44937.5
+   },
+   "tuned_rule": {
+    "cost": 4389.098223168246,
+    "slo_failure": 4230.130366025388,
+    "pod_seconds": 42985.0
+   },
+   "planner": {
+    "cost": 4310.953296296112,
+    "slo_failure": 4130.617582010393,
+    "pod_seconds": 47575.0
+   },
+   "ppo_networks": {
+    "cost": 4423.654627530392,
+    "slo_failure": 4250.2985561018195,
+    "pod_seconds": 48297.5
+   },
+   "static": {
+    "cost": 4756.228320179093,
+    "slo_failure": 4698.37117732195,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "world_cup",
+   "unit": "78",
+   "peak": 719.5,
+   "networks": {
+    "cost": 4717.591685986886,
+    "slo_failure": 4536.5538288440275,
+    "pod_seconds": 50086.5
+   },
+   "tuned_rule": {
+    "cost": 4732.361967727287,
+    "slo_failure": 4552.54411058443,
+    "pod_seconds": 49950.0
+   },
+   "planner": {
+    "cost": 4700.556998949433,
+    "slo_failure": 4516.885570378006,
+    "pod_seconds": 49825.0
+   },
+   "ppo_networks": {
+    "cost": 4802.311650523907,
+    "slo_failure": 4627.987721952479,
+    "pod_seconds": 48652.5
+   },
+   "static": {
+    "cost": 4897.613910109798,
+    "slo_failure": 4839.756767252655,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "b32b92ed69b64773f9dafc7efece41da8ab507e4d099e59e9ae33b08c16451e2",
+   "peak": 228.31666666666666,
+   "networks": {
+    "cost": 169.07632290023227,
+    "slo_failure": 101.3173943288037,
+    "pod_seconds": 18482.5
+   },
+   "tuned_rule": {
+    "cost": 107.25056922633638,
+    "slo_failure": 31.732712083479235,
+    "pod_seconds": 20795.0
+   },
+   "planner": {
+    "cost": 287.38656001292486,
+    "slo_failure": 217.3008457272107,
+    "pod_seconds": 18700.0
+   },
+   "ppo_networks": {
+    "cost": 178.4345416479611,
+    "slo_failure": 20.1331130765325,
+    "pod_seconds": 44116.5
+   },
+   "static": {
+    "cost": 3115.529816364377,
+    "slo_failure": 3057.672673507234,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "e83f3fb03b6a3f1c0be14f92355ebbee058f152243cfeb5ae0972aee78ae030b",
+   "peak": 479.8333333333333,
+   "networks": {
+    "cost": 3557.31671202633,
+    "slo_failure": 3412.7559977406163,
+    "pod_seconds": 39203.0
+   },
+   "tuned_rule": {
+    "cost": 3539.553321318725,
+    "slo_failure": 3396.556892747297,
+    "pod_seconds": 39255.0
+   },
+   "planner": {
+    "cost": 3543.4296456608367,
+    "slo_failure": 3387.079645660839,
+    "pod_seconds": 41650.0
+   },
+   "ppo_networks": {
+    "cost": 3552.9267083717323,
+    "slo_failure": 3390.042422657447,
+    "pod_seconds": 45346.5
+   },
+   "static": {
+    "cost": 4016.3928110881006,
+    "slo_failure": 3958.535668230957,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "32de8bf424f389fec8f2f9eabe22733ff21198b554b9e433be1e5a7f3349af6f",
+   "peak": 175.15,
+   "networks": {
+    "cost": 93.56437733110228,
+    "slo_failure": 47.76080590253086,
+    "pod_seconds": 12692.0
+   },
+   "tuned_rule": {
+    "cost": 98.68132391744231,
+    "slo_failure": 49.620609631728044,
+    "pod_seconds": 13450.0
+   },
+   "planner": {
+    "cost": 93.30166304538717,
+    "slo_failure": 48.20880590253086,
+    "pod_seconds": 12535.0
+   },
+   "ppo_networks": {
+    "cost": 145.24786670596148,
+    "slo_failure": 16.689652420247167,
+    "pod_seconds": 35619.0
+   },
+   "static": {
+    "cost": 57.85714285714287,
+    "slo_failure": 0.0,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "cf75866563a6b526b32f68370b4b917a766bb24800ee86323e0cb43807eaf20c",
+   "peak": 643.2333333333333,
+   "networks": {
+    "cost": 3981.2859376294464,
+    "slo_failure": 3840.1195090580177,
+    "pod_seconds": 37729.0
+   },
+   "tuned_rule": {
+    "cost": 3969.4614220460844,
+    "slo_failure": 3820.2399934746563,
+    "pod_seconds": 39675.0
+   },
+   "planner": {
+    "cost": 3992.2045449059774,
+    "slo_failure": 3840.783116334551,
+    "pod_seconds": 39220.0
+   },
+   "ppo_networks": {
+    "cost": 4028.4301297344573,
+    "slo_failure": 3855.2954868773145,
+    "pod_seconds": 48183.0
+   },
+   "static": {
+    "cost": 4714.398295907119,
+    "slo_failure": 4656.541153049976,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "d7f922f5da68d0ad4106e659992efbd92213848e992797c6ee471cf7789d0661",
+   "peak": 123.26666666666667,
+   "networks": {
+    "cost": 59.31786918584568,
+    "slo_failure": 18.87786918584569,
+    "pod_seconds": 10976.0
+   },
+   "tuned_rule": {
+    "cost": 49.10025703517835,
+    "slo_failure": 3.0038284637497807,
+    "pod_seconds": 12375.0
+   },
+   "planner": {
+    "cost": 94.75290848898162,
+    "slo_failure": 56.756479917553,
+    "pod_seconds": 10415.0
+   },
+   "ppo_networks": {
+    "cost": 127.025,
+    "slo_failure": 0.0,
+    "pod_seconds": 35112.0
+   },
+   "static": {
+    "cost": 57.85714285714287,
+    "slo_failure": 0.0,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "f6100f28952f97412b5a1fe4bb4898f8435d9927217e7098e6ec499947dc77be",
+   "peak": 191.43333333333334,
+   "networks": {
+    "cost": 200.9603300541746,
+    "slo_failure": 151.77890148274605,
+    "pod_seconds": 13243.0
+   },
+   "tuned_rule": {
+    "cost": 178.18169069155718,
+    "slo_failure": 116.62097640584291,
+    "pod_seconds": 16215.0
+   },
+   "planner": {
+    "cost": 252.60775170455355,
+    "slo_failure": 206.32203741883873,
+    "pod_seconds": 12540.0
+   },
+   "ppo_networks": {
+    "cost": 158.98692393626166,
+    "slo_failure": 19.855138221975928,
+    "pod_seconds": 38507.5
+   },
+   "static": {
+    "cost": 57.85714285714287,
+    "slo_failure": 0.0,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "2cddb4673b88e0e512d4d6e50e2022b5957aa4b19b69a5877048565cee5c19cb",
+   "peak": 198.68333333333334,
+   "networks": {
+    "cost": 317.37095386185166,
+    "slo_failure": 271.9205967189945,
+    "pod_seconds": 12076.5
+   },
+   "tuned_rule": {
+    "cost": 341.48072503274665,
+    "slo_failure": 281.4985821756038,
+    "pod_seconds": 15465.0
+   },
+   "planner": {
+    "cost": 315.0435981408721,
+    "slo_failure": 275.3650267122997,
+    "pod_seconds": 10760.0
+   },
+   "ppo_networks": {
+    "cost": 216.58972224910138,
+    "slo_failure": 77.4665079633871,
+    "pod_seconds": 38258.0
+   },
+   "static": {
+    "cost": 139.8599063728977,
+    "slo_failure": 82.00276351575481,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "85141a840d25e0c313886219259332fadcd05bdebada371539328d486ac5229c",
+   "peak": 208.88333333333333,
+   "networks": {
+    "cost": 88.24167261042419,
+    "slo_failure": 47.51952975328133,
+    "pod_seconds": 11188.0
+   },
+   "tuned_rule": {
+    "cost": 109.67757725958603,
+    "slo_failure": 64.4347201167289,
+    "pod_seconds": 12325.0
+   },
+   "planner": {
+    "cost": 112.4852297598251,
+    "slo_failure": 71.7459440455395,
+    "pod_seconds": 11085.0
+   },
+   "ppo_networks": {
+    "cost": 142.91691679106398,
+    "slo_failure": 27.29191679106399,
+    "pod_seconds": 32014.5
+   },
+   "static": {
+    "cost": 561.8347428571429,
+    "slo_failure": 503.97760000000005,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "9ea69868ff7dcfe1db54fe2b438a20972b5ac03bc0603486d1ff56732acc4f53",
+   "peak": 753.45,
+   "networks": {
+    "cost": 4663.202183758191,
+    "slo_failure": 4482.215040901048,
+    "pod_seconds": 49831.5
+   },
+   "tuned_rule": {
+    "cost": 4692.566342522511,
+    "slo_failure": 4514.773485379654,
+    "pod_seconds": 49355.0
+   },
+   "planner": {
+    "cost": 4641.348135320481,
+    "slo_failure": 4459.123135320477,
+    "pod_seconds": 49840.0
+   },
+   "ppo_networks": {
+    "cost": 4744.469694950238,
+    "slo_failure": 4570.529337807382,
+    "pod_seconds": 48532.5
+   },
+   "static": {
+    "cost": 4881.727889435554,
+    "slo_failure": 4823.870746578411,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "406ac7e678af899ea3dcd5dc7566c61b92de1b5463e565eace94002af58997f2",
+   "peak": 433.75,
+   "networks": {
+    "cost": 4246.222827278003,
+    "slo_failure": 4097.67068442086,
+    "pod_seconds": 39972.0
+   },
+   "tuned_rule": {
+    "cost": 4257.201210192392,
+    "slo_failure": 4114.915495906677,
+    "pod_seconds": 38685.0
+   },
+   "planner": {
+    "cost": 4220.8319260011895,
+    "slo_failure": 4062.6497831440483,
+    "pod_seconds": 40630.0
+   },
+   "ppo_networks": {
+    "cost": 4331.647564202079,
+    "slo_failure": 4159.339349916365,
+    "pod_seconds": 47984.5
+   },
+   "static": {
+    "cost": 4728.135837157006,
+    "slo_failure": 4670.278694299863,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "f5e2163f5bd877b107fa51c91db1c433c6fda409f0be10e1d118d18df228fd83",
+   "peak": 609.9333333333333,
+   "networks": {
+    "cost": 4706.792309610313,
+    "slo_failure": 4525.839452467454,
+    "pod_seconds": 50132.0
+   },
+   "tuned_rule": {
+    "cost": 4719.973291568582,
+    "slo_failure": 4540.712577282868,
+    "pod_seconds": 49990.0
+   },
+   "planner": {
+    "cost": 4700.315369782046,
+    "slo_failure": 4517.711798353475,
+    "pod_seconds": 49750.0
+   },
+   "ppo_networks": {
+    "cost": 4790.295299743817,
+    "slo_failure": 4616.7020854581015,
+    "pod_seconds": 48457.0
+   },
+   "static": {
+    "cost": 4893.771879390777,
+    "slo_failure": 4835.914736533634,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "e1edb458a2a47d94ee5a3b0e6ea9ea0de3090c4cd493f380577c92f7d9a09d91",
+   "peak": 472.56666666666666,
+   "networks": {
+    "cost": 2413.5770206742486,
+    "slo_failure": 2307.254163531392,
+    "pod_seconds": 28558.0
+   },
+   "tuned_rule": {
+    "cost": 2334.807195944526,
+    "slo_failure": 2216.2321959445258,
+    "pod_seconds": 31570.0
+   },
+   "planner": {
+    "cost": 2414.671892310076,
+    "slo_failure": 2301.7290351672173,
+    "pod_seconds": 29475.0
+   },
+   "ppo_networks": {
+    "cost": 2235.80415544295,
+    "slo_failure": 2066.2502268715216,
+    "pod_seconds": 47161.5
+   },
+   "static": {
+    "cost": 3534.4813481001775,
+    "slo_failure": 3476.6242052430343,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "c29723ece36298e71c20d46e749cc38ffca2180f303700ea8adf7c6c1b66ce30",
+   "peak": 553.3833333333333,
+   "networks": {
+    "cost": 2243.04396232889,
+    "slo_failure": 2140.9878909003187,
+    "pod_seconds": 27192.5
+   },
+   "tuned_rule": {
+    "cost": 2051.973540484402,
+    "slo_failure": 1934.5663976272592,
+    "pod_seconds": 30900.0
+   },
+   "planner": {
+    "cost": 2170.0552845648363,
+    "slo_failure": 2069.033855993404,
+    "pod_seconds": 26585.0
+   },
+   "ppo_networks": {
+    "cost": 1951.4112782852892,
+    "slo_failure": 1781.672706856718,
+    "pod_seconds": 47195.0
+   },
+   "static": {
+    "cost": 3792.9608966990913,
+    "slo_failure": 3735.103753841948,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "3fe0dbc8e84ef890583812a28d386edd5b18e6761359b8c6fe60eb0b87eed60c",
+   "peak": 430.31666666666666,
+   "networks": {
+    "cost": 1266.966038573844,
+    "slo_failure": 1191.4660385738441,
+    "pod_seconds": 19789.0
+   },
+   "tuned_rule": {
+    "cost": 1258.269400414571,
+    "slo_failure": 1173.4122575574283,
+    "pod_seconds": 22010.0
+   },
+   "planner": {
+    "cost": 1242.988338587094,
+    "slo_failure": 1170.6954814442415,
+    "pod_seconds": 18800.0
+   },
+   "ppo_networks": {
+    "cost": 1028.0641800969483,
+    "slo_failure": 868.8223943826627,
+    "pod_seconds": 43946.5
+   },
+   "static": {
+    "cost": 2006.4279327586057,
+    "slo_failure": 1948.5707899014624,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "95dc325a4a22f2d6368e04c54265752aad1ef0207cd08ed2ffa698403f3c30b3",
+   "peak": 702.1333333333333,
+   "networks": {
+    "cost": 1284.995826724154,
+    "slo_failure": 1208.1422552955828,
+    "pod_seconds": 19716.5
+   },
+   "tuned_rule": {
+    "cost": 1320.161975262824,
+    "slo_failure": 1234.1226895485383,
+    "pod_seconds": 21935.0
+   },
+   "planner": {
+    "cost": 1291.2636682346567,
+    "slo_failure": 1214.649382520377,
+    "pod_seconds": 19730.0
+   },
+   "ppo_networks": {
+    "cost": 1150.8568890266627,
+    "slo_failure": 1004.3958175980908,
+    "pod_seconds": 40177.5
+   },
+   "static": {
+    "cost": 1272.3069424092337,
+    "slo_failure": 1214.449799552091,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "cec35dbbcdecfb2303f97753921a166515555e0b260211e578d2a8e3ed98da16",
+   "peak": 527.0833333333334,
+   "networks": {
+    "cost": 4439.720022668075,
+    "slo_failure": 4265.510379810932,
+    "pod_seconds": 47217.0
+   },
+   "tuned_rule": {
+    "cost": 4473.517511176939,
+    "slo_failure": 4310.406796891225,
+    "pod_seconds": 44775.0
+   },
+   "planner": {
+    "cost": 4425.127507375822,
+    "slo_failure": 4243.352507375823,
+    "pod_seconds": 48860.0
+   },
+   "ppo_networks": {
+    "cost": 4526.501034608673,
+    "slo_failure": 4352.969963180101,
+    "pod_seconds": 48371.0
+   },
+   "static": {
+    "cost": 4776.309648334647,
+    "slo_failure": 4718.452505477504,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "dbf66c754de1f753a88a7db720770679d9d10a89d4c73b8dea901bf8124bd25e",
+   "peak": 250.5,
+   "networks": {
+    "cost": 136.65585020347845,
+    "slo_failure": 62.85156448919273,
+    "pod_seconds": 20472.0
+   },
+   "tuned_rule": {
+    "cost": 164.03882016133306,
+    "slo_failure": 82.75667730419028,
+    "pod_seconds": 22500.0
+   },
+   "planner": {
+    "cost": 266.7097960164485,
+    "slo_failure": 190.07408173073256,
+    "pod_seconds": 20800.0
+   },
+   "ppo_networks": {
+    "cost": 272.42404523946914,
+    "slo_failure": 101.57618809661204,
+    "pod_seconds": 47626.0
+   },
+   "static": {
+    "cost": 4189.944804233873,
+    "slo_failure": 4132.08766137673,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "4d8b75c54cfb4fff3931541c66ee8a8c82ed352ee54b199bdf5a8efcde426f78",
+   "peak": 422.3333333333333,
+   "networks": {
+    "cost": 987.0834695578694,
+    "slo_failure": 918.2388267007266,
+    "pod_seconds": 18083.0
+   },
+   "tuned_rule": {
+    "cost": 902.3945226816687,
+    "slo_failure": 808.7766655388116,
+    "pod_seconds": 23980.0
+   },
+   "planner": {
+    "cost": 1147.9723219330538,
+    "slo_failure": 1081.2651790759141,
+    "pod_seconds": 17565.0
+   },
+   "ppo_networks": {
+    "cost": 800.9590982178792,
+    "slo_failure": 642.7898125035933,
+    "pod_seconds": 43596.5
+   },
+   "static": {
+    "cost": 1696.6447792533468,
+    "slo_failure": 1638.7876363962037,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "733c40282ad5e55fd7f9602a3f950cf9dd5522306812aa77c3b3c10651163b9c",
+   "peak": 254.95,
+   "networks": {
+    "cost": 147.8893902351001,
+    "slo_failure": 70.9197473779573,
+    "pod_seconds": 21324.0
+   },
+   "tuned_rule": {
+    "cost": 172.45938736827213,
+    "slo_failure": 91.17724451112932,
+    "pod_seconds": 22500.0
+   },
+   "planner": {
+    "cost": 292.43666913922203,
+    "slo_failure": 215.9366691392213,
+    "pod_seconds": 20895.0
+   },
+   "ppo_networks": {
+    "cost": 280.5369005872474,
+    "slo_failure": 109.52047201581881,
+    "pod_seconds": 47662.0
+   },
+   "static": {
+    "cost": 4225.010624195105,
+    "slo_failure": 4167.153481337963,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "50031a2279c645fb75e36cfe9442385519006131284469a00dd482f7d2f3309e",
+   "peak": 331.68333333333334,
+   "networks": {
+    "cost": 228.45526280636378,
+    "slo_failure": 136.91776280636378,
+    "pod_seconds": 25319.0
+   },
+   "tuned_rule": {
+    "cost": 238.1345422680347,
+    "slo_failure": 136.3631136966062,
+    "pod_seconds": 28055.0
+   },
+   "planner": {
+    "cost": 349.422418772256,
+    "slo_failure": 256.81884734368384,
+    "pod_seconds": 25180.0
+   },
+   "ppo_networks": {
+    "cost": 624.3767514203968,
+    "slo_failure": 452.6663942775396,
+    "pod_seconds": 47843.0
+   },
+   "static": {
+    "cost": 4541.338245443469,
+    "slo_failure": 4483.4811025863255,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "afed6a1ec39665d8f758095a58d6ff5a76c5d6db1716fd554d9652d1352f47de",
+   "peak": 391.81666666666666,
+   "networks": {
+    "cost": 260.8494707307806,
+    "slo_failure": 220.02232787363778,
+    "pod_seconds": 11093.5
+   },
+   "tuned_rule": {
+    "cost": 235.07388789639197,
+    "slo_failure": 190.72388789639194,
+    "pod_seconds": 11935.0
+   },
+   "planner": {
+    "cost": 286.1722412604811,
+    "slo_failure": 246.31866983190943,
+    "pod_seconds": 10795.0
+   },
+   "ppo_networks": {
+    "cost": 295.0596003907542,
+    "slo_failure": 186.5846003907542,
+    "pod_seconds": 30009.0
+   },
+   "static": {
+    "cost": 308.79069643972576,
+    "slo_failure": 250.9335535825829,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "486e10ac87f2c7495ab672094483c49e935e6f7e19b2b9b7157be7f9f949244c",
+   "peak": 386.03333333333336,
+   "networks": {
+    "cost": 727.738790430532,
+    "slo_failure": 679.4362904305319,
+    "pod_seconds": 13191.5
+   },
+   "tuned_rule": {
+    "cost": 686.9150074807909,
+    "slo_failure": 630.3078646236479,
+    "pod_seconds": 15150.0
+   },
+   "planner": {
+    "cost": 760.5197340503119,
+    "slo_failure": 707.5590197646052,
+    "pod_seconds": 14115.0
+   },
+   "ppo_networks": {
+    "cost": 723.7849586303514,
+    "slo_failure": 591.6763872017798,
+    "pod_seconds": 36660.0
+   },
+   "static": {
+    "cost": 942.3363530976916,
+    "slo_failure": 884.4792102405487,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "74e7d218d90eb1944d1913462a127d7823f8816759461575e365df236531d655",
+   "peak": 620.0,
+   "networks": {
+    "cost": 1733.111627671833,
+    "slo_failure": 1645.0112705289762,
+    "pod_seconds": 24106.0
+   },
+   "tuned_rule": {
+    "cost": 1739.7267417404987,
+    "slo_failure": 1643.437456026213,
+    "pod_seconds": 26170.0
+   },
+   "planner": {
+    "cost": 1765.0848901820023,
+    "slo_failure": 1678.2527473248604,
+    "pod_seconds": 23620.0
+   },
+   "ppo_networks": {
+    "cost": 1664.3139821581758,
+    "slo_failure": 1528.3057678724613,
+    "pod_seconds": 37666.5
+   },
+   "static": {
+    "cost": 1730.978336796893,
+    "slo_failure": 1673.12119393975,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "93ea1dc57bac27efdf4ed752c1fa07d9a185d1daf6c34a9af6c52d33b26e0452",
+   "peak": 328.81666666666666,
+   "networks": {
+    "cost": 214.84067825529536,
+    "slo_failure": 149.81389254100966,
+    "pod_seconds": 17801.5
+   },
+   "tuned_rule": {
+    "cost": 134.40966948604995,
+    "slo_failure": 55.53466948604995,
+    "pod_seconds": 21315.0
+   },
+   "planner": {
+    "cost": 312.67103405451195,
+    "slo_failure": 248.12817691165412,
+    "pod_seconds": 17575.0
+   },
+   "ppo_networks": {
+    "cost": 228.8735268698525,
+    "slo_failure": 81.22602686985252,
+    "pod_seconds": 40995.5
+   },
+   "static": {
+    "cost": 2257.220332169816,
+    "slo_failure": 2199.3631893126735,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "a53be73d1d1e9092c759e9f6794d154d9fd296ead319505b375b606c1996dfd7",
+   "peak": 276.25,
+   "networks": {
+    "cost": 149.27927327856452,
+    "slo_failure": 71.57748756427884,
+    "pod_seconds": 21525.5
+   },
+   "tuned_rule": {
+    "cost": 167.38111263734183,
+    "slo_failure": 83.9703983516276,
+    "pod_seconds": 23040.0
+   },
+   "planner": {
+    "cost": 207.78175582543477,
+    "slo_failure": 129.72461296829093,
+    "pod_seconds": 21415.0
+   },
+   "ppo_networks": {
+    "cost": 405.455973694641,
+    "slo_failure": 234.45954512321237,
+    "pod_seconds": 47641.0
+   },
+   "static": {
+    "cost": 4265.867921668912,
+    "slo_failure": 4208.010778811768,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "41924850e38a14f4fbedddc3c85453b7da8b4fa0b0332de9dc6b56dd5bb6f0e6",
+   "peak": 599.75,
+   "networks": {
+    "cost": 3711.824227166774,
+    "slo_failure": 3563.6942271667735,
+    "pod_seconds": 39427.5
+   },
+   "tuned_rule": {
+    "cost": 3706.057405893257,
+    "slo_failure": 3552.653834464685,
+    "pod_seconds": 40755.0
+   },
+   "planner": {
+    "cost": 3739.7380749865224,
+    "slo_failure": 3588.8809321293793,
+    "pod_seconds": 39615.0
+   },
+   "ppo_networks": {
+    "cost": 3516.3375782420458,
+    "slo_failure": 3344.2743639563314,
+    "pod_seconds": 47820.0
+   },
+   "static": {
+    "cost": 4328.580934753129,
+    "slo_failure": 4270.723791895986,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "05adaa46797bfe5f970486cea2a55eda78fd8c4fbf1021b9956cf2a34af24dd2",
+   "peak": 614.7833333333333,
+   "networks": {
+    "cost": 1577.3039228128514,
+    "slo_failure": 1488.472494241423,
+    "pod_seconds": 23921.5
+   },
+   "tuned_rule": {
+    "cost": 1589.484954342376,
+    "slo_failure": 1501.949240056662,
+    "pod_seconds": 23705.0
+   },
+   "planner": {
+    "cost": 1605.4345826507695,
+    "slo_failure": 1512.9917255079076,
+    "pod_seconds": 24365.0
+   },
+   "ppo_networks": {
+    "cost": 1634.2463003607293,
+    "slo_failure": 1476.3495146464434,
+    "pod_seconds": 43733.0
+   },
+   "static": {
+    "cost": 2526.141244810905,
+    "slo_failure": 2468.2841019537614,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "cf30c4d75d3701952bea405e6b1c3ea0a03ac768c1f802f3901ac0e950e9558b",
+   "peak": 757.9333333333333,
+   "networks": {
+    "cost": 479.45057793170525,
+    "slo_failure": 432.52629221741944,
+    "pod_seconds": 12751.0
+   },
+   "tuned_rule": {
+    "cost": 481.74324715066575,
+    "slo_failure": 432.32539000780855,
+    "pod_seconds": 13375.0
+   },
+   "planner": {
+    "cost": 476.18747343509114,
+    "slo_failure": 427.4803305779463,
+    "pod_seconds": 13120.0
+   },
+   "ppo_networks": {
+    "cost": 524.0576356053068,
+    "slo_failure": 392.3440641767355,
+    "pod_seconds": 36443.0
+   },
+   "static": {
+    "cost": 491.5864114214152,
+    "slo_failure": 433.72926856427233,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "9c97650eea2260c84647342326d4bf45d60f23a3bbe83723788df32b3e898650",
+   "peak": 470.1166666666667,
+   "networks": {
+    "cost": 4441.686817976295,
+    "slo_failure": 4280.151460833438,
+    "pod_seconds": 43979.0
+   },
+   "tuned_rule": {
+    "cost": 4463.531730605431,
+    "slo_failure": 4305.35315917686,
+    "pod_seconds": 43835.0
+   },
+   "planner": {
+    "cost": 4356.958689272899,
+    "slo_failure": 4170.822974987187,
+    "pod_seconds": 49815.0
+   },
+   "ppo_networks": {
+    "cost": 4501.606823702439,
+    "slo_failure": 4327.6561094167255,
+    "pod_seconds": 48488.5
+   },
+   "static": {
+    "cost": 4777.559989758873,
+    "slo_failure": 4719.70284690173,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "a8a8d382f36f930212477a02ab270703d732ade2db14fb229b938103f6477b9e",
+   "peak": 471.4166666666667,
+   "networks": {
+    "cost": 1407.7232997668957,
+    "slo_failure": 1334.2400854811815,
+    "pod_seconds": 19701.0
+   },
+   "tuned_rule": {
+    "cost": 1389.0872782299725,
+    "slo_failure": 1311.9479925156868,
+    "pod_seconds": 20605.0
+   },
+   "planner": {
+    "cost": 1455.2668650016528,
+    "slo_failure": 1381.0847221445142,
+    "pod_seconds": 19805.0
+   },
+   "ppo_networks": {
+    "cost": 1378.0398345715707,
+    "slo_failure": 1240.6216202858564,
+    "pod_seconds": 37992.0
+   },
+   "static": {
+    "cost": 1600.2335472271943,
+    "slo_failure": 1542.3764043700512,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "bb602ff70e5c3d9b63ef4bce27375bbce19460684e580d4e9fc4226e993fc7b4",
+   "peak": 242.1,
+   "networks": {
+    "cost": 99.68511497928503,
+    "slo_failure": 32.31761497928502,
+    "pod_seconds": 18676.0
+   },
+   "tuned_rule": {
+    "cost": 118.17856978139298,
+    "slo_failure": 40.08214120996441,
+    "pod_seconds": 21510.0
+   },
+   "planner": {
+    "cost": 143.92133416398508,
+    "slo_failure": 75.43204844969932,
+    "pod_seconds": 18855.0
+   },
+   "ppo_networks": {
+    "cost": 213.34189230832166,
+    "slo_failure": 47.60832087975025,
+    "pod_seconds": 46180.0
+   },
+   "static": {
+    "cost": 3921.5801288299645,
+    "slo_failure": 3863.722985972821,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "d3205e3295090b7ad05bbc317cd98af83bbee34c0376c81531ffb2a2d05f686e",
+   "peak": 463.03333333333336,
+   "networks": {
+    "cost": 2979.0086997567732,
+    "slo_failure": 2856.7436997567725,
+    "pod_seconds": 32662.0
+   },
+   "tuned_rule": {
+    "cost": 2928.983983216884,
+    "slo_failure": 2798.52326893117,
+    "pod_seconds": 34730.0
+   },
+   "planner": {
+    "cost": 3004.142158153745,
+    "slo_failure": 2876.120729582318,
+    "pod_seconds": 33445.0
+   },
+   "ppo_networks": {
+    "cost": 2927.672553901111,
+    "slo_failure": 2765.068268186825,
+    "pod_seconds": 45150.5
+   },
+   "static": {
+    "cost": 3561.407356662269,
+    "slo_failure": 3503.5502138051256,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "4dce06f9183c6df15b5cecfc560b6a39452b2040667d381dc1bab1befbf58e87",
+   "peak": 685.1166666666667,
+   "networks": {
+    "cost": 1264.2887542997116,
+    "slo_failure": 1184.6258971568545,
+    "pod_seconds": 21362.0
+   },
+   "tuned_rule": {
+    "cost": 1266.5825530804855,
+    "slo_failure": 1175.6146959376283,
+    "pod_seconds": 24015.0
+   },
+   "planner": {
+    "cost": 1293.995120849326,
+    "slo_failure": 1217.8129779921737,
+    "pod_seconds": 20400.0
+   },
+   "ppo_networks": {
+    "cost": 1209.490623251819,
+    "slo_failure": 1054.1784803946762,
+    "pod_seconds": 42908.5
+   },
+   "static": {
+    "cost": 1858.9460110295836,
+    "slo_failure": 1801.0888681724405,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "6b87886fc9c2819b85a17ed478c08ed62b3bb33150cadeeeae81d004d86e8609",
+   "peak": 121.11666666666666,
+   "networks": {
+    "cost": 72.89464301887482,
+    "slo_failure": 38.93535730458912,
+    "pod_seconds": 9391.0
+   },
+   "tuned_rule": {
+    "cost": 81.3204207119741,
+    "slo_failure": 44.370420711974106,
+    "pod_seconds": 10080.0
+   },
+   "planner": {
+    "cost": 71.04324962405994,
+    "slo_failure": 37.846821052631576,
+    "pod_seconds": 9225.0
+   },
+   "ppo_networks": {
+    "cost": 114.80392857142856,
+    "slo_failure": 0.0,
+    "pod_seconds": 31824.5
+   },
+   "static": {
+    "cost": 57.85714285714287,
+    "slo_failure": 0.0,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "2401976aa2d2c1b2f6ca349d06fa0dce7ff3f083b191a6e222f733e1c5f8f4be",
+   "peak": 631.3166666666667,
+   "networks": {
+    "cost": 4696.512390721179,
+    "slo_failure": 4515.31096214975,
+    "pod_seconds": 50073.5
+   },
+   "tuned_rule": {
+    "cost": 4720.429273488913,
+    "slo_failure": 4541.004273488913,
+    "pod_seconds": 49980.0
+   },
+   "planner": {
+    "cost": 4694.6713016818185,
+    "slo_failure": 4514.267730253248,
+    "pod_seconds": 49890.0
+   },
+   "ppo_networks": {
+    "cost": 4785.866758801856,
+    "slo_failure": 4610.363187373284,
+    "pod_seconds": 48987.0
+   },
+   "static": {
+    "cost": 4888.4194744532515,
+    "slo_failure": 4830.562331596108,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "c14d67290ad22dcfe011222696ece25a672be66177985a297146b13cbeaf1c10",
+   "peak": 187.36666666666667,
+   "networks": {
+    "cost": 52.15071428571427,
+    "slo_failure": 0.0,
+    "pod_seconds": 14549.0
+   },
+   "tuned_rule": {
+    "cost": 56.91428571428571,
+    "slo_failure": 0.0,
+    "pod_seconds": 15635.0
+   },
+   "planner": {
+    "cost": 51.489285714286055,
+    "slo_failure": 0.0,
+    "pod_seconds": 14410.0
+   },
+   "ppo_networks": {
+    "cost": 153.70499999999998,
+    "slo_failure": 0.0,
+    "pod_seconds": 42847.0
+   },
+   "static": {
+    "cost": 57.85714285714287,
+    "slo_failure": 0.0,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "b38708341dc7f03bb7b26e02b8237b3b0e8faea6254903d7141c8afe67729eb1",
+   "peak": 142.01666666666668,
+   "networks": {
+    "cost": 91.11023331479524,
+    "slo_failure": 52.60237617193809,
+    "pod_seconds": 10561.0
+   },
+   "tuned_rule": {
+    "cost": 87.82230769230769,
+    "slo_failure": 46.472307692307695,
+    "pod_seconds": 11270.0
+   },
+   "planner": {
+    "cost": 85.1880130268185,
+    "slo_failure": 47.86301302681992,
+    "pod_seconds": 10255.0
+   },
+   "ppo_networks": {
+    "cost": 128.6942857142857,
+    "slo_failure": 0.0,
+    "pod_seconds": 35686.5
+   },
+   "static": {
+    "cost": 57.85714285714287,
+    "slo_failure": 0.0,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "f35a42d3ef76a32d87732719fd51b9b5439cc586621e6f8aeef632c76433963a",
+   "peak": 131.33333333333334,
+   "networks": {
+    "cost": 76.18525199325873,
+    "slo_failure": 41.48453770754443,
+    "pod_seconds": 9586.0
+   },
+   "tuned_rule": {
+    "cost": 86.11989663182347,
+    "slo_failure": 48.61632520325203,
+    "pod_seconds": 10235.0
+   },
+   "planner": {
+    "cost": 77.99242857142791,
+    "slo_failure": 44.296,
+    "pod_seconds": 9365.0
+   },
+   "ppo_networks": {
+    "cost": 119.83985182672727,
+    "slo_failure": 7.150566112441555,
+    "pod_seconds": 31168.0
+   },
+   "static": {
+    "cost": 57.85714285714287,
+    "slo_failure": 0.0,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "8ce7ae9cf47e4048a66a37e33bae7e48b7d30544fcf26b0c57d7414e9bc77926",
+   "peak": 183.18333333333334,
+   "networks": {
+    "cost": 68.89758966929244,
+    "slo_failure": 25.826875383578162,
+    "pod_seconds": 11966.0
+   },
+   "tuned_rule": {
+    "cost": 69.3851619047619,
+    "slo_failure": 21.24944761904762,
+    "pod_seconds": 13135.0
+   },
+   "planner": {
+    "cost": 68.20391552795058,
+    "slo_failure": 25.60391552795031,
+    "pod_seconds": 11865.0
+   },
+   "ppo_networks": {
+    "cost": 135.53075416195693,
+    "slo_failure": 12.056825590528344,
+    "pod_seconds": 34197.5
+   },
+   "static": {
+    "cost": 57.85714285714287,
+    "slo_failure": 0.0,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "388ffa795da34c8218d0e217bf44ef1c1d8beca72ab8eae3f7bb81ede3912457",
+   "peak": 304.56666666666666,
+   "networks": {
+    "cost": 179.10790377358498,
+    "slo_failure": 110.1832609164422,
+    "pod_seconds": 18849.5
+   },
+   "tuned_rule": {
+    "cost": 171.00982902937392,
+    "slo_failure": 91.43482902937393,
+    "pod_seconds": 21560.0
+   },
+   "planner": {
+    "cost": 244.13537699969663,
+    "slo_failure": 176.88180557112577,
+    "pod_seconds": 18320.0
+   },
+   "ppo_networks": {
+    "cost": 356.971292490036,
+    "slo_failure": 189.1930782043217,
+    "pod_seconds": 46710.5
+   },
+   "static": {
+    "cost": 2483.0383358947306,
+    "slo_failure": 2425.181193037588,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "612a94f7b11babece9e68f3cd3f0072f8a2cfa2856559c111c1a5f49a9585ee5",
+   "peak": 695.1166666666667,
+   "networks": {
+    "cost": 3011.2168944360524,
+    "slo_failure": 2882.6672515789096,
+    "pod_seconds": 34554.0
+   },
+   "tuned_rule": {
+    "cost": 2994.8348927467346,
+    "slo_failure": 2857.37417846102,
+    "pod_seconds": 36760.0
+   },
+   "planner": {
+    "cost": 3049.893252944514,
+    "slo_failure": 2919.511110087374,
+    "pod_seconds": 34470.0
+   },
+   "ppo_networks": {
+    "cost": 2841.414150762272,
+    "slo_failure": 2672.1605793337003,
+    "pod_seconds": 47030.5
+   },
+   "static": {
+    "cost": 3924.382247115956,
+    "slo_failure": 3866.525104258813,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "1fa2b624b6cc16c77b6d32652a8e7e97ea68ac5b4a8eea1005cc50171cf79a48",
+   "peak": 685.6166666666667,
+   "networks": {
+    "cost": 4403.725587102218,
+    "slo_failure": 4241.570587102218,
+    "pod_seconds": 44380.0
+   },
+   "tuned_rule": {
+    "cost": 4435.8088864081055,
+    "slo_failure": 4282.776743550963,
+    "pod_seconds": 42485.0
+   },
+   "planner": {
+    "cost": 4388.421600280072,
+    "slo_failure": 4220.968028851499,
+    "pod_seconds": 44780.0
+   },
+   "ppo_networks": {
+    "cost": 4462.89342589039,
+    "slo_failure": 4289.23842589039,
+    "pod_seconds": 48419.0
+   },
+   "static": {
+    "cost": 4753.922620688174,
+    "slo_failure": 4696.065477831032,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "5f8e3e64c558bf3875feb463d38031aaa90727e78fbba7b3d625f9028d3f7b5a",
+   "peak": 214.35,
+   "networks": {
+    "cost": 113.43921690985636,
+    "slo_failure": 77.2452883384278,
+    "pod_seconds": 9928.5
+   },
+   "tuned_rule": {
+    "cost": 122.3394253505114,
+    "slo_failure": 83.07156820765427,
+    "pod_seconds": 10645.0
+   },
+   "planner": {
+    "cost": 119.37491280909077,
+    "slo_failure": 84.67491280909243,
+    "pod_seconds": 9590.0
+   },
+   "ppo_networks": {
+    "cost": 175.7339245873071,
+    "slo_failure": 49.284638873021365,
+    "pod_seconds": 35112.5
+   },
+   "static": {
+    "cost": 173.2406853448687,
+    "slo_failure": 115.3835424877258,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "2f5e4185ca1ece5c869dc335cb66452bed51fb191c0da3a0a3ae00eae6c2ccd7",
+   "peak": 480.93333333333334,
+   "networks": {
+    "cost": 948.3155167270645,
+    "slo_failure": 886.0533738699216,
+    "pod_seconds": 16893.0
+   },
+   "tuned_rule": {
+    "cost": 921.2397790643762,
+    "slo_failure": 857.0754933500904,
+    "pod_seconds": 17315.0
+   },
+   "planner": {
+    "cost": 1029.973857931111,
+    "slo_failure": 969.4345722168252,
+    "pod_seconds": 16265.0
+   },
+   "ppo_networks": {
+    "cost": 1014.8167024287771,
+    "slo_failure": 894.610988143063,
+    "pod_seconds": 33319.5
+   },
+   "static": {
+    "cost": 1171.4244644326495,
+    "slo_failure": 1113.5673215755066,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "237586c3fd7d351cfd9fd2c842e2e7e4f8af81613bca7bcb0162f25deed1c14a",
+   "peak": 798.7666666666667,
+   "networks": {
+    "cost": 4822.292103331873,
+    "slo_failure": 4642.151746189015,
+    "pod_seconds": 50191.5
+   },
+   "tuned_rule": {
+    "cost": 4889.629519928027,
+    "slo_failure": 4710.418805642313,
+    "pod_seconds": 49990.0
+   },
+   "planner": {
+    "cost": 4810.733378091011,
+    "slo_failure": 4631.2155209481525,
+    "pod_seconds": 50020.0
+   },
+   "ppo_networks": {
+    "cost": 4919.881473730131,
+    "slo_failure": 4747.452545158702,
+    "pod_seconds": 48138.0
+   },
+   "static": {
+    "cost": 4947.603023010173,
+    "slo_failure": 4889.74588015303,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "c8f57ad81915a281e022425a52383617f493f8aef541b67e366ea45171664fb2",
+   "peak": 427.1,
+   "networks": {
+    "cost": 478.894995482553,
+    "slo_failure": 422.6117811968387,
+    "pod_seconds": 14986.5
+   },
+   "tuned_rule": {
+    "cost": 443.4377313945606,
+    "slo_failure": 374.8734456802749,
+    "pod_seconds": 17840.0
+   },
+   "planner": {
+    "cost": 615.6315300227322,
+    "slo_failure": 562.252958594165,
+    "pod_seconds": 14190.0
+   },
+   "ppo_networks": {
+    "cost": 486.6861051923553,
+    "slo_failure": 328.405390906641,
+    "pod_seconds": 43812.5
+   },
+   "static": {
+    "cost": 830.5595477773784,
+    "slo_failure": 772.7024049202355,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "17b2569623dbf6cb0d75ca491a1555c1fc1cc2636ea79cd9cf811aff0500f888",
+   "peak": 795.1666666666666,
+   "networks": {
+    "cost": 2114.2615460679503,
+    "slo_failure": 2011.572974639379,
+    "pod_seconds": 26923.0
+   },
+   "tuned_rule": {
+    "cost": 2160.80749381527,
+    "slo_failure": 2048.0182081009843,
+    "pod_seconds": 29425.0
+   },
+   "planner": {
+    "cost": 2134.066795782057,
+    "slo_failure": 2029.2453672106274,
+    "pod_seconds": 27250.0
+   },
+   "ppo_networks": {
+    "cost": 1980.9416521340347,
+    "slo_failure": 1824.5880807054632,
+    "pod_seconds": 43166.5
+   },
+   "static": {
+    "cost": 2374.3020905114554,
+    "slo_failure": 2316.444947654312,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "5eb37a8498ef96083fed4768abf9cfd44925cc76a065df6a6767ed1e3030749d",
+   "peak": 361.26666666666665,
+   "networks": {
+    "cost": 681.9220763646053,
+    "slo_failure": 598.9885049360339,
+    "pod_seconds": 22583.0
+   },
+   "tuned_rule": {
+    "cost": 501.88582201321947,
+    "slo_failure": 398.84653629893376,
+    "pod_seconds": 27465.0
+   },
+   "planner": {
+    "cost": 784.8828707997842,
+    "slo_failure": 703.7578707997844,
+    "pod_seconds": 21980.0
+   },
+   "ppo_networks": {
+    "cost": 603.584070812379,
+    "slo_failure": 434.28514224095045,
+    "pod_seconds": 47123.0
+   },
+   "static": {
+    "cost": 4166.770840063218,
+    "slo_failure": 4108.913697206075,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "6fbcf4a9107a54c16e6b5fd22a21fd406d6469411ac9ce6e5a3fd30fcc34b60a",
+   "peak": 600.4,
+   "networks": {
+    "cost": 4274.850492696334,
+    "slo_failure": 4105.646206982048,
+    "pod_seconds": 45322.0
+   },
+   "tuned_rule": {
+    "cost": 4278.057050994273,
+    "slo_failure": 4104.814193851415,
+    "pod_seconds": 46135.0
+   },
+   "planner": {
+    "cost": 4170.605564806715,
+    "slo_failure": 3993.844850521,
+    "pod_seconds": 46770.0
+   },
+   "ppo_networks": {
+    "cost": 4115.344069898971,
+    "slo_failure": 3941.9890698989693,
+    "pod_seconds": 48237.0
+   },
+   "static": {
+    "cost": 4607.917351123129,
+    "slo_failure": 4550.060208265986,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "257f419e54e03b1ea7bd1c43a5ea3906b8ebdf7c05c3cb8cf075b7a2d82c0b4e",
+   "peak": 289.53333333333336,
+   "networks": {
+    "cost": 199.92368182010551,
+    "slo_failure": 150.0604675343912,
+    "pod_seconds": 13642.5
+   },
+   "tuned_rule": {
+    "cost": 69.06304151586947,
+    "slo_failure": 6.48447008729804,
+    "pod_seconds": 16640.0
+   },
+   "planner": {
+    "cost": 277.1180879455402,
+    "slo_failure": 228.36094508839548,
+    "pod_seconds": 13330.0
+   },
+   "ppo_networks": {
+    "cost": 203.3368337417763,
+    "slo_failure": 63.30897659891919,
+    "pod_seconds": 38890.0
+   },
+   "static": {
+    "cost": 1471.1008902553108,
+    "slo_failure": 1413.2437473981677,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "6352f922fb06f3757d254a9f245b68ade381a75157701ca0db2fab615f8357e1",
+   "peak": 635.55,
+   "networks": {
+    "cost": 4696.216584983615,
+    "slo_failure": 4515.065513555044,
+    "pod_seconds": 50068.5
+   },
+   "tuned_rule": {
+    "cost": 4701.881705772856,
+    "slo_failure": 4522.570991487142,
+    "pod_seconds": 49990.0
+   },
+   "planner": {
+    "cost": 4694.978384842391,
+    "slo_failure": 4514.971241985244,
+    "pod_seconds": 49975.0
+   },
+   "ppo_networks": {
+    "cost": 4783.170966269849,
+    "slo_failure": 4608.848823412705,
+    "pod_seconds": 48659.0
+   },
+   "static": {
+    "cost": 4900.85749027836,
+    "slo_failure": 4843.000347421217,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "dbd5307a52fa02f3b0ce8f1d6f576871b6fd0bed744964dccfae89ca35964f65",
+   "peak": 504.65,
+   "networks": {
+    "cost": 551.9640950356047,
+    "slo_failure": 500.8562378927474,
+    "pod_seconds": 13557.0
+   },
+   "tuned_rule": {
+    "cost": 566.5431886932402,
+    "slo_failure": 509.6896172646687,
+    "pod_seconds": 14855.0
+   },
+   "planner": {
+    "cost": 563.1970452558228,
+    "slo_failure": 512.8791881129728,
+    "pod_seconds": 13305.0
+   },
+   "ppo_networks": {
+    "cost": 528.2042525930068,
+    "slo_failure": 393.47568116443546,
+    "pod_seconds": 37223.5
+   },
+   "static": {
+    "cost": 713.6434201824375,
+    "slo_failure": 655.7862773252946,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "c5d14581e638ce427c16c1730d6c8fc1f8d369e59db099fb6b0f8a12a8147a3b",
+   "peak": 505.06666666666666,
+   "networks": {
+    "cost": 1525.5719061434638,
+    "slo_failure": 1449.4747632863207,
+    "pod_seconds": 20200.5
+   },
+   "tuned_rule": {
+    "cost": 1522.9613040305385,
+    "slo_failure": 1431.46487545911,
+    "pod_seconds": 23960.0
+   },
+   "planner": {
+    "cost": 1629.4062691530012,
+    "slo_failure": 1554.1669834387071,
+    "pod_seconds": 19940.0
+   },
+   "ppo_networks": {
+    "cost": 1473.1554053014277,
+    "slo_failure": 1311.7461195871422,
+    "pod_seconds": 44639.5
+   },
+   "static": {
+    "cost": 1949.3074774033394,
+    "slo_failure": 1891.4503345461962,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "9a82a11b02a4d904c7a815e1732eb001cd1b6e2203475feacf27c817050d2e7f",
+   "peak": 270.6166666666667,
+   "networks": {
+    "cost": 158.27992546113325,
+    "slo_failure": 79.13778260399047,
+    "pod_seconds": 22010.0
+   },
+   "tuned_rule": {
+    "cost": 184.31405837008333,
+    "slo_failure": 97.82120122722621,
+    "pod_seconds": 23805.0
+   },
+   "planner": {
+    "cost": 157.08463551354518,
+    "slo_failure": 79.09892122783107,
+    "pod_seconds": 21745.0
+   },
+   "ppo_networks": {
+    "cost": 510.0728434310322,
+    "slo_failure": 338.69534343103226,
+    "pod_seconds": 47754.0
+   },
+   "static": {
+    "cost": 4353.729755559375,
+    "slo_failure": 4295.872612702232,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "152b246a8e6bac5600f413a0fb48dde0dc02809dfd05dab68bcc46a9f6e44900",
+   "peak": 454.45,
+   "networks": {
+    "cost": 1440.8171897008701,
+    "slo_failure": 1369.3250468437273,
+    "pod_seconds": 19231.0
+   },
+   "tuned_rule": {
+    "cost": 1450.1827808799346,
+    "slo_failure": 1376.2720665942204,
+    "pod_seconds": 19855.0
+   },
+   "planner": {
+    "cost": 1457.2798256875553,
+    "slo_failure": 1381.479825687549,
+    "pod_seconds": 19810.0
+   },
+   "ppo_networks": {
+    "cost": 1488.2553163146792,
+    "slo_failure": 1350.8785306003936,
+    "pod_seconds": 38094.5
+   },
+   "static": {
+    "cost": 1735.4515207030206,
+    "slo_failure": 1677.5943778458777,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "72ff69c04fdca7747edcb79a7e2130ef9fcda3be1facc371614e678053b44415",
+   "peak": 261.53333333333336,
+   "networks": {
+    "cost": 148.2646874319673,
+    "slo_failure": 70.17575886053878,
+    "pod_seconds": 21702.5
+   },
+   "tuned_rule": {
+    "cost": 171.82021865082058,
+    "slo_failure": 90.53807579367778,
+    "pod_seconds": 22500.0
+   },
+   "planner": {
+    "cost": 291.439935214119,
+    "slo_failure": 213.6077923569749,
+    "pod_seconds": 21310.0
+   },
+   "ppo_networks": {
+    "cost": 394.65027945403654,
+    "slo_failure": 223.3595651683223,
+    "pod_seconds": 47715.0
+   },
+   "static": {
+    "cost": 4252.5384544117005,
+    "slo_failure": 4194.681311554557,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "7f614cec3b2d072536551276f9d1a705bec1adffb0e7926c288fbe92be9fb70a",
+   "peak": 670.2,
+   "networks": {
+    "cost": 4690.751798336213,
+    "slo_failure": 4509.620369764785,
+    "pod_seconds": 50077.0
+   },
+   "tuned_rule": {
+    "cost": 4706.332707233157,
+    "slo_failure": 4526.971992947442,
+    "pod_seconds": 49990.0
+   },
+   "planner": {
+    "cost": 4675.363824170754,
+    "slo_failure": 4493.999538456465,
+    "pod_seconds": 49340.0
+   },
+   "ppo_networks": {
+    "cost": 4776.703131644994,
+    "slo_failure": 4601.18241735928,
+    "pod_seconds": 48989.0
+   },
+   "static": {
+    "cost": 4883.003980674945,
+    "slo_failure": 4825.1468378178015,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "91b593e24ca71484ba60c4ffca6d0c05f11e8550d706a297f6e33dc97763a7ba",
+   "peak": 222.7,
+   "networks": {
+    "cost": 128.52163070333737,
+    "slo_failure": 81.42984498905166,
+    "pod_seconds": 12789.5
+   },
+   "tuned_rule": {
+    "cost": 92.46413975387907,
+    "slo_failure": 35.821282611021935,
+    "pod_seconds": 15055.0
+   },
+   "planner": {
+    "cost": 162.13801768707427,
+    "slo_failure": 118.18444625850341,
+    "pod_seconds": 12055.0
+   },
+   "ppo_networks": {
+    "cost": 134.90999394073418,
+    "slo_failure": 4.6724939407341886,
+    "pod_seconds": 36088.5
+   },
+   "static": {
+    "cost": 299.06168736753733,
+    "slo_failure": 241.20454451039447,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "e7cb0b576817feca5b5bcb411f5ff7fa7bb2f273434c29c0e3375af2a6c1af21",
+   "peak": 268.01666666666665,
+   "networks": {
+    "cost": 168.4379130117369,
+    "slo_failure": 101.47148444030832,
+    "pod_seconds": 18318.0
+   },
+   "tuned_rule": {
+    "cost": 152.22274505593316,
+    "slo_failure": 72.76917362736177,
+    "pod_seconds": 21505.0
+   },
+   "planner": {
+    "cost": 241.67397051727906,
+    "slo_failure": 173.81325623156533,
+    "pod_seconds": 18245.0
+   },
+   "ppo_networks": {
+    "cost": 258.7695500820716,
+    "slo_failure": 91.02169293921449,
+    "pod_seconds": 46737.0
+   },
+   "static": {
+    "cost": 2815.590011258565,
+    "slo_failure": 2757.732868401422,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "36a88e5d06cfcf5291c2caa772e089be5281f0a74dd8e37c49e6531bd58fd0b1",
+   "peak": 451.68333333333334,
+   "networks": {
+    "cost": 1934.8727116299901,
+    "slo_failure": 1830.123425915705,
+    "pod_seconds": 27185.0
+   },
+   "tuned_rule": {
+    "cost": 1694.12103696831,
+    "slo_failure": 1572.1960369683102,
+    "pod_seconds": 31290.0
+   },
+   "planner": {
+    "cost": 1944.2092188197769,
+    "slo_failure": 1840.5592188197757,
+    "pod_seconds": 26740.0
+   },
+   "ppo_networks": {
+    "cost": 1365.3936330759486,
+    "slo_failure": 1196.6611330759488,
+    "pod_seconds": 46833.5
+   },
+   "static": {
+    "cost": 3566.0700831236863,
+    "slo_failure": 3508.2129402665432,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "d18b75208ef7855cde5bfd1d3acc4a233f37f5d07c6d3ce0be330efb486c7cff",
+   "peak": 765.1166666666667,
+   "networks": {
+    "cost": 708.8298068207494,
+    "slo_failure": 641.4076639636066,
+    "pod_seconds": 18100.5
+   },
+   "tuned_rule": {
+    "cost": 745.357588919468,
+    "slo_failure": 661.3004460623251,
+    "pod_seconds": 22010.0
+   },
+   "planner": {
+    "cost": 728.5761334477621,
+    "slo_failure": 663.2118477334766,
+    "pod_seconds": 17595.0
+   },
+   "ppo_networks": {
+    "cost": 612.385987192606,
+    "slo_failure": 460.57705862117746,
+    "pod_seconds": 42013.0
+   },
+   "static": {
+    "cost": 1099.3047288020425,
+    "slo_failure": 1041.4475859448994,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "c71eec81e0aa634bf57923b065bd3220eacc7bfd9efb19c0e9cb6bce32784f08",
+   "peak": 233.05,
+   "networks": {
+    "cost": 155.88307663531816,
+    "slo_failure": 97.7298623496039,
+    "pod_seconds": 15942.0
+   },
+   "tuned_rule": {
+    "cost": 115.03050398521692,
+    "slo_failure": 37.01621827093121,
+    "pod_seconds": 20500.0
+   },
+   "planner": {
+    "cost": 183.66016952298907,
+    "slo_failure": 126.12088380870401,
+    "pod_seconds": 15740.0
+   },
+   "ppo_networks": {
+    "cost": 161.5845372893773,
+    "slo_failure": 9.169537289377288,
+    "pod_seconds": 42465.5
+   },
+   "static": {
+    "cost": 815.8447118536915,
+    "slo_failure": 757.9875689965486,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "32cc348880745d7c9dcc8bc4f1e72921a7a592f4494b40698c3c9873d69fc561",
+   "peak": 472.2,
+   "networks": {
+    "cost": 386.11607251130994,
+    "slo_failure": 341.5650010827385,
+    "pod_seconds": 12142.5
+   },
+   "tuned_rule": {
+    "cost": 393.313081396161,
+    "slo_failure": 347.96665282473236,
+    "pod_seconds": 12305.0
+   },
+   "planner": {
+    "cost": 391.8283388294565,
+    "slo_failure": 346.6069102580252,
+    "pod_seconds": 12270.0
+   },
+   "ppo_networks": {
+    "cost": 494.8231486965784,
+    "slo_failure": 352.8202915537212,
+    "pod_seconds": 39453.5
+   },
+   "static": {
+    "cost": 631.720241229479,
+    "slo_failure": 573.8630983723358,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "cfeddf182a9890eba53d77ffca42d713215ee2afd417eae81c10ed0ffd96448f",
+   "peak": 167.68333333333334,
+   "networks": {
+    "cost": 51.4892857142857,
+    "slo_failure": 0.0,
+    "pod_seconds": 14410.0
+   },
+   "tuned_rule": {
+    "cost": 51.4892857142857,
+    "slo_failure": 0.0,
+    "pod_seconds": 14410.0
+   },
+   "planner": {
+    "cost": 51.489285714286055,
+    "slo_failure": 0.0,
+    "pod_seconds": 14410.0
+   },
+   "ppo_networks": {
+    "cost": 146.78392857142862,
+    "slo_failure": 0.0,
+    "pod_seconds": 40805.5
+   },
+   "static": {
+    "cost": 57.85714285714287,
+    "slo_failure": 0.0,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "cb1c4fc88a4100aa642cde1e9a71e46a7f0d7401a4d4bd7671db4df72c325a26",
+   "peak": 510.06666666666666,
+   "networks": {
+    "cost": 3581.0492424280696,
+    "slo_failure": 3449.1085281423557,
+    "pod_seconds": 35846.5
+   },
+   "tuned_rule": {
+    "cost": 3599.428445385498,
+    "slo_failure": 3462.1605882426406,
+    "pod_seconds": 37350.0
+   },
+   "planner": {
+    "cost": 3554.685319712165,
+    "slo_failure": 3411.2710339978807,
+    "pod_seconds": 38175.0
+   },
+   "ppo_networks": {
+    "cost": 3687.1684474270864,
+    "slo_failure": 3514.340590284229,
+    "pod_seconds": 48144.0
+   },
+   "static": {
+    "cost": 4708.747391563706,
+    "slo_failure": 4650.8902487065625,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "03ca292c0123cc080231d77ddded569e08619807052213f60937b1be003b7782",
+   "peak": 479.21666666666664,
+   "networks": {
+    "cost": 335.4338617877372,
+    "slo_failure": 292.93850464487997,
+    "pod_seconds": 11558.5
+   },
+   "tuned_rule": {
+    "cost": 334.5954852550969,
+    "slo_failure": 290.8276281122397,
+    "pod_seconds": 11835.0
+   },
+   "planner": {
+    "cost": 336.2158982875659,
+    "slo_failure": 295.12304114470606,
+    "pod_seconds": 11170.0
+   },
+   "ppo_networks": {
+    "cost": 431.7750736328427,
+    "slo_failure": 293.90721648998544,
+    "pod_seconds": 38309.0
+   },
+   "static": {
+    "cost": 428.4934411274734,
+    "slo_failure": 370.6362982703305,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "b6c0f1a43acc2c07726ee12f3c4866c6bec543704f3ab13ee7772afaf2840ab4",
+   "peak": 398.76666666666665,
+   "networks": {
+    "cost": 927.2274889994736,
+    "slo_failure": 846.0192747137593,
+    "pod_seconds": 21825.5
+   },
+   "tuned_rule": {
+    "cost": 642.3168312751568,
+    "slo_failure": 542.3168312751569,
+    "pod_seconds": 26355.0
+   },
+   "planner": {
+    "cost": 932.424047143693,
+    "slo_failure": 855.2954757151253,
+    "pod_seconds": 20735.0
+   },
+   "ppo_networks": {
+    "cost": 696.3181754918114,
+    "slo_failure": 526.7206754918113,
+    "pod_seconds": 47229.0
+   },
+   "static": {
+    "cost": 3208.822748728029,
+    "slo_failure": 3150.965605870886,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "b5d80d079e94ae1a9fd1462766049e5bd03bfcd10310754981bd0776d998e4ec",
+   "peak": 627.7333333333333,
+   "networks": {
+    "cost": 3574.1329198051253,
+    "slo_failure": 3426.459348376554,
+    "pod_seconds": 38784.5
+   },
+   "tuned_rule": {
+    "cost": 3559.9812429134563,
+    "slo_failure": 3401.266957199171,
+    "pod_seconds": 41430.0
+   },
+   "planner": {
+    "cost": 3630.655714577011,
+    "slo_failure": 3479.87714314844,
+    "pod_seconds": 39110.0
+   },
+   "ppo_networks": {
+    "cost": 3326.644460247214,
+    "slo_failure": 3154.476960247214,
+    "pod_seconds": 47831.0
+   },
+   "static": {
+    "cost": 4362.287032666769,
+    "slo_failure": 4304.429889809626,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "548b3d53449e0aa83d9068706545f568fb8dc1f8c8d7fdf626b3db881d55993b",
+   "peak": 269.71666666666664,
+   "networks": {
+    "cost": 174.76791496293174,
+    "slo_failure": 136.9679149629317,
+    "pod_seconds": 10304.0
+   },
+   "tuned_rule": {
+    "cost": 173.7931659986201,
+    "slo_failure": 134.7217374271915,
+    "pod_seconds": 10590.0
+   },
+   "planner": {
+    "cost": 176.73849400982135,
+    "slo_failure": 141.14563686696332,
+    "pod_seconds": 9770.0
+   },
+   "ppo_networks": {
+    "cost": 210.45568033276845,
+    "slo_failure": 94.47996604705419,
+    "pod_seconds": 32080.5
+   },
+   "static": {
+    "cost": 203.43174256231953,
+    "slo_failure": 145.57459970517664,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "b79cc02c2158b4b24a91fb8122454d806dab5e9fa526210c87668f11e43cac0a",
+   "peak": 784.7166666666667,
+   "networks": {
+    "cost": 2066.3953213757977,
+    "slo_failure": 1968.045678518655,
+    "pod_seconds": 26150.5
+   },
+   "tuned_rule": {
+    "cost": 1960.3522269993657,
+    "slo_failure": 1847.6807984279374,
+    "pod_seconds": 29490.0
+   },
+   "planner": {
+    "cost": 2065.4174371840104,
+    "slo_failure": 1966.8781514697232,
+    "pod_seconds": 25995.0
+   },
+   "ppo_networks": {
+    "cost": 1911.3490141815196,
+    "slo_failure": 1757.6818713243767,
+    "pod_seconds": 42509.5
+   },
+   "static": {
+    "cost": 2456.4331309003837,
+    "slo_failure": 2398.5759880432406,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "f36e3c4be9854df7db2c9aa53507e590f0364c317df2e06cf12b405a2388634e",
+   "peak": 683.7,
+   "networks": {
+    "cost": 4733.236991166428,
+    "slo_failure": 4552.348419737857,
+    "pod_seconds": 50114.0
+   },
+   "tuned_rule": {
+    "cost": 4754.421292997375,
+    "slo_failure": 4575.014150140231,
+    "pod_seconds": 49975.0
+   },
+   "planner": {
+    "cost": 4722.710282020206,
+    "slo_failure": 4540.50313916306,
+    "pod_seconds": 49835.0
+   },
+   "ppo_networks": {
+    "cost": 4821.141648817788,
+    "slo_failure": 4647.452005960646,
+    "pod_seconds": 48484.0
+   },
+   "static": {
+    "cost": 4914.352440201881,
+    "slo_failure": 4856.495297344738,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "3bcb55fc7bc6374e84bb2001d73a5dd6ba75582f85f4dadc460db2f0ea96b53f",
+   "peak": 145.85,
+   "networks": {
+    "cost": 188.85064496731565,
+    "slo_failure": 141.6313592530299,
+    "pod_seconds": 12842.0
+   },
+   "tuned_rule": {
+    "cost": 217.54788002949374,
+    "slo_failure": 159.92645145806523,
+    "pod_seconds": 15210.0
+   },
+   "planner": {
+    "cost": 241.66911401076825,
+    "slo_failure": 197.4691140107687,
+    "pod_seconds": 12145.0
+   },
+   "ppo_networks": {
+    "cost": 175.9825775130676,
+    "slo_failure": 45.721506084496184,
+    "pod_seconds": 35967.0
+   },
+   "static": {
+    "cost": 57.85714285714287,
+    "slo_failure": 0.0,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "c56d7f1b44d4e07be877c3eee1877a4bf67ccb6c44976d651d9a6395e5d25b76",
+   "peak": 650.8333333333334,
+   "networks": {
+    "cost": 4339.272209406731,
+    "slo_failure": 4182.500423692445,
+    "pod_seconds": 42343.5
+   },
+   "tuned_rule": {
+    "cost": 4361.229835575217,
+    "slo_failure": 4203.186978432361,
+    "pod_seconds": 42845.0
+   },
+   "planner": {
+    "cost": 4317.532719100212,
+    "slo_failure": 4148.122004814498,
+    "pod_seconds": 44565.0
+   },
+   "ppo_networks": {
+    "cost": 4400.662144573774,
+    "slo_failure": 4227.43393028806,
+    "pod_seconds": 48257.5
+   },
+   "static": {
+    "cost": 4785.665192675294,
+    "slo_failure": 4727.808049818151,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "401ce8490a8e1b18c859dded23b457813b901dc506966ea3b4cbec2e764ca0b7",
+   "peak": 609.45,
+   "networks": {
+    "cost": 3865.434237559034,
+    "slo_failure": 3718.0428089876063,
+    "pod_seconds": 39381.0
+   },
+   "tuned_rule": {
+    "cost": 3820.278420006529,
+    "slo_failure": 3662.7284200065287,
+    "pod_seconds": 41860.0
+   },
+   "planner": {
+    "cost": 3861.5435980454154,
+    "slo_failure": 3710.190026616842,
+    "pod_seconds": 39530.0
+   },
+   "ppo_networks": {
+    "cost": 3846.735296234228,
+    "slo_failure": 3674.2470819485143,
+    "pod_seconds": 48047.5
+   },
+   "static": {
+    "cost": 4723.6622402467165,
+    "slo_failure": 4665.805097389573,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "88eb065cf3ac7f222d776f0ea8e9d3e2c08356edf0aeabca6288ded9d2ccd47c",
+   "peak": 128.05,
+   "networks": {
+    "cost": 82.0244237015875,
+    "slo_failure": 44.80370941587319,
+    "pod_seconds": 10237.0
+   },
+   "tuned_rule": {
+    "cost": 37.57884761904762,
+    "slo_failure": 0.018133333333333394,
+    "pod_seconds": 10370.0
+   },
+   "planner": {
+    "cost": 116.194482648107,
+    "slo_failure": 80.79448264810695,
+    "pod_seconds": 9835.0
+   },
+   "ppo_networks": {
+    "cost": 118.75464285714285,
+    "slo_failure": 0.0,
+    "pod_seconds": 32895.0
+   },
+   "static": {
+    "cost": 57.85714285714287,
+    "slo_failure": 0.0,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "ba0bab452179a65e3ee7165c000e3946156c38c989158c7ca2ac7852c4960f53",
+   "peak": 796.1666666666666,
+   "networks": {
+    "cost": 4691.830918310825,
+    "slo_failure": 4511.369132596539,
+    "pod_seconds": 49830.0
+   },
+   "tuned_rule": {
+    "cost": 4714.195217917337,
+    "slo_failure": 4535.030932203052,
+    "pod_seconds": 49655.0
+   },
+   "planner": {
+    "cost": 4668.175877676375,
+    "slo_failure": 4484.511591962085,
+    "pod_seconds": 49795.0
+   },
+   "ppo_networks": {
+    "cost": 4784.209089449892,
+    "slo_failure": 4609.831946592751,
+    "pod_seconds": 48659.0
+   },
+   "static": {
+    "cost": 4882.307966167933,
+    "slo_failure": 4824.45082331079,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "3d48cc7289c6fc58b7b1289a84e3d1983d1247cfeac5c172c2978219d8e6ceb8",
+   "peak": 232.55,
+   "networks": {
+    "cost": 114.43318077882532,
+    "slo_failure": 77.38532363596819,
+    "pod_seconds": 10134.0
+   },
+   "tuned_rule": {
+    "cost": 105.13035459886432,
+    "slo_failure": 64.0624974560072,
+    "pod_seconds": 11065.0
+   },
+   "planner": {
+    "cost": 121.45948180354668,
+    "slo_failure": 86.1380532321184,
+    "pod_seconds": 9750.0
+   },
+   "ppo_networks": {
+    "cost": 169.56972044571904,
+    "slo_failure": 49.394363302861905,
+    "pod_seconds": 33094.0
+   },
+   "static": {
+    "cost": 205.15278141081313,
+    "slo_failure": 147.29563855367027,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "e0824044a76c3589ee03ebce2a7b3992a65fbf6411d33f339af4aca36e837545",
+   "peak": 451.95,
+   "networks": {
+    "cost": 1272.073931117803,
+    "slo_failure": 1205.056073974946,
+    "pod_seconds": 18177.0
+   },
+   "tuned_rule": {
+    "cost": 1274.2238654973908,
+    "slo_failure": 1206.484579783105,
+    "pod_seconds": 18365.0
+   },
+   "planner": {
+    "cost": 1277.9796570318942,
+    "slo_failure": 1210.3010856033075,
+    "pod_seconds": 18040.0
+   },
+   "ppo_networks": {
+    "cost": 1371.952658950652,
+    "slo_failure": 1224.9490875220804,
+    "pod_seconds": 40863.5
+   },
+   "static": {
+    "cost": 1514.5392033524618,
+    "slo_failure": 1456.6820604953186,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "1648345b1e4cd7d284f9dc8def0ad52928071c007a98752bc877040d3f27cb46",
+   "peak": 279.95,
+   "networks": {
+    "cost": 118.8238841719417,
+    "slo_failure": 82.31388417194172,
+    "pod_seconds": 10024.0
+   },
+   "tuned_rule": {
+    "cost": 124.60732169789499,
+    "slo_failure": 85.1787502693236,
+    "pod_seconds": 10690.0
+   },
+   "planner": {
+    "cost": 139.1816384728156,
+    "slo_failure": 103.45663847281472,
+    "pod_seconds": 9835.0
+   },
+   "ppo_networks": {
+    "cost": 190.8753604401099,
+    "slo_failure": 73.4210747258242,
+    "pod_seconds": 32505.0
+   },
+   "static": {
+    "cost": 220.79713285933627,
+    "slo_failure": 162.93999000219344,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "04a32f556b6aa1a25b8c47e4166f35308dd44e0a95fc147382e5cbdbfba7b73e",
+   "peak": 619.3,
+   "networks": {
+    "cost": 4653.560298067636,
+    "slo_failure": 4472.5738694962065,
+    "pod_seconds": 50024.5
+   },
+   "tuned_rule": {
+    "cost": 4676.419510417859,
+    "slo_failure": 4496.633796132144,
+    "pod_seconds": 49955.0
+   },
+   "planner": {
+    "cost": 4672.180455096385,
+    "slo_failure": 4492.019740810674,
+    "pod_seconds": 50060.0
+   },
+   "ppo_networks": {
+    "cost": 4736.91722731825,
+    "slo_failure": 4562.582941603965,
+    "pod_seconds": 48661.0
+   },
+   "static": {
+    "cost": 4876.078514296206,
+    "slo_failure": 4818.221371439063,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "19749af8174e3c04037409cd2c39ee240aaa8c37ae3b71eb5c0d8e4b41fc9bd2",
+   "peak": 774.9166666666666,
+   "networks": {
+    "cost": 867.2461694985097,
+    "slo_failure": 807.6361694985098,
+    "pod_seconds": 16303.0
+   },
+   "tuned_rule": {
+    "cost": 882.9476447636831,
+    "slo_failure": 823.1619304779688,
+    "pod_seconds": 16320.0
+   },
+   "planner": {
+    "cost": 864.0311746762568,
+    "slo_failure": 806.4168889619855,
+    "pod_seconds": 15810.0
+   },
+   "ppo_networks": {
+    "cost": 964.3675970919754,
+    "slo_failure": 824.5722399491184,
+    "pod_seconds": 38781.5
+   },
+   "static": {
+    "cost": 924.6352940286953,
+    "slo_failure": 866.7781511715523,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "8cf68bca00c3e3d9f7e2d53b70b40c1ac7201c167f546e7341f16d8dff4f2733",
+   "peak": 675.5833333333334,
+   "networks": {
+    "cost": 2516.8852980395613,
+    "slo_failure": 2401.6760123252757,
+    "pod_seconds": 30468.0
+   },
+   "tuned_rule": {
+    "cost": 2458.3727785411384,
+    "slo_failure": 2330.1620642554244,
+    "pod_seconds": 33715.0
+   },
+   "planner": {
+    "cost": 2590.8599516177337,
+    "slo_failure": 2470.1206659034415,
+    "pod_seconds": 31455.0
+   },
+   "ppo_networks": {
+    "cost": 2356.597563582468,
+    "slo_failure": 2192.657563582468,
+    "pod_seconds": 45370.5
+   },
+   "static": {
+    "cost": 3016.4617853679424,
+    "slo_failure": 2958.6046425107993,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "4854f5ce6752119806964e7367f3b8bb682206c19e8f9738426e47fc2a6c96e3",
+   "peak": 148.08333333333334,
+   "networks": {
+    "cost": 78.73022416864181,
+    "slo_failure": 42.569152740070386,
+    "pod_seconds": 9979.5
+   },
+   "tuned_rule": {
+    "cost": 63.734570825253186,
+    "slo_failure": 25.634570825253174,
+    "pod_seconds": 10430.0
+   },
+   "planner": {
+    "cost": 70.82360952380925,
+    "slo_failure": 35.79146666666667,
+    "pod_seconds": 9725.0
+   },
+   "ppo_networks": {
+    "cost": 119.0986905321098,
+    "slo_failure": 8.71547624639552,
+    "pod_seconds": 30565.0
+   },
+   "static": {
+    "cost": 57.85714285714287,
+    "slo_failure": 0.0,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "d2202b900d57a674a19b14abd8689b1f55a5b8172f78081f174f3f264b77705c",
+   "peak": 271.18333333333334,
+   "networks": {
+    "cost": 87.76363811849905,
+    "slo_failure": 18.058995261356188,
+    "pod_seconds": 19304.5
+   },
+   "tuned_rule": {
+    "cost": 82.34081234214929,
+    "slo_failure": 1.833669485006447,
+    "pod_seconds": 22115.0
+   },
+   "planner": {
+    "cost": 194.77983342620095,
+    "slo_failure": 122.5191191404869,
+    "pod_seconds": 19610.0
+   },
+   "ppo_networks": {
+    "cost": 167.37460969492471,
+    "slo_failure": 5.1028239806389974,
+    "pod_seconds": 45220.5
+   },
+   "static": {
+    "cost": 3909.76562485022,
+    "slo_failure": 3851.9084819930767,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "09306e5bf95751fa80bd82df3b3cddef96963d15cc84e85a97d2402800874bc2",
+   "peak": 119.6,
+   "networks": {
+    "cost": 149.063498893571,
+    "slo_failure": 110.96099889357097,
+    "pod_seconds": 10286.5
+   },
+   "tuned_rule": {
+    "cost": 146.25502574955908,
+    "slo_failure": 96.97645432098766,
+    "pod_seconds": 12860.0
+   },
+   "planner": {
+    "cost": 152.3413699198993,
+    "slo_failure": 117.05922706275517,
+    "pod_seconds": 9655.0
+   },
+   "ppo_networks": {
+    "cost": 129.14172562394128,
+    "slo_failure": 5.414582766798418,
+    "pod_seconds": 34078.0
+   },
+   "static": {
+    "cost": 57.85714285714287,
+    "slo_failure": 0.0,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "62d8c1f97af00233c35eb289f7695e7bacaf0525e19624505e61d395b04f5dca",
+   "peak": 352.76666666666665,
+   "networks": {
+    "cost": 718.8030442123935,
+    "slo_failure": 656.0409013552506,
+    "pod_seconds": 17106.5
+   },
+   "tuned_rule": {
+    "cost": 560.7029021458541,
+    "slo_failure": 485.9921878601399,
+    "pod_seconds": 19995.0
+   },
+   "planner": {
+    "cost": 810.8438345445708,
+    "slo_failure": 749.8974059731416,
+    "pod_seconds": 16540.0
+   },
+   "ppo_networks": {
+    "cost": 645.9908064759376,
+    "slo_failure": 510.4047350473661,
+    "pod_seconds": 37647.0
+   },
+   "static": {
+    "cost": 1908.3005752288886,
+    "slo_failure": 1850.443432371746,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "104f438d72947b49216b97034e44c8f80e90b58c41c08afdad10f25a6eb1af7d",
+   "peak": 707.8833333333333,
+   "networks": {
+    "cost": 4837.252975971337,
+    "slo_failure": 4656.992261685622,
+    "pod_seconds": 50172.0
+   },
+   "tuned_rule": {
+    "cost": 4911.463377325435,
+    "slo_failure": 4732.302663039721,
+    "pod_seconds": 49990.0
+   },
+   "planner": {
+    "cost": 4792.19919141715,
+    "slo_failure": 4612.770619988598,
+    "pod_seconds": 50065.0
+   },
+   "ppo_networks": {
+    "cost": 4927.027056238224,
+    "slo_failure": 4755.852056238224,
+    "pod_seconds": 47785.5
+   },
+   "static": {
+    "cost": 4975.473227073232,
+    "slo_failure": 4917.616084216089,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "c36f718c7130444ea56a6b1d68584a7de62b99e51e6a468edb6eae6364b01eb4",
+   "peak": 451.6166666666667,
+   "networks": {
+    "cost": 3219.0559440550114,
+    "slo_failure": 3104.8516583407254,
+    "pod_seconds": 30545.0
+   },
+   "tuned_rule": {
+    "cost": 3232.3226325589185,
+    "slo_failure": 3110.115489701776,
+    "pod_seconds": 32650.0
+   },
+   "planner": {
+    "cost": 3282.615161876545,
+    "slo_failure": 3153.60087616226,
+    "pod_seconds": 33415.0
+   },
+   "ppo_networks": {
+    "cost": 3155.2139573368804,
+    "slo_failure": 2989.469671622595,
+    "pod_seconds": 46106.0
+   },
+   "static": {
+    "cost": 3797.514199163345,
+    "slo_failure": 3739.6570563062023,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "160c147e66405f3324c99c604c40e4f5b59f1992f616e512dbaf462b57ace8ea",
+   "peak": 185.35,
+   "networks": {
+    "cost": 125.44354311842596,
+    "slo_failure": 84.3878288327117,
+    "pod_seconds": 11245.0
+   },
+   "tuned_rule": {
+    "cost": 137.08190296408748,
+    "slo_failure": 88.05333153551605,
+    "pod_seconds": 13070.0
+   },
+   "planner": {
+    "cost": 182.85571823899429,
+    "slo_failure": 143.35571823899375,
+    "pod_seconds": 10850.0
+   },
+   "ppo_networks": {
+    "cost": 144.26253898003284,
+    "slo_failure": 15.18003898003287,
+    "pod_seconds": 35609.0
+   },
+   "static": {
+    "cost": 57.85714285714287,
+    "slo_failure": 0.0,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "be2e1519b87bff64e8e42fec6c0c2e370030ca8613a8b2ff88d1e20d76f4ef6a",
+   "peak": 380.3833333333333,
+   "networks": {
+    "cost": 1148.0500919875399,
+    "slo_failure": 1070.8465205589685,
+    "pod_seconds": 20791.0
+   },
+   "tuned_rule": {
+    "cost": 1022.6697867354832,
+    "slo_failure": 923.1340724497688,
+    "pod_seconds": 26120.0
+   },
+   "planner": {
+    "cost": 1199.6399413486026,
+    "slo_failure": 1121.4577984914602,
+    "pod_seconds": 20890.0
+   },
+   "ppo_networks": {
+    "cost": 879.3146819201845,
+    "slo_failure": 720.6121819201846,
+    "pod_seconds": 43981.0
+   },
+   "static": {
+    "cost": 2281.102167885295,
+    "slo_failure": 2223.245025028152,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "f9132a0f7a058855ee1efd466a2999a97bbd50f7afaaf93dd4a938c4336dd7b5",
+   "peak": 280.03333333333336,
+   "networks": {
+    "cost": 235.4074593872328,
+    "slo_failure": 187.04603081580427,
+    "pod_seconds": 13026.0
+   },
+   "tuned_rule": {
+    "cost": 226.3862360871545,
+    "slo_failure": 161.91480751572595,
+    "pod_seconds": 16750.0
+   },
+   "planner": {
+    "cost": 282.2430028108562,
+    "slo_failure": 237.08585995371192,
+    "pod_seconds": 12280.0
+   },
+   "ppo_networks": {
+    "cost": 210.69173337461743,
+    "slo_failure": 68.1038762317603,
+    "pod_seconds": 39303.0
+   },
+   "static": {
+    "cost": 632.817000630342,
+    "slo_failure": 574.9598577731991,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "0e871b6accbc0e6e39525ef3b6e327df83f4d1dd6067e0ef84ae2aa37c7ddc36",
+   "peak": 757.4333333333333,
+   "networks": {
+    "cost": 2668.654283994221,
+    "slo_failure": 2547.3467839942205,
+    "pod_seconds": 32791.5
+   },
+   "tuned_rule": {
+    "cost": 2686.0319738625476,
+    "slo_failure": 2564.7498310054048,
+    "pod_seconds": 32615.0
+   },
+   "planner": {
+    "cost": 2648.8434483529472,
+    "slo_failure": 2522.539876924362,
+    "pod_seconds": 33685.0
+   },
+   "ppo_networks": {
+    "cost": 2645.3103269325447,
+    "slo_failure": 2477.330684075402,
+    "pod_seconds": 46632.5
+   },
+   "static": {
+    "cost": 2903.4567522963303,
+    "slo_failure": 2845.5996094391876,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "a7f467e609c8799bd4d359e9ee3a8abd983afa7983fdeea30affde924ab0799b",
+   "peak": 444.6333333333333,
+   "networks": {
+    "cost": 4218.3808962835665,
+    "slo_failure": 4079.174110569281,
+    "pod_seconds": 37450.5
+   },
+   "tuned_rule": {
+    "cost": 4233.4351949546435,
+    "slo_failure": 4089.242337811787,
+    "pod_seconds": 38960.0
+   },
+   "planner": {
+    "cost": 4199.660278874086,
+    "slo_failure": 4044.110278874086,
+    "pod_seconds": 40145.0
+   },
+   "ppo_networks": {
+    "cost": 4305.919673421256,
+    "slo_failure": 4133.710744849828,
+    "pod_seconds": 47970.0
+   },
+   "static": {
+    "cost": 4737.180137119333,
+    "slo_failure": 4679.32299426219,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "2d7f840b4d027b08a8fe678692e281e3b17837a3f1765d8887f5ba29771df782",
+   "peak": 212.63333333333333,
+   "networks": {
+    "cost": 91.7819952598164,
+    "slo_failure": 48.90735240267354,
+    "pod_seconds": 11779.5
+   },
+   "tuned_rule": {
+    "cost": 107.88347030075187,
+    "slo_failure": 60.70847030075188,
+    "pod_seconds": 12915.0
+   },
+   "planner": {
+    "cost": 100.23244237669326,
+    "slo_failure": 57.30744237669331,
+    "pod_seconds": 11690.0
+   },
+   "ppo_networks": {
+    "cost": 138.2287311109083,
+    "slo_failure": 20.624088253765464,
+    "pod_seconds": 32594.0
+   },
+   "static": {
+    "cost": 507.7564473773907,
+    "slo_failure": 449.89930452024777,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "726f1cc77e64604de0f3e2529bf2c993254c28d8aaa20b95ce3f16f26f868d0a",
+   "peak": 652.75,
+   "networks": {
+    "cost": 4665.446423299794,
+    "slo_failure": 4484.298566156938,
+    "pod_seconds": 50016.5
+   },
+   "tuned_rule": {
+    "cost": 4679.646462251041,
+    "slo_failure": 4500.789319393898,
+    "pod_seconds": 49765.0
+   },
+   "planner": {
+    "cost": 4646.57693327144,
+    "slo_failure": 4462.580504700012,
+    "pod_seconds": 49790.0
+   },
+   "ppo_networks": {
+    "cost": 4739.278879811422,
+    "slo_failure": 4565.1485226685645,
+    "pod_seconds": 48588.5
+   },
+   "static": {
+    "cost": 4872.275588328216,
+    "slo_failure": 4814.418445471073,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "50abc4a66e6d066627868dd5f09060aaa280c01b95711dddff053262b62442eb",
+   "peak": 445.01666666666665,
+   "networks": {
+    "cost": 583.5165011251751,
+    "slo_failure": 533.2750725537466,
+    "pod_seconds": 13390.0
+   },
+   "tuned_rule": {
+    "cost": 592.7502844698538,
+    "slo_failure": 538.0288558984253,
+    "pod_seconds": 14440.0
+   },
+   "planner": {
+    "cost": 596.3006191675057,
+    "slo_failure": 547.8506191675103,
+    "pod_seconds": 12880.0
+   },
+   "ppo_networks": {
+    "cost": 589.2199387882569,
+    "slo_failure": 451.605295931114,
+    "pod_seconds": 38099.5
+   },
+   "static": {
+    "cost": 648.7384118498251,
+    "slo_failure": 590.8812689926823,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "0229f94de8e30e1c01fba44aed6d7a0f7e709097e88962045d618ba8857c71d4",
+   "peak": 346.48333333333335,
+   "networks": {
+    "cost": 1150.799202768313,
+    "slo_failure": 1094.5152741968845,
+    "pod_seconds": 15567.0
+   },
+   "tuned_rule": {
+    "cost": 1102.7186561661345,
+    "slo_failure": 1041.6257990232775,
+    "pod_seconds": 16805.0
+   },
+   "planner": {
+    "cost": 1123.2446609278284,
+    "slo_failure": 1066.9375180706863,
+    "pod_seconds": 15465.0
+   },
+   "ppo_networks": {
+    "cost": 1162.3448172959768,
+    "slo_failure": 1032.3269601531197,
+    "pod_seconds": 36107.5
+   },
+   "static": {
+    "cost": 1799.0173977778063,
+    "slo_failure": 1741.1602549206632,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "b0fb072a898cc6f6c514efcddd41208b9225acdacc349075705d7a55d39af877",
+   "peak": 714.5833333333334,
+   "networks": {
+    "cost": 392.4502497300173,
+    "slo_failure": 348.5027497300173,
+    "pod_seconds": 11924.5
+   },
+   "tuned_rule": {
+    "cost": 392.7449713304526,
+    "slo_failure": 346.23425704473823,
+    "pod_seconds": 12575.0
+   },
+   "planner": {
+    "cost": 387.6620298881814,
+    "slo_failure": 341.0370298881813,
+    "pod_seconds": 12635.0
+   },
+   "ppo_networks": {
+    "cost": 423.982681018899,
+    "slo_failure": 313.5569667331847,
+    "pod_seconds": 30540.5
+   },
+   "static": {
+    "cost": 434.01088261103735,
+    "slo_failure": 376.15373975389446,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "520799b468acf438a7c04e7c3cbedf938019510ab09bae62d81e485e038c7f40",
+   "peak": 544.2166666666667,
+   "networks": {
+    "cost": 4065.868617562917,
+    "slo_failure": 3928.290403277202,
+    "pod_seconds": 36942.0
+   },
+   "tuned_rule": {
+    "cost": 4099.181891849757,
+    "slo_failure": 3956.696177564043,
+    "pod_seconds": 38265.0
+   },
+   "planner": {
+    "cost": 4093.1523061303906,
+    "slo_failure": 3943.3273061303917,
+    "pod_seconds": 39270.0
+   },
+   "ppo_networks": {
+    "cost": 4153.672496823438,
+    "slo_failure": 3980.4889253948663,
+    "pod_seconds": 48210.0
+   },
+   "static": {
+    "cost": 4715.750399759693,
+    "slo_failure": 4657.89325690255,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "1b68e83edf116a10df78ea2210f6748d556ce9eb1774f9134c05c6b5769423ac",
+   "peak": 441.8,
+   "networks": {
+    "cost": 2946.915865986637,
+    "slo_failure": 2833.503365986637,
+    "pod_seconds": 30719.5
+   },
+   "tuned_rule": {
+    "cost": 2800.721263172553,
+    "slo_failure": 2671.399834601124,
+    "pod_seconds": 34705.0
+   },
+   "planner": {
+    "cost": 2984.857596958677,
+    "slo_failure": 2856.7004541015344,
+    "pod_seconds": 33385.0
+   },
+   "ppo_networks": {
+    "cost": 2858.246185629964,
+    "slo_failure": 2686.2347570585353,
+    "pod_seconds": 47910.5
+   },
+   "static": {
+    "cost": 4597.910597528617,
+    "slo_failure": 4540.053454671473,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "3c7cb48d605303330a0d1e60e7cc9fc3963bbe26e79e68671bc46f2984e9260a",
+   "peak": 253.11666666666667,
+   "networks": {
+    "cost": 195.37975110597552,
+    "slo_failure": 144.47117967740408,
+    "pod_seconds": 13854.0
+   },
+   "tuned_rule": {
+    "cost": 229.63994547984078,
+    "slo_failure": 168.68994547984082,
+    "pod_seconds": 16275.0
+   },
+   "planner": {
+    "cost": 255.18785172004783,
+    "slo_failure": 205.9878517200467,
+    "pod_seconds": 13370.0
+   },
+   "ppo_networks": {
+    "cost": 253.6658610321616,
+    "slo_failure": 104.73728960359013,
+    "pod_seconds": 41283.5
+   },
+   "static": {
+    "cost": 1371.839833339803,
+    "slo_failure": 1313.9826904826602,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "de0b4aa474328f01f9b85cda52f30f82394761d81bfbe3ec84b3ffddd1277fab",
+   "peak": 418.35,
+   "networks": {
+    "cost": 3969.184897455034,
+    "slo_failure": 3861.3273974550343,
+    "pod_seconds": 29676.5
+   },
+   "tuned_rule": {
+    "cost": 3979.775444212266,
+    "slo_failure": 3867.368301355123,
+    "pod_seconds": 31040.0
+   },
+   "planner": {
+    "cost": 3966.708386483669,
+    "slo_failure": 3854.5798150551004,
+    "pod_seconds": 30115.0
+   },
+   "ppo_networks": {
+    "cost": 4044.688300121458,
+    "slo_failure": 3872.4608001214574,
+    "pod_seconds": 47978.0
+   },
+   "static": {
+    "cost": 4674.968560785214,
+    "slo_failure": 4617.11141792807,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "8cfeaefb0ffaa5a433a0830d7f6eefb0b378725144988177f75aeee90d5ba9ef",
+   "peak": 300.6333333333333,
+   "networks": {
+    "cost": 172.5654783745557,
+    "slo_failure": 92.06440694598436,
+    "pod_seconds": 22310.0
+   },
+   "tuned_rule": {
+    "cost": 191.0939737791432,
+    "slo_failure": 99.11183092200031,
+    "pod_seconds": 25195.0
+   },
+   "planner": {
+    "cost": 170.4242334645592,
+    "slo_failure": 91.31351917884442,
+    "pod_seconds": 21990.0
+   },
+   "ppo_networks": {
+    "cost": 521.7565019382668,
+    "slo_failure": 350.8954305096953,
+    "pod_seconds": 47608.0
+   },
+   "static": {
+    "cost": 4379.527727412573,
+    "slo_failure": 4321.67058455543,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "bd80116a680283c92364a00dbcce89b92b8cb8543a39e2f958b339cb2f850f6b",
+   "peak": 163.71666666666667,
+   "networks": {
+    "cost": 151.44098411449497,
+    "slo_failure": 99.56669840020925,
+    "pod_seconds": 13913.0
+   },
+   "tuned_rule": {
+    "cost": 125.38252800843105,
+    "slo_failure": 67.12538515128821,
+    "pod_seconds": 15640.0
+   },
+   "planner": {
+    "cost": 245.483876028644,
+    "slo_failure": 196.6267331715006,
+    "pod_seconds": 13120.0
+   },
+   "ppo_networks": {
+    "cost": 137.1742857142857,
+    "slo_failure": 0.0,
+    "pod_seconds": 38080.5
+   },
+   "static": {
+    "cost": 57.85714285714287,
+    "slo_failure": 0.0,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "403c8e8f962c809c73c899c53eabdbd2bd6145abe2c44eb161a2acc504d96e5f",
+   "peak": 680.7333333333333,
+   "networks": {
+    "cost": 4719.829033243391,
+    "slo_failure": 4538.791176100533,
+    "pod_seconds": 50027.0
+   },
+   "tuned_rule": {
+    "cost": 4731.1817274888745,
+    "slo_failure": 4551.906727488875,
+    "pod_seconds": 49910.0
+   },
+   "planner": {
+    "cost": 4707.468879043954,
+    "slo_failure": 4524.951021901095,
+    "pod_seconds": 49950.0
+   },
+   "ppo_networks": {
+    "cost": 4809.979162507916,
+    "slo_failure": 4636.291662507917,
+    "pod_seconds": 48475.0
+   },
+   "static": {
+    "cost": 4904.579671100013,
+    "slo_failure": 4846.72252824287,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "a35b175f9ff4dcb7242f901630545b72fde352ce1ef0f36bd8cfc8472769a8de",
+   "peak": 381.65,
+   "networks": {
+    "cost": 540.956606005746,
+    "slo_failure": 495.34232029146034,
+    "pod_seconds": 12380.0
+   },
+   "tuned_rule": {
+    "cost": 535.0233523037062,
+    "slo_failure": 487.2019237322776,
+    "pod_seconds": 12900.0
+   },
+   "planner": {
+    "cost": 577.7004335831668,
+    "slo_failure": 532.3040050117415,
+    "pod_seconds": 12235.0
+   },
+   "ppo_networks": {
+    "cost": 582.3178699059556,
+    "slo_failure": 463.7546556202413,
+    "pod_seconds": 32815.5
+   },
+   "static": {
+    "cost": 676.3025888398221,
+    "slo_failure": 618.4454459826791,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "1428e31a828ba7bb104f599c91cd385a26707c9b9682ea14e0f31bf2a5a37762",
+   "peak": 313.6,
+   "networks": {
+    "cost": 181.11836735895835,
+    "slo_failure": 95.9344387875298,
+    "pod_seconds": 23452.5
+   },
+   "tuned_rule": {
+    "cost": 194.20910001472373,
+    "slo_failure": 94.98052858615235,
+    "pod_seconds": 27245.0
+   },
+   "planner": {
+    "cost": 204.26975042917024,
+    "slo_failure": 117.13403614345577,
+    "pod_seconds": 23705.0
+   },
+   "ppo_networks": {
+    "cost": 551.9158907311875,
+    "slo_failure": 380.2305335883304,
+    "pod_seconds": 47790.5
+   },
+   "static": {
+    "cost": 4447.9834675568545,
+    "slo_failure": 4390.1263246997105,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "4881cc95c54bb7902e691d9c1090211192147af3db510b07dccb6519c74ac49a",
+   "peak": 527.0,
+   "networks": {
+    "cost": 2305.542472922373,
+    "slo_failure": 2199.8149729223724,
+    "pod_seconds": 28773.5
+   },
+   "tuned_rule": {
+    "cost": 2288.4808568634326,
+    "slo_failure": 2180.19871400629,
+    "pod_seconds": 29360.0
+   },
+   "planner": {
+    "cost": 2285.050299844318,
+    "slo_failure": 2176.5681569871736,
+    "pod_seconds": 28975.0
+   },
+   "ppo_networks": {
+    "cost": 2277.6485435593195,
+    "slo_failure": 2134.666757845034,
+    "pod_seconds": 39718.5
+   },
+   "static": {
+    "cost": 2465.8433524271063,
+    "slo_failure": 2407.986209569963,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "20286f110cbdc8eb6c9d2cd08d0652764cb6a21d118206b5c338ebade1276118",
+   "peak": 630.8833333333333,
+   "networks": {
+    "cost": 4351.021757467175,
+    "slo_failure": 4188.93604318146,
+    "pod_seconds": 43795.0
+   },
+   "tuned_rule": {
+    "cost": 4376.973803324352,
+    "slo_failure": 4216.727374752923,
+    "pod_seconds": 43280.0
+   },
+   "planner": {
+    "cost": 4330.753964415174,
+    "slo_failure": 4157.786107272315,
+    "pod_seconds": 45645.0
+   },
+   "ppo_networks": {
+    "cost": 4419.463556382268,
+    "slo_failure": 4246.238913525125,
+    "pod_seconds": 48253.0
+   },
+   "static": {
+    "cost": 4763.304177173386,
+    "slo_failure": 4705.447034316242,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "e3e93efde1a3b507e142d0bd87952a8a1e41d7517f444bf5209b6c9fd3e030d3",
+   "peak": 583.5333333333333,
+   "networks": {
+    "cost": 4490.651579199799,
+    "slo_failure": 4311.4590791998,
+    "pod_seconds": 49098.0
+   },
+   "tuned_rule": {
+    "cost": 4511.334318389147,
+    "slo_failure": 4337.46646124629,
+    "pod_seconds": 48130.0
+   },
+   "planner": {
+    "cost": 4474.59125790169,
+    "slo_failure": 4292.984115044548,
+    "pod_seconds": 49415.0
+   },
+   "ppo_networks": {
+    "cost": 4579.643194914873,
+    "slo_failure": 4405.461052057731,
+    "pod_seconds": 48613.5
+   },
+   "static": {
+    "cost": 4817.8820097463595,
+    "slo_failure": 4760.024866889216,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "da207cb7ae7cb0aba221b4ef8a2f6ffbe7fedf2c6edb34c341ff6e3741ca0a7d",
+   "peak": 299.4166666666667,
+   "networks": {
+    "cost": 215.14830750598145,
+    "slo_failure": 149.24509322026717,
+    "pod_seconds": 18101.5
+   },
+   "tuned_rule": {
+    "cost": 215.37090551718418,
+    "slo_failure": 141.83519123146985,
+    "pod_seconds": 19995.0
+   },
+   "planner": {
+    "cost": 246.11989557609184,
+    "slo_failure": 180.08775271894984,
+    "pod_seconds": 18020.0
+   },
+   "ppo_networks": {
+    "cost": 346.0604256543484,
+    "slo_failure": 179.0247113686341,
+    "pod_seconds": 46518.0
+   },
+   "static": {
+    "cost": 2204.1126245464457,
+    "slo_failure": 2146.2554816893025,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "b0cc2f4cf34368a290fd66fcd618c680fbbbfd1933e93d0144f3cd4a78768c18",
+   "peak": 777.3333333333334,
+   "networks": {
+    "cost": 846.7786318215007,
+    "slo_failure": 784.5297032500723,
+    "pod_seconds": 16984.5
+   },
+   "tuned_rule": {
+    "cost": 850.0090983879884,
+    "slo_failure": 785.3983841022741,
+    "pod_seconds": 17615.0
+   },
+   "planner": {
+    "cost": 885.7373258978159,
+    "slo_failure": 822.2980401835379,
+    "pod_seconds": 17245.0
+   },
+   "ppo_networks": {
+    "cost": 944.624660319679,
+    "slo_failure": 807.5728746053935,
+    "pod_seconds": 38003.5
+   },
+   "static": {
+    "cost": 1360.5947244834342,
+    "slo_failure": 1302.7375816262916,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "0732063a5ac204cd8eec2b4f43f0566f105c727275ddd0e366152e2337cf8d2c",
+   "peak": 223.46666666666667,
+   "networks": {
+    "cost": 138.12982501877332,
+    "slo_failure": 73.68411073305909,
+    "pod_seconds": 17566.0
+   },
+   "tuned_rule": {
+    "cost": 92.08255715386343,
+    "slo_failure": 7.628985725291989,
+    "pod_seconds": 22415.0
+   },
+   "planner": {
+    "cost": 132.77176650724311,
+    "slo_failure": 68.98248079295723,
+    "pod_seconds": 17280.0
+   },
+   "ppo_networks": {
+    "cost": 168.60827017402957,
+    "slo_failure": 6.592555888315303,
+    "pod_seconds": 45142.5
+   },
+   "static": {
+    "cost": 1985.2161237922187,
+    "slo_failure": 1927.3589809350756,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "4eb4b7e12e19e10694fec82c62f6abbebfe8f174a387435e2791d5921eb32a13",
+   "peak": 562.5166666666667,
+   "networks": {
+    "cost": 4507.215129693091,
+    "slo_failure": 4327.781558264518,
+    "pod_seconds": 48997.5
+   },
+   "tuned_rule": {
+    "cost": 4550.300361478692,
+    "slo_failure": 4379.132504335836,
+    "pod_seconds": 47430.0
+   },
+   "planner": {
+    "cost": 4464.8741307357495,
+    "slo_failure": 4280.388416450033,
+    "pod_seconds": 49395.0
+   },
+   "ppo_networks": {
+    "cost": 4595.905946384743,
+    "slo_failure": 4421.991660670458,
+    "pod_seconds": 48493.0
+   },
+   "static": {
+    "cost": 4836.8778362526855,
+    "slo_failure": 4779.020693395542,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "4dc7c413dd70170f1c115affff129a6e97baa9a0ea24e210a1dfa730bc460e14",
+   "peak": 404.28333333333336,
+   "networks": {
+    "cost": 2906.0954047698556,
+    "slo_failure": 2804.547904769856,
+    "pod_seconds": 27646.5
+   },
+   "tuned_rule": {
+    "cost": 2787.655033120156,
+    "slo_failure": 2668.9621759772995,
+    "pod_seconds": 31890.0
+   },
+   "planner": {
+    "cost": 3068.475170606123,
+    "slo_failure": 2957.414456320408,
+    "pod_seconds": 29340.0
+   },
+   "ppo_networks": {
+    "cost": 2840.880559129634,
+    "slo_failure": 2668.7523448439197,
+    "pod_seconds": 47935.5
+   },
+   "static": {
+    "cost": 4610.1311136241475,
+    "slo_failure": 4552.273970767003,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "dd6c78b2f09a767737624e05fc6bc12fb1eb97b9e67288e3fbe5ff04d870a24e",
+   "peak": 273.45,
+   "networks": {
+    "cost": 120.44439047064236,
+    "slo_failure": 78.07831904207092,
+    "pod_seconds": 11589.5
+   },
+   "tuned_rule": {
+    "cost": 106.32245693303587,
+    "slo_failure": 59.476028361607305,
+    "pod_seconds": 12725.0
+   },
+   "planner": {
+    "cost": 189.4303898063729,
+    "slo_failure": 146.0518183778002,
+    "pod_seconds": 11740.0
+   },
+   "ppo_networks": {
+    "cost": 234.19065492505064,
+    "slo_failure": 94.29279778219347,
+    "pod_seconds": 38799.0
+   },
+   "static": {
+    "cost": 593.4084884098462,
+    "slo_failure": 535.5513455527032,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "d88a27df3d4c5813aed3679840123897591444d276e112e304f3c32fa91c74f1",
+   "peak": 138.55,
+   "networks": {
+    "cost": 51.4892857142857,
+    "slo_failure": 0.0,
+    "pod_seconds": 14410.0
+   },
+   "tuned_rule": {
+    "cost": 51.4892857142857,
+    "slo_failure": 0.0,
+    "pod_seconds": 14410.0
+   },
+   "planner": {
+    "cost": 177.2877592954046,
+    "slo_failure": 124.82704500969115,
+    "pod_seconds": 14570.0
+   },
+   "ppo_networks": {
+    "cost": 139.7160714285714,
+    "slo_failure": 0.0,
+    "pod_seconds": 38823.0
+   },
+   "static": {
+    "cost": 57.85714285714287,
+    "slo_failure": 0.0,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "0b353e41b1b66a3845ab53edb5c308c2f3dd9e3193ecc0fa239693a14a95773f",
+   "peak": 274.51666666666665,
+   "networks": {
+    "cost": 322.42522886711356,
+    "slo_failure": 255.221300295685,
+    "pod_seconds": 18160.5
+   },
+   "tuned_rule": {
+    "cost": 155.20030971028848,
+    "slo_failure": 66.7038811388599,
+    "pod_seconds": 23225.0
+   },
+   "planner": {
+    "cost": 347.1722126347327,
+    "slo_failure": 283.082926920447,
+    "pod_seconds": 17350.0
+   },
+   "ppo_networks": {
+    "cost": 178.33839052304293,
+    "slo_failure": 18.403747665900077,
+    "pod_seconds": 44529.0
+   },
+   "static": {
+    "cost": 2204.86441989601,
+    "slo_failure": 2147.007277038867,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "fc66df937e5f6021f6bdeed9aa0d20ffdbd55305ff578b01da61863f94ec4760",
+   "peak": 350.8666666666667,
+   "networks": {
+    "cost": 1174.889652705277,
+    "slo_failure": 1098.860009848134,
+    "pod_seconds": 19339.5
+   },
+   "tuned_rule": {
+    "cost": 1196.9006087060234,
+    "slo_failure": 1102.7006087060233,
+    "pod_seconds": 23520.0
+   },
+   "planner": {
+    "cost": 1257.05186313475,
+    "slo_failure": 1185.85186313475,
+    "pod_seconds": 18060.0
+   },
+   "ppo_networks": {
+    "cost": 709.9500059390615,
+    "slo_failure": 558.0960773676329,
+    "pod_seconds": 41729.5
+   },
+   "static": {
+    "cost": 1271.305406986978,
+    "slo_failure": 1213.448264129835,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "319392cb5e324e116d0206c68ca5950f3d7ae6694bc989fdd41428799c056c60",
+   "peak": 750.9,
+   "networks": {
+    "cost": 829.1175654739822,
+    "slo_failure": 770.7436369025536,
+    "pod_seconds": 15871.5
+   },
+   "tuned_rule": {
+    "cost": 805.9132364119774,
+    "slo_failure": 743.509664983406,
+    "pod_seconds": 16885.0
+   },
+   "planner": {
+    "cost": 884.3338476478068,
+    "slo_failure": 825.1124190763854,
+    "pod_seconds": 15980.0
+   },
+   "ppo_networks": {
+    "cost": 847.1823598589741,
+    "slo_failure": 715.0520027161172,
+    "pod_seconds": 36604.5
+   },
+   "static": {
+    "cost": 950.58074004587,
+    "slo_failure": 892.7235971887267,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "db75f8e8058cee143ac576237f101618b3d6e3c7f1064c46e0f72b529770375d",
+   "peak": 613.9166666666666,
+   "networks": {
+    "cost": 4640.437063399853,
+    "slo_failure": 4459.316706256997,
+    "pod_seconds": 49918.5
+   },
+   "tuned_rule": {
+    "cost": 4662.383702324954,
+    "slo_failure": 4483.662273753525,
+    "pod_seconds": 49685.0
+   },
+   "planner": {
+    "cost": 4634.240465588443,
+    "slo_failure": 4453.119037017017,
+    "pod_seconds": 49825.0
+   },
+   "ppo_networks": {
+    "cost": 4718.38320418073,
+    "slo_failure": 4543.769989895015,
+    "pod_seconds": 48730.0
+   },
+   "static": {
+    "cost": 4856.473699883564,
+    "slo_failure": 4798.616557026421,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "6cb55fa30ccf09000e21bb7b2975214f1cb5de7019288f4d0f34965f0a544a71",
+   "peak": 414.1666666666667,
+   "networks": {
+    "cost": 396.63067523194024,
+    "slo_failure": 335.0392466605118,
+    "pod_seconds": 16568.0
+   },
+   "tuned_rule": {
+    "cost": 377.7091930827696,
+    "slo_failure": 304.96990736848386,
+    "pod_seconds": 19205.0
+   },
+   "planner": {
+    "cost": 383.3055709835818,
+    "slo_failure": 325.0412852692958,
+    "pod_seconds": 15740.0
+   },
+   "ppo_networks": {
+    "cost": 396.5486957156621,
+    "slo_failure": 236.66583857280503,
+    "pod_seconds": 44329.0
+   },
+   "static": {
+    "cost": 1575.544300895192,
+    "slo_failure": 1517.687158038049,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "c3245115872fbfdae2dd1ff690622039c3b56de18d20ca052544fbe4523a07e4",
+   "peak": 139.83333333333334,
+   "networks": {
+    "cost": 50.18540968543506,
+    "slo_failure": 13.578981114006499,
+    "pod_seconds": 10093.0
+   },
+   "tuned_rule": {
+    "cost": 52.769395086442216,
+    "slo_failure": 14.562252229299363,
+    "pod_seconds": 10460.0
+   },
+   "planner": {
+    "cost": 79.12580832340932,
+    "slo_failure": 44.07223689483877,
+    "pod_seconds": 9745.0
+   },
+   "ppo_networks": {
+    "cost": 124.44033245504059,
+    "slo_failure": 9.30711816932629,
+    "pod_seconds": 31867.0
+   },
+   "static": {
+    "cost": 57.85714285714287,
+    "slo_failure": 0.0,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "24aa0a47699670eb6af3f840e61334973e64530d58c82ef40683bee60e8a5c68",
+   "peak": 196.96666666666667,
+   "networks": {
+    "cost": 54.826031428571426,
+    "slo_failure": 1.464960000000001,
+    "pod_seconds": 14823.5
+   },
+   "tuned_rule": {
+    "cost": 54.77499999999999,
+    "slo_failure": 0.0,
+    "pod_seconds": 15225.0
+   },
+   "planner": {
+    "cost": 53.263342857143165,
+    "slo_failure": 0.9312,
+    "pod_seconds": 14590.0
+   },
+   "ppo_networks": {
+    "cost": 146.59391142857143,
+    "slo_failure": 0.42783999999999994,
+    "pod_seconds": 40555.5
+   },
+   "static": {
+    "cost": 60.13394285714287,
+    "slo_failure": 2.2767999999999997,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "d8f623b4892f3ff962a1918f5a46a4d6688cc62a2c94a5273708bb15ba62bdca",
+   "peak": 376.53333333333336,
+   "networks": {
+    "cost": 350.6201987105598,
+    "slo_failure": 309.39662728198834,
+    "pod_seconds": 11229.0
+   },
+   "tuned_rule": {
+    "cost": 350.99812024985704,
+    "slo_failure": 307.1445488212855,
+    "pod_seconds": 11845.0
+   },
+   "planner": {
+    "cost": 350.2718517050693,
+    "slo_failure": 308.65399456221144,
+    "pod_seconds": 11275.0
+   },
+   "ppo_networks": {
+    "cost": 369.2930681867655,
+    "slo_failure": 252.80771104390834,
+    "pod_seconds": 32215.5
+   },
+   "static": {
+    "cost": 433.9217449303341,
+    "slo_failure": 376.0646020731913,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "6e56ade0b600c291e78df81dacc3538cdf0a8e45c16bcae1be8d05d1df570f40",
+   "peak": 157.56666666666666,
+   "networks": {
+    "cost": 126.34646806650183,
+    "slo_failure": 74.43218235221613,
+    "pod_seconds": 13941.0
+   },
+   "tuned_rule": {
+    "cost": 88.28619551531739,
+    "slo_failure": 29.17190980103169,
+    "pod_seconds": 15775.0
+   },
+   "planner": {
+    "cost": 261.9642705100972,
+    "slo_failure": 214.33569908152526,
+    "pod_seconds": 12895.0
+   },
+   "ppo_networks": {
+    "cost": 136.07071428571425,
+    "slo_failure": 0.0,
+    "pod_seconds": 37733.0
+   },
+   "static": {
+    "cost": 57.85714285714287,
+    "slo_failure": 0.0,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "927b7b2bb141ad13b38913be332f316d801410dbe2ef00170390e4f949fc4b05",
+   "peak": 647.2833333333333,
+   "networks": {
+    "cost": 1000.2974504871403,
+    "slo_failure": 938.2956647728546,
+    "pod_seconds": 16989.5
+   },
+   "tuned_rule": {
+    "cost": 1004.1408889383118,
+    "slo_failure": 937.7016032240261,
+    "pod_seconds": 18120.0
+   },
+   "planner": {
+    "cost": 993.3078638745122,
+    "slo_failure": 930.2614353030838,
+    "pod_seconds": 17065.0
+   },
+   "ppo_networks": {
+    "cost": 1006.0401215849608,
+    "slo_failure": 882.3340501563895,
+    "pod_seconds": 34231.0
+   },
+   "static": {
+    "cost": 993.3114961527818,
+    "slo_failure": 935.4543532956388,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "ca30d8467857a1795fb9042ad561416cc1fef97671f8d5191c8d8c2f214729f9",
+   "peak": 267.05,
+   "networks": {
+    "cost": 175.72386669061524,
+    "slo_failure": 111.77493811918666,
+    "pod_seconds": 17348.5
+   },
+   "tuned_rule": {
+    "cost": 130.67807303783783,
+    "slo_failure": 48.09950160926641,
+    "pod_seconds": 21820.0
+   },
+   "planner": {
+    "cost": 208.59660598917634,
+    "slo_failure": 146.59660598917702,
+    "pod_seconds": 16835.0
+   },
+   "ppo_networks": {
+    "cost": 220.3874237093693,
+    "slo_failure": 57.74349513794073,
+    "pod_seconds": 45271.5
+   },
+   "static": {
+    "cost": 1462.755722611046,
+    "slo_failure": 1404.898579753903,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "88502a9ffe7f8df24b9e6b6e63f87fc08bd40b1c57762d11017128d6c38b0bde",
+   "peak": 579.8833333333333,
+   "networks": {
+    "cost": 4572.1278820194475,
+    "slo_failure": 4391.159310590876,
+    "pod_seconds": 49645.0
+   },
+   "tuned_rule": {
+    "cost": 4601.914709959779,
+    "slo_failure": 4425.125424245493,
+    "pod_seconds": 48990.0
+   },
+   "planner": {
+    "cost": 4560.238381670639,
+    "slo_failure": 4378.7955245277835,
+    "pod_seconds": 49915.0
+   },
+   "ppo_networks": {
+    "cost": 4637.241245764719,
+    "slo_failure": 4462.938745764719,
+    "pod_seconds": 48632.5
+   },
+   "static": {
+    "cost": 4848.660913447682,
+    "slo_failure": 4790.803770590539,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "421a4a35ea97dfe2eca49ce02ab8df24055409daf1467c4bbd5400994ab2c1e4",
+   "peak": 792.6333333333333,
+   "networks": {
+    "cost": 4658.114670321682,
+    "slo_failure": 4477.6739560359665,
+    "pod_seconds": 49759.0
+   },
+   "tuned_rule": {
+    "cost": 4690.37895134256,
+    "slo_failure": 4513.5575227711315,
+    "pod_seconds": 48985.0
+   },
+   "planner": {
+    "cost": 4645.840143458105,
+    "slo_failure": 4463.358000600955,
+    "pod_seconds": 49590.0
+   },
+   "ppo_networks": {
+    "cost": 4740.715634096823,
+    "slo_failure": 4567.633848382538,
+    "pod_seconds": 48279.5
+   },
+   "static": {
+    "cost": 4861.907918427608,
+    "slo_failure": 4804.050775570465,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "ada702b5c91b1906215180c18653ca7a14cf2983c60b33da952e14f779c4ca8c",
+   "peak": 755.65,
+   "networks": {
+    "cost": 648.9943455195215,
+    "slo_failure": 597.0164883766647,
+    "pod_seconds": 14145.0
+   },
+   "tuned_rule": {
+    "cost": 660.9236208909979,
+    "slo_failure": 606.2771923195695,
+    "pod_seconds": 14825.0
+   },
+   "planner": {
+    "cost": 645.5103480709843,
+    "slo_failure": 594.5710623567054,
+    "pod_seconds": 13815.0
+   },
+   "ppo_networks": {
+    "cost": 688.7275999816463,
+    "slo_failure": 560.7775999816463,
+    "pod_seconds": 35290.5
+   },
+   "static": {
+    "cost": 656.7891787703568,
+    "slo_failure": 598.9320359132137,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "dd3b7cdab61b685c2f6e1c760d7c3c93fc5b66f615ff5a551ea70a2cf4d3ba56",
+   "peak": 562.65,
+   "networks": {
+    "cost": 2009.4896277461376,
+    "slo_failure": 1909.0935563175663,
+    "pod_seconds": 27171.5
+   },
+   "tuned_rule": {
+    "cost": 2051.4190169132944,
+    "slo_failure": 1947.0690169132945,
+    "pod_seconds": 28105.0
+   },
+   "planner": {
+    "cost": 2020.307786509311,
+    "slo_failure": 1919.9685007950181,
+    "pod_seconds": 26730.0
+   },
+   "ppo_networks": {
+    "cost": 2022.7697028331015,
+    "slo_failure": 1863.4418456902445,
+    "pod_seconds": 44168.0
+   },
+   "static": {
+    "cost": 2229.6320524170933,
+    "slo_failure": 2171.77490955995,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "7656026e45b0b715590247be8f78e4ee078bc1034b5364a2531eb1ed14949198",
+   "peak": 514.3333333333334,
+   "networks": {
+    "cost": 4489.517587842371,
+    "slo_failure": 4309.6415164138,
+    "pod_seconds": 48885.5
+   },
+   "tuned_rule": {
+    "cost": 4527.546358186364,
+    "slo_failure": 4359.442786757793,
+    "pod_seconds": 46530.0
+   },
+   "planner": {
+    "cost": 4469.863350391203,
+    "slo_failure": 4289.5883503912055,
+    "pod_seconds": 49980.0
+   },
+   "ppo_networks": {
+    "cost": 4557.420806419561,
+    "slo_failure": 4383.131520705274,
+    "pod_seconds": 48608.5
+   },
+   "static": {
+    "cost": 4793.9334101238055,
+    "slo_failure": 4736.076267266662,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "051d1557a81f6546c979c95909534bf1334423aee9fe27567b2f6c9ebf466500",
+   "peak": 421.46666666666664,
+   "networks": {
+    "cost": 532.1194873205769,
+    "slo_failure": 475.65520160629114,
+    "pod_seconds": 15117.0
+   },
+   "tuned_rule": {
+    "cost": 496.88752202874747,
+    "slo_failure": 435.1446648858903,
+    "pod_seconds": 16420.0
+   },
+   "planner": {
+    "cost": 581.6434572495388,
+    "slo_failure": 525.5577429638352,
+    "pod_seconds": 14990.0
+   },
+   "ppo_networks": {
+    "cost": 544.4891432762839,
+    "slo_failure": 390.38842899056954,
+    "pod_seconds": 42650.5
+   },
+   "static": {
+    "cost": 1002.5606360638335,
+    "slo_failure": 944.7034932066904,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "7acadb310f118ef21fec404097b3c6ab094cc949e922c7c12acc9f77b0ab22a0",
+   "peak": 653.5166666666667,
+   "networks": {
+    "cost": 3941.925010021771,
+    "slo_failure": 3784.9135814503425,
+    "pod_seconds": 42629.0
+   },
+   "tuned_rule": {
+    "cost": 3929.599198190454,
+    "slo_failure": 3768.499198190454,
+    "pod_seconds": 43435.0
+   },
+   "planner": {
+    "cost": 3947.5050630453184,
+    "slo_failure": 3788.0300630453157,
+    "pod_seconds": 42630.0
+   },
+   "ppo_networks": {
+    "cost": 3916.0491851677325,
+    "slo_failure": 3747.6152565963034,
+    "pod_seconds": 46895.5
+   },
+   "static": {
+    "cost": 4389.543973140859,
+    "slo_failure": 4331.686830283716,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "2e676d57ba31ee43a74264562a3c2bf55ba03a7335b7137ad671442cbc87d2dd",
+   "peak": 504.25,
+   "networks": {
+    "cost": 4289.43552746113,
+    "slo_failure": 4132.9708846039875,
+    "pod_seconds": 42068.5
+   },
+   "tuned_rule": {
+    "cost": 4315.475137890846,
+    "slo_failure": 4160.889423605131,
+    "pod_seconds": 41555.0
+   },
+   "planner": {
+    "cost": 4260.262036663037,
+    "slo_failure": 4097.026322377322,
+    "pod_seconds": 42815.0
+   },
+   "ppo_networks": {
+    "cost": 4360.873069299027,
+    "slo_failure": 4187.736997870455,
+    "pod_seconds": 48234.5
+   },
+   "static": {
+    "cost": 4754.771061904594,
+    "slo_failure": 4696.913919047451,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "6c1dc7f8ac439aa2c409756da58557ea91a23b37f72caaa193e449c579830c54",
+   "peak": 228.28333333333333,
+   "networks": {
+    "cost": 141.4601683709497,
+    "slo_failure": 83.77516837094973,
+    "pod_seconds": 15820.0
+   },
+   "tuned_rule": {
+    "cost": 110.88746569386599,
+    "slo_failure": 37.23032283672315,
+    "pod_seconds": 19525.0
+   },
+   "planner": {
+    "cost": 119.01565789809585,
+    "slo_failure": 61.93351504095303,
+    "pod_seconds": 15640.0
+   },
+   "ppo_networks": {
+    "cost": 167.71299049252184,
+    "slo_failure": 14.838704778236131,
+    "pod_seconds": 42525.5
+   },
+   "static": {
+    "cost": 714.7317438168689,
+    "slo_failure": 656.8746009597261,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "794536f7a106cce02477bd5032abebc2a450cf040ed76f5f18f2361abccf8f34",
+   "peak": 783.8666666666667,
+   "networks": {
+    "cost": 4639.2623094719775,
+    "slo_failure": 4462.219095186264,
+    "pod_seconds": 48313.5
+   },
+   "tuned_rule": {
+    "cost": 4695.760642410522,
+    "slo_failure": 4516.860642410523,
+    "pod_seconds": 48755.0
+   },
+   "planner": {
+    "cost": 4587.915389903897,
+    "slo_failure": 4409.201104189614,
+    "pod_seconds": 48605.0
+   },
+   "ppo_networks": {
+    "cost": 4661.147178044211,
+    "slo_failure": 4487.415392329925,
+    "pod_seconds": 48426.5
+   },
+   "static": {
+    "cost": 4880.691513010992,
+    "slo_failure": 4822.834370153849,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "aff65fcdc53721f7a8f20cf8aee4b4506fc185ef3eb92d2e55b2266fb4d9dbe3",
+   "peak": 688.3,
+   "networks": {
+    "cost": 4648.221538283088,
+    "slo_failure": 4469.709752568801,
+    "pod_seconds": 49081.0
+   },
+   "tuned_rule": {
+    "cost": 4708.8115616968125,
+    "slo_failure": 4530.890133125384,
+    "pod_seconds": 48985.0
+   },
+   "planner": {
+    "cost": 4613.542758097165,
+    "slo_failure": 4431.4856152400225,
+    "pod_seconds": 49555.0
+   },
+   "ppo_networks": {
+    "cost": 4661.118430122847,
+    "slo_failure": 4486.877001551418,
+    "pod_seconds": 48586.0
+   },
+   "static": {
+    "cost": 4886.85417310364,
+    "slo_failure": 4828.997030246497,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "e2974a00b2097969ba96dd5de3d0c860e927391e6a960eda840be0dd799ff962",
+   "peak": 127.0,
+   "networks": {
+    "cost": 77.0406283776242,
+    "slo_failure": 29.62848552048136,
+    "pod_seconds": 12980.0
+   },
+   "tuned_rule": {
+    "cost": 50.73617316017315,
+    "slo_failure": 2.793316017316017,
+    "pod_seconds": 13235.0
+   },
+   "planner": {
+    "cost": 145.82385793670548,
+    "slo_failure": 99.71671507956268,
+    "pod_seconds": 12595.0
+   },
+   "ppo_networks": {
+    "cost": 124.62689922077922,
+    "slo_failure": 0.25618493506493506,
+    "pod_seconds": 34460.5
+   },
+   "static": {
+    "cost": 57.85714285714287,
+    "slo_failure": 0.0,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "6f8af10e93d8e8e8caf1fce8d3ee39d50f8c33abb787f2266b6751a1efbdf4f2",
+   "peak": 462.6666666666667,
+   "networks": {
+    "cost": 3990.858314966395,
+    "slo_failure": 3865.5076006806803,
+    "pod_seconds": 33603.0
+   },
+   "tuned_rule": {
+    "cost": 3974.878341517666,
+    "slo_failure": 3832.146198660523,
+    "pod_seconds": 37935.0
+   },
+   "planner": {
+    "cost": 4028.379348656857,
+    "slo_failure": 3885.8614915140006,
+    "pod_seconds": 36860.0
+   },
+   "ppo_networks": {
+    "cost": 4018.9757895741977,
+    "slo_failure": 3846.357575288484,
+    "pod_seconds": 48058.0
+   },
+   "static": {
+    "cost": 4691.719763801901,
+    "slo_failure": 4633.8626209447575,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "60876098211a40dc0ba8d33c71a87f47e34d2e8eec008b808eccd8b022bdb4e9",
+   "peak": 469.8333333333333,
+   "networks": {
+    "cost": 3439.4541770626624,
+    "slo_failure": 3312.6123913483766,
+    "pod_seconds": 34181.5
+   },
+   "tuned_rule": {
+    "cost": 3359.7314569333785,
+    "slo_failure": 3224.295742647664,
+    "pod_seconds": 36375.0
+   },
+   "planner": {
+    "cost": 3548.570443048326,
+    "slo_failure": 3407.9775859054703,
+    "pod_seconds": 36615.0
+   },
+   "ppo_networks": {
+    "cost": 3463.986519188687,
+    "slo_failure": 3291.5543763315445,
+    "pod_seconds": 48025.5
+   },
+   "static": {
+    "cost": 4688.290922796417,
+    "slo_failure": 4630.433779939275,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "e7ad3784a0d411511473f2a197ef6bcf402fe7a8ad880005990df26c6c10aee6",
+   "peak": 331.1666666666667,
+   "networks": {
+    "cost": 304.6471377834839,
+    "slo_failure": 242.5228520691982,
+    "pod_seconds": 16650.0
+   },
+   "tuned_rule": {
+    "cost": 204.51030032223633,
+    "slo_failure": 126.66744317937919,
+    "pod_seconds": 20410.0
+   },
+   "planner": {
+    "cost": 496.64345368212264,
+    "slo_failure": 439.7791679678367,
+    "pod_seconds": 15355.0
+   },
+   "ppo_networks": {
+    "cost": 254.82671095365396,
+    "slo_failure": 114.3892109536539,
+    "pod_seconds": 38836.0
+   },
+   "static": {
+    "cost": 1227.3982620034371,
+    "slo_failure": 1169.5411191462942,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "2979e251d9226ae123f5897bf44d822bc12ad93c4c2c001550a8def6e2eb52a8",
+   "peak": 444.25,
+   "networks": {
+    "cost": 894.0002983262777,
+    "slo_failure": 833.591726897706,
+    "pod_seconds": 16010.0
+   },
+   "tuned_rule": {
+    "cost": 858.9170564832766,
+    "slo_failure": 790.7563421975622,
+    "pod_seconds": 17825.0
+   },
+   "planner": {
+    "cost": 939.6200056030871,
+    "slo_failure": 879.127148460232,
+    "pod_seconds": 15930.0
+   },
+   "ppo_networks": {
+    "cost": 819.3458239459056,
+    "slo_failure": 684.6243953744771,
+    "pod_seconds": 37141.0
+   },
+   "static": {
+    "cost": 950.218025523477,
+    "slo_failure": 892.360882666334,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "af3de1a9f0431dbe03dc87320bb91bacaa1b820a76356540de5dae296142c0de",
+   "peak": 135.51666666666668,
+   "networks": {
+    "cost": 160.70960102613972,
+    "slo_failure": 110.30960102613975,
+    "pod_seconds": 13608.0
+   },
+   "tuned_rule": {
+    "cost": 132.07681816168326,
+    "slo_failure": 75.741103875969,
+    "pod_seconds": 15130.0
+   },
+   "planner": {
+    "cost": 285.8184809998355,
+    "slo_failure": 235.718480999835,
+    "pod_seconds": 13370.0
+   },
+   "ppo_networks": {
+    "cost": 169.28998370215922,
+    "slo_failure": 36.424269416444965,
+    "pod_seconds": 36749.5
+   },
+   "static": {
+    "cost": 57.85714285714287,
+    "slo_failure": 0.0,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "7b1c54a192765e4b63f89a341b89a4f06b81e1164a0616958257a3bbf221f171",
+   "peak": 692.3,
+   "networks": {
+    "cost": 4825.2566882640385,
+    "slo_failure": 4645.06775969261,
+    "pod_seconds": 50185.5
+   },
+   "tuned_rule": {
+    "cost": 4946.426437899327,
+    "slo_failure": 4767.265723613611,
+    "pod_seconds": 49990.0
+   },
+   "planner": {
+    "cost": 4787.145551360892,
+    "slo_failure": 4607.766979932322,
+    "pod_seconds": 50065.0
+   },
+   "ppo_networks": {
+    "cost": 4882.326140490693,
+    "slo_failure": 4708.084354776409,
+    "pod_seconds": 48643.5
+   },
+   "static": {
+    "cost": 4954.677907026369,
+    "slo_failure": 4896.820764169226,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "5deaa03c872f5e4e8f45f9ce269e39b97bf89089614023709baea4b3bbf2ff0f",
+   "peak": 530.4166666666666,
+   "networks": {
+    "cost": 538.2152276311544,
+    "slo_failure": 486.6655847740114,
+    "pod_seconds": 13893.5
+   },
+   "tuned_rule": {
+    "cost": 530.3579165903426,
+    "slo_failure": 472.13648801891384,
+    "pod_seconds": 15490.0
+   },
+   "planner": {
+    "cost": 624.9935846392029,
+    "slo_failure": 576.2185846392056,
+    "pod_seconds": 13195.0
+   },
+   "ppo_networks": {
+    "cost": 539.0156541524336,
+    "slo_failure": 415.76743986671937,
+    "pod_seconds": 34079.0
+   },
+   "static": {
+    "cost": 642.1119048817288,
+    "slo_failure": 584.254762024586,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "0475982d8a4afa61adb057522cf4a02e51ae2f61a0a64efc390eda225a89a9ac",
+   "peak": 372.9166666666667,
+   "networks": {
+    "cost": 3592.7093985786655,
+    "slo_failure": 3497.0286842929518,
+    "pod_seconds": 26456.0
+   },
+   "tuned_rule": {
+    "cost": 3649.1091092459847,
+    "slo_failure": 3548.126966388842,
+    "pod_seconds": 27995.0
+   },
+   "planner": {
+    "cost": 3247.507180277236,
+    "slo_failure": 3147.785751705808,
+    "pod_seconds": 26935.0
+   },
+   "ppo_networks": {
+    "cost": 3621.406642584697,
+    "slo_failure": 3449.330571156125,
+    "pod_seconds": 47933.5
+   },
+   "static": {
+    "cost": 4634.974415132176,
+    "slo_failure": 4577.1172722750325,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "374d720ea451f258159bb98bc9d0b99a7b9a5a8676fd926323b5ecf3a00429a1",
+   "peak": 168.9,
+   "networks": {
+    "cost": 139.2713668752309,
+    "slo_failure": 89.37029544665953,
+    "pod_seconds": 13584.5
+   },
+   "tuned_rule": {
+    "cost": 147.0880231874086,
+    "slo_failure": 88.11659461598005,
+    "pod_seconds": 15735.0
+   },
+   "planner": {
+    "cost": 166.29931237679335,
+    "slo_failure": 118.67431237679402,
+    "pod_seconds": 13020.0
+   },
+   "ppo_networks": {
+    "cost": 133.82964285714286,
+    "slo_failure": 0.0,
+    "pod_seconds": 37000.5
+   },
+   "static": {
+    "cost": 57.85714285714287,
+    "slo_failure": 0.0,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "2c7c4bd8ed39e2117558148ce85b868152b2cb595120291792db433bb052cfac",
+   "peak": 613.45,
+   "networks": {
+    "cost": 765.9455061780884,
+    "slo_failure": 708.2880061780883,
+    "pod_seconds": 15403.5
+   },
+   "tuned_rule": {
+    "cost": 773.1545212437609,
+    "slo_failure": 713.9580926723323,
+    "pod_seconds": 15735.0
+   },
+   "planner": {
+    "cost": 756.4515329407783,
+    "slo_failure": 699.8372472264988,
+    "pod_seconds": 15040.0
+   },
+   "ppo_networks": {
+    "cost": 822.4877022841795,
+    "slo_failure": 680.271630855608,
+    "pod_seconds": 39306.0
+   },
+   "static": {
+    "cost": 812.9953930489064,
+    "slo_failure": 755.1382501917636,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "e25fbe0254cbdb0c3ddacfd8fe88b9f1fd73f767be470c6d1d8aedd63fcf018c",
+   "peak": 430.81666666666666,
+   "networks": {
+    "cost": 385.94848301122903,
+    "slo_failure": 341.98348301122905,
+    "pod_seconds": 11921.0
+   },
+   "tuned_rule": {
+    "cost": 385.5777956956205,
+    "slo_failure": 340.5313671241919,
+    "pod_seconds": 12165.0
+   },
+   "planner": {
+    "cost": 389.8565028182891,
+    "slo_failure": 347.57793138971533,
+    "pod_seconds": 11460.0
+   },
+   "ppo_networks": {
+    "cost": 433.7870149345714,
+    "slo_failure": 300.9991577917143,
+    "pod_seconds": 36804.0
+   },
+   "static": {
+    "cost": 442.0389727533712,
+    "slo_failure": 384.18182989622835,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "e5cfc5ca41ef0c98505cc2a3835ad1a1715906e51ace3cdba5728f06a660abcc",
+   "peak": 400.03333333333336,
+   "networks": {
+    "cost": 1893.9999689811186,
+    "slo_failure": 1795.6596118382615,
+    "pod_seconds": 26902.5
+   },
+   "tuned_rule": {
+    "cost": 1882.0483329440904,
+    "slo_failure": 1773.8161900869475,
+    "pod_seconds": 29675.0
+   },
+   "planner": {
+    "cost": 1641.4515867568166,
+    "slo_failure": 1542.4480153282434,
+    "pod_seconds": 26650.0
+   },
+   "ppo_networks": {
+    "cost": 2015.5096145424868,
+    "slo_failure": 1843.6035431139153,
+    "pod_seconds": 47891.5
+   },
+   "static": {
+    "cost": 4587.973449678388,
+    "slo_failure": 4530.116306821244,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "98f3fe1d01789fc2d8ab1dc9cd9a31d51fcbf1936e36a47526280c95ec0cd944",
+   "peak": 189.75,
+   "networks": {
+    "cost": 55.798596760987984,
+    "slo_failure": 3.9564539038451416,
+    "pod_seconds": 14453.5
+   },
+   "tuned_rule": {
+    "cost": 56.99642857142857,
+    "slo_failure": 0.0,
+    "pod_seconds": 15700.0
+   },
+   "planner": {
+    "cost": 52.52905602240925,
+    "slo_failure": 1.1469131652661066,
+    "pod_seconds": 14345.0
+   },
+   "ppo_networks": {
+    "cost": 149.71392857142857,
+    "slo_failure": 0.0,
+    "pod_seconds": 41565.0
+   },
+   "static": {
+    "cost": 57.85714285714287,
+    "slo_failure": 0.0,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "7389700b3a1914e8c66be2af7d170fd5b3d49a0566e7b35023eef1cc1492df3c",
+   "peak": 612.0166666666667,
+   "networks": {
+    "cost": 4454.3632809070095,
+    "slo_failure": 4279.338638049865,
+    "pod_seconds": 47430.5
+   },
+   "tuned_rule": {
+    "cost": 4484.287021170758,
+    "slo_failure": 4319.579878313615,
+    "pod_seconds": 45040.0
+   },
+   "planner": {
+    "cost": 4438.206311935585,
+    "slo_failure": 4259.792026221301,
+    "pod_seconds": 47905.0
+   },
+   "ppo_networks": {
+    "cost": 4547.370118240353,
+    "slo_failure": 4373.382975383211,
+    "pod_seconds": 48487.5
+   },
+   "static": {
+    "cost": 4801.66778759151,
+    "slo_failure": 4743.810644734367,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "b19f03f263c2888e7e73cff9686c8c90c0b5775f35066ec54483f268967442ff",
+   "peak": 257.8333333333333,
+   "networks": {
+    "cost": 377.69067054851484,
+    "slo_failure": 331.4449562628006,
+    "pod_seconds": 12218.0
+   },
+   "tuned_rule": {
+    "cost": 390.75595073503655,
+    "slo_failure": 336.11309359217944,
+    "pod_seconds": 14180.0
+   },
+   "planner": {
+    "cost": 381.2280268024551,
+    "slo_failure": 339.62445537388106,
+    "pod_seconds": 11145.0
+   },
+   "ppo_networks": {
+    "cost": 310.3775027149939,
+    "slo_failure": 169.31464557213673,
+    "pod_seconds": 38872.5
+   },
+   "static": {
+    "cost": 414.3093989955044,
+    "slo_failure": 356.4522561383615,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "b5ddbae12370bde8636f32d7a500c619456ebc03e78682a3bb0632d39a87e081",
+   "peak": 795.8666666666667,
+   "networks": {
+    "cost": 3731.9756716417724,
+    "slo_failure": 3577.4596002132007,
+    "pod_seconds": 41983.5
+   },
+   "tuned_rule": {
+    "cost": 3687.6193833791594,
+    "slo_failure": 3526.5515262363024,
+    "pod_seconds": 43860.0
+   },
+   "planner": {
+    "cost": 3765.8592334937684,
+    "slo_failure": 3605.723519208049,
+    "pod_seconds": 42885.0
+   },
+   "ppo_networks": {
+    "cost": 3665.1404222694537,
+    "slo_failure": 3493.1393508408823,
+    "pod_seconds": 47933.5
+   },
+   "static": {
+    "cost": 4585.103781040244,
+    "slo_failure": 4527.2466381831,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "ebf99cfbe306b6a36028fa0f1b666907fdad556f31f6be41d540dbf48364e12f",
+   "peak": 242.45,
+   "networks": {
+    "cost": 135.75412667221514,
+    "slo_failure": 67.21662667221514,
+    "pod_seconds": 18564.0
+   },
+   "tuned_rule": {
+    "cost": 156.91075811086046,
+    "slo_failure": 77.3964723965748,
+    "pod_seconds": 21620.0
+   },
+   "planner": {
+    "cost": 151.1557214306562,
+    "slo_failure": 85.07715000208496,
+    "pod_seconds": 17830.0
+   },
+   "ppo_networks": {
+    "cost": 252.0464910953121,
+    "slo_failure": 83.66863395245491,
+    "pod_seconds": 46919.0
+   },
+   "static": {
+    "cost": 2085.4970927251843,
+    "slo_failure": 2027.6399498680414,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "33c7d6f99daf102229b167d06eedb31d163d9f2beeb0936fd8c474f16b2497e4",
+   "peak": 601.5,
+   "networks": {
+    "cost": 4701.738536729167,
+    "slo_failure": 4520.8221081577385,
+    "pod_seconds": 50108.5
+   },
+   "tuned_rule": {
+    "cost": 4717.79369473754,
+    "slo_failure": 4538.582980451826,
+    "pod_seconds": 49990.0
+   },
+   "planner": {
+    "cost": 4696.385517894873,
+    "slo_failure": 4516.585517894876,
+    "pod_seconds": 50085.0
+   },
+   "ppo_networks": {
+    "cost": 4784.318203997083,
+    "slo_failure": 4610.664989711369,
+    "pod_seconds": 48478.0
+   },
+   "static": {
+    "cost": 4886.831165034116,
+    "slo_failure": 4828.974022176972,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "b534f680d93fd8e07246a7b22afeb6157ea686ca3f05e134fadb6213328328e8",
+   "peak": 470.6333333333333,
+   "networks": {
+    "cost": 814.2488906290525,
+    "slo_failure": 753.4242477719097,
+    "pod_seconds": 15909.5
+   },
+   "tuned_rule": {
+    "cost": 806.9864362835499,
+    "slo_failure": 740.8935791406926,
+    "pod_seconds": 17050.0
+   },
+   "planner": {
+    "cost": 850.0961335411258,
+    "slo_failure": 792.2925621125579,
+    "pod_seconds": 15065.0
+   },
+   "ppo_networks": {
+    "cost": 694.6689703562232,
+    "slo_failure": 561.0561132133661,
+    "pod_seconds": 36814.5
+   },
+   "static": {
+    "cost": 915.3726050924888,
+    "slo_failure": 857.5154622353459,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "1ab77ff48f773c7ac61184aab01206d88bc7b31cde557c117d8d4958dbcbab29",
+   "peak": 316.21666666666664,
+   "networks": {
+    "cost": 187.31396938861778,
+    "slo_failure": 106.75254081718924,
+    "pod_seconds": 22182.0
+   },
+   "tuned_rule": {
+    "cost": 198.5667375757914,
+    "slo_failure": 103.39888043293425,
+    "pod_seconds": 25870.0
+   },
+   "planner": {
+    "cost": 318.2650112778207,
+    "slo_failure": 237.74715413496278,
+    "pod_seconds": 21985.0
+   },
+   "ppo_networks": {
+    "cost": 260.7838595628655,
+    "slo_failure": 95.35635956286546,
+    "pod_seconds": 46049.5
+   },
+   "static": {
+    "cost": 4163.921129722013,
+    "slo_failure": 4106.06398686487,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "e21a2cba85470056c93d746aabbb8e9b658b0c22e195d7a35c723d80426da5f0",
+   "peak": 725.6666666666666,
+   "networks": {
+    "cost": 4685.713382823864,
+    "slo_failure": 4506.392311395291,
+    "pod_seconds": 49473.5
+   },
+   "tuned_rule": {
+    "cost": 4704.122667129941,
+    "slo_failure": 4524.81909570137,
+    "pod_seconds": 49470.0
+   },
+   "planner": {
+    "cost": 4674.6012796737095,
+    "slo_failure": 4492.690565387996,
+    "pod_seconds": 49780.0
+   },
+   "ppo_networks": {
+    "cost": 4768.659692190076,
+    "slo_failure": 4594.803263618647,
+    "pod_seconds": 48498.5
+   },
+   "static": {
+    "cost": 4904.109811556164,
+    "slo_failure": 4846.25266869902,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "eae4fe97aec89dd54f464a0a3ce1726dd26699dad52cef3a52202c2d9f8fa243",
+   "peak": 118.1,
+   "networks": {
+    "cost": 86.0784459453994,
+    "slo_failure": 51.71844594539939,
+    "pod_seconds": 9471.0
+   },
+   "tuned_rule": {
+    "cost": 81.88026666666666,
+    "slo_failure": 43.78026666666666,
+    "pod_seconds": 10360.0
+   },
+   "planner": {
+    "cost": 86.24306195091597,
+    "slo_failure": 53.17163337948754,
+    "pod_seconds": 9190.0
+   },
+   "ppo_networks": {
+    "cost": 117.46492743299879,
+    "slo_failure": 11.365284575855949,
+    "pod_seconds": 29360.0
+   },
+   "static": {
+    "cost": 57.85714285714287,
+    "slo_failure": 0.0,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "5e52aa6349e693bea639c3b50cd979aa1f9455f28a59613ef41a281916a121a6",
+   "peak": 626.95,
+   "networks": {
+    "cost": 3172.324889954277,
+    "slo_failure": 3038.202389954277,
+    "pod_seconds": 36515.5
+   },
+   "tuned_rule": {
+    "cost": 3210.202815290175,
+    "slo_failure": 3077.1599581473174,
+    "pod_seconds": 36265.0
+   },
+   "planner": {
+    "cost": 3202.673992337064,
+    "slo_failure": 3062.281135194206,
+    "pod_seconds": 37315.0
+   },
+   "ppo_networks": {
+    "cost": 3240.8927972405927,
+    "slo_failure": 3085.722797240593,
+    "pod_seconds": 43162.0
+   },
+   "static": {
+    "cost": 3428.142748304329,
+    "slo_failure": 3370.285605447186,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "a3f69785e5f91c256c04ee837029ae518fd806cb5751e48f2f08451864e4cd51",
+   "peak": 543.1833333333333,
+   "networks": {
+    "cost": 3629.7633405761408,
+    "slo_failure": 3486.656912004712,
+    "pod_seconds": 38565.5
+   },
+   "tuned_rule": {
+    "cost": 3598.6112304882427,
+    "slo_failure": 3451.0862304882426,
+    "pod_seconds": 39760.0
+   },
+   "planner": {
+    "cost": 3692.678301014615,
+    "slo_failure": 3539.4211581574705,
+    "pod_seconds": 40175.0
+   },
+   "ppo_networks": {
+    "cost": 3649.458231485346,
+    "slo_failure": 3476.607874342489,
+    "pod_seconds": 48154.5
+   },
+   "static": {
+    "cost": 4711.9084995336025,
+    "slo_failure": 4654.051356676459,
+    "pod_seconds": 16200.0
+   }
+  },
+  {
+   "source": "azure",
+   "unit": "31856a85f8edfa8b17f8d19eabe011690a3172ac093d6228334c85246ccef46f",
+   "peak": 439.6166666666667,
+   "networks": {
+    "cost": 4301.952651894241,
+    "slo_failure": 4164.324080465669,
+    "pod_seconds": 37710.0
+   },
+   "tuned_rule": {
+    "cost": 4311.4506639740075,
+    "slo_failure": 4173.547092545436,
+    "pod_seconds": 38095.0
+   },
+   "planner": {
+    "cost": 4286.135831038008,
+    "slo_failure": 4127.417973895149,
+    "pod_seconds": 41270.0
+   },
+   "ppo_networks": {
+    "cost": 4390.225715298043,
+    "slo_failure": 4217.0210724409,
+    "pod_seconds": 48214.5
+   },
+   "static": {
+    "cost": 4763.435567516366,
+    "slo_failure": 4705.578424659223,
+    "pod_seconds": 16200.0
+   }
+  }
+ ]
+}

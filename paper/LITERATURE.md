@@ -744,6 +744,22 @@ clusters. *IEEE Transactions on Services Computing*, 17(6), 3473–3484.
 - **Method weaknesses:** not assessed (read scope: abstract and §IV of the arXiv version, read
   2026-12-16).
 
+**arlitt1998worldcup** — Arlitt, M., & Jin, T. (1998). 1998 World Cup web site access logs [Data
+set]. Internet Traffic Archive.
+- **Verification:** the archive's page, https://ita.ee.lbl.gov/html/contrib/WorldCup.html, read
+  2026-12-17. It gives this reference for publications.
+- **Use (core):** Section 8, one of the two recordings. Free for non-commercial use, notice kept.
+- **Method weaknesses:** one web site, 1998, one-second timestamps (read scope: the archive's page).
+
+**shahrad2020serverless** — Shahrad, M., Fonseca, R., Goiri, Í., Chaudhry, G., Batum, P., Cooke, J.,
+Laureano, E., Tresness, C., Russinovich, M., & Bianchini, R. (2020). Serverless in the wild:
+Characterizing and optimizing the serverless workload at a large cloud provider. In *USENIX ATC 20*
+(pp. 205–218).
+- **Verification:** metadata of the USENIX page, read 2026-12-17.
+- **Use (core):** Section 8, the source of the Azure Functions 2019 recording (CC BY 4.0).
+- **Method weaknesses:** calls are counted per minute (read scope: the dataset's documentation and the
+  USENIX page, not the paper's full text).
+
 **towers2024gymnasium** — Towers, M., et al. (2024). Gymnasium: A standard interface for
 reinforcement learning environments. arXiv:2407.17032.
 - **Verification:** arXiv API. The comment says it was accepted at NeurIPS Datasets and

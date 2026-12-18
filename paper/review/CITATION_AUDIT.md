@@ -102,3 +102,11 @@ the Crossref API, and the titles, authors, volumes, issues and pages match. Ross
 checked against its PMLR page. None carries a retraction or correction notice on Crossref
 (PMLR papers have no Crossref record). Read scopes are in `LITERATURE.md`. The counts in the
 summary above are from 2026-12-07.
+
+## Addendum, 2026-12-17: two sources for the test on real traffic
+
+`arlitt1998worldcup` and `shahrad2020serverless` were added for Section 8, which makes 50 cited keys
+and 50 references. Neither has a DOI. Authors, title, year and pages of Shahrad et al. were checked
+against the metadata of its USENIX page. The World Cup entry follows the reference that the logs'
+own page asks for, with the page's address instead of the old one it prints. That page also asks for a copy of any
+publication that uses the logs. Read scopes are in `LITERATURE.md`.

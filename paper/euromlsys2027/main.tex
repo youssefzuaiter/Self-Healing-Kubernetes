@@ -33,10 +33,12 @@ every baseline. The policies used 42--77\% more pod-seconds than two scaling rul
 service-level-objective and failure costs within 2\% of theirs. Three targeted fixes,
 screened in 30 runs against an exit rule fixed in advance, did not close the gap. In an
 exploratory follow-up, the best of these architectures copied a planner that searches in the
-simulator, instead of learning from PPO. On 420 new traces it beat a tuned scaling rule by
-about 1.7\% on a typical trace, with equal service quality and 5\% fewer pod-seconds. So the
-network could beat the rules, and our PPO training was what fell short. Measuring this headroom
-first would have shown it sooner.}
+simulator, instead of learning from PPO. On 420 new traces from the training generator it beat a
+tuned scaling rule by about 1.7\% on average, with equal service quality and 5\% fewer
+pod-seconds. The win did not carry over to real traffic. In a test whose plan was public in
+advance, ten such networks cost about 3.8\% more than the same rule on 255 recorded windows. So the
+network can beat a tuned rule on its training traffic, where PPO could not, but the simple rules
+won outside it.}
 
 \title[Do Graph-Based PPO Autoscalers Beat Simple Rules?]{\papertitle}
 \author{[Author name]}
@@ -68,7 +70,7 @@ multi-service scaling open, which is the setting graph-based autoscalers are bui
 whether simple rules still win there against PPO policies that see the call graph, and if so
 why.
 
-We report three studies in one simulator:
+We report four studies in one simulator:
 \begin{itemize}
 \item \textbf{A controlled comparison.} Six PPO architectures, with 10 seeds each, lost to every
   rule on held-out traces. The gap is pods: 42--77\% more pod-seconds bought SLO and failure
@@ -76,8 +78,10 @@ We report three studies in one simulator:
 \item \textbf{A repair attempt.} Three fixes for diagnosed training problems did not close the
   gap. Selection and stopping rules were fixed before screening.
 \item \textbf{A positive control (exploratory).} The same network, on the same observations,
-  beat a tuned rule once it copied a planner. So neither the architecture nor the observation
-  explains the loss.
+  beat a tuned rule once it copied a planner, on new traces from the same generator. So neither
+  the architecture nor the observation explains PPO's loss.
+\item \textbf{A test outside the training traffic.} Under a plan published in advance, that win does
+  not hold on recorded web and serverless traffic.
 \end{itemize}
 The simulator, code, specifications and results are public, with 1,288 automated
 tests.\footnote{\url{https://github.com/youssefzuaiter/Self-Healing-Kubernetes}}
@@ -309,8 +313,9 @@ M4, copy, 2nd (3) & \minus0.5202 & \minus0.0167 (0.0028) & 1,360.3 & 24,542 \\
 and scored each controller once. The main opponent was an HPA rule tuned on 210 other traces, the
 best of 1,388 settings. A win needed a mean gap of at least two standard errors. The
 second-round networks beat the tuned rule by 0.0167, with a 95\% interval over traces of
-[\minus0.0223, \minus0.0112]. That is about 1.7\% lower cost on a typical trace. They cost less on
-287 of the 420 traces, and each of the six imitation networks beats the rule on average. They have the same SLO and failure cost and 4.8\% fewer pod-seconds
+[\minus0.0223, \minus0.0112]. That is about 1.7\% lower cost on average, and the median gain is
+0.6\%. They cost less on 277 of the 420 traces, and each of the six imitation networks beats the
+rule on average. They have the same SLO and failure cost and 4.8\% fewer pod-seconds
 (Table~\ref{tab:followup}, Figure~\ref{fig:two}). Afterwards we scored the ten selected M4
 networks from the PPO study on the same traces. Every one is worse than every rule, and on average
 they use 72\% more pod-seconds than the tuned rule.
@@ -326,8 +331,71 @@ they use 72\% more pod-seconds than the tuned rule.
 \item \textbf{The teacher is privileged.} In training, the planner uses the simulator's exact
   dynamics and full state. A real cluster offers neither.
 \item \textbf{The traces are in distribution.} They come from the training generator, and there
-  are only three networks per round.
+  are only three networks per round. The next section tests both points.
 \end{itemize}
+
+\section{Test on real traffic}
+\label{sec:real}
+
+\para{Design.} We tested ten networks, the three of the second round and seven more trained in the
+same way, against the same tuned rule. The traffic is 255 windows of 30 minutes from two public
+recordings: 90 from the request logs of the 1998 World Cup web site~\cite{arlitt1998worldcup}, and
+165 from HTTP functions on Azure Functions in 2019~\cite{shahrad2020serverless}, one per owner. Each
+window keeps its recorded shape. We scaled its highest one-minute mean to between 100 and 800
+requests/s, as in training, and drew each second's arrivals from a Poisson distribution. $D$ is the
+networks' mean $S$ minus the rule's, averaged within days or owners, then within each recording,
+then over both. The win holds only if its 95\% interval lies entirely below zero. The plan was public
+before any training or download for this test, and a lock on the code, networks and windows was
+public before the only scoring run (Appendix~\ref{app:dates}).
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Top: real traffic, 255 windows. Bottom: $D$ with its interval, 98.75\% for the four changed
+settings and 95\% otherwise. Below zero the networks win.}
+\label{tab:real}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Controller} & $S$ & Gap & SLO + fail. & Pod-s \\
+\midrule
+HPA rule & \minus0.6043 & \minus0.0254 & 2,213.9 & 32,998 \\
+threshold rule & \minus0.5776 & +0.0013 & 2,226.5 & 36,016 \\
+tuned HPA rule & \minus0.5789 & reference & 2,219.5 & 31,121 \\
+planner (teacher) & \minus0.4212 & +0.1577 & 2,245.6 & 30,393 \\
+M4, PPO (10) & \minus0.4098 & +0.1691 & 2,221.0 & 44,173 \\
+M4, copy (10) & \minus0.5419 & +0.0370 & 2,226.5 & 30,037 \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{tabular}{@{}lrll@{}}
+\toprule
+\textbf{Condition} & $D$ & Interval & Networks \\
+\midrule
+real traffic & +0.0370 & [+0.0148, +0.0591] & behind \\
+generated, unchanged & \minus0.0124 & [\minus0.0242, \minus0.0005] & ahead \\
+pods boot in 40 s & +0.0093 & [\minus0.0117, +0.0304] & unclear \\
+services at 80\% speed & \minus0.0168 & [\minus0.0244, \minus0.0093] & ahead \\
+25\% more Database calls & +0.0025 & [\minus0.0171, +0.0222] & unclear \\
+20\% fewer Database calls & \minus0.0164 & [\minus0.0414, +0.0086] & unclear \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\para{The win does not hold.} The networks cost about 3.8\% more than the tuned rule on average, and
+all ten lose (Table~\ref{tab:real}). Both untuned rules also score better than the networks. A rule
+retuned on half of the windows and scored on the other half leads by 0.0647. Summed over windows,
+cost is nearly equal: the networks cost 0.1\% more, with 3.5\% fewer pod-seconds.
+
+\para{Where the loss comes from.} We looked at this after scoring. The networks cost less on 164 of
+the 255 windows, but on 36 the gap is above 0.1. There they run 14\% fewer pod-seconds than the rule
+and pay 52\% more SLO and failure cost. The planner is above 0.1 on 35 of those 36.
+
+\para{A changed simulator.} On 140 new traces from the training generator the earlier win repeats.
+It survives services at 80\% speed. Slower pod starts and a changed number of Database calls show no
+clear difference.
+
+\para{Limits.} There are only two recordings, from 1998 and 2019, and neither records a microservice
+mesh. The level of the traffic and its noise within a minute are our choices, and every controller still runs in our simulator.
 
 \section{Related work}
 
@@ -361,8 +429,8 @@ machine learning~\cite{albanie2022prereg}. Ours was not a registered report
 \section{Discussion}
 \label{sec:discussion}
 
-\para{Why might PPO lose here?} M4 can express a controller that beats a tuned rule, and its
-observation carries enough information for one. What fails is learning it with our PPO setup. The
+\para{Why might PPO lose here?} On the generator's traffic, M4 can express a controller that beats a
+tuned rule, and its observation carries enough information for one. What fails is learning it with our PPO setup. The
 imitation networks differ from that setup in three ways at once: the teacher, its access to the
 simulator's dynamics, and a loss aligned with the score. We cannot say which matters most. Three
 hypotheses fit the results, and none was tested directly:
@@ -377,14 +445,19 @@ hypotheses fit the results, and none was tested directly:
   more steps later~\cite{katsikopoulos2003delays,dulacarnold2021challenges}.
 \end{itemize}
 
+\para{Why might the imitation win not carry over?} We did not test this, but one explanation fits. The planner
+assumes that traffic stays at the last step's mean. That costs little on the training traffic, which
+is mostly free of random noise. Recorded traffic moves all the time, and there the planner itself
+loses to the tuned rule. A network that copies it learns to keep little spare capacity.
+
 \para{Did PPO simply fail to train?} The evidence speaks against a trivial failure. Every
 configuration was tuned on a fixed grid, and each run had about 20 times the budget of the closest
 study. Scores use each run's best of 19 checkpoints. The repair study reproduced the main study's
 level without any fix, and three fixes for measured problems did not close the gap. PPO fine-tuning
 from networks that already beat the rules did not measurably improve them.
 
-\para{Threats to validity.} We ran one simulator configuration, with a modelled latency and a
-bottleneck fixed by design, and nothing ran on a cluster. Real benchmarks such as
+\para{Threats to validity.} Except in Section~\ref{sec:real}, we ran one simulator configuration. Its
+latency is a model, its bottleneck is fixed by design, and nothing ran on a cluster. Real benchmarks such as
 DeathStarBench~\cite{gan2019deathstarbench} differ in all of these. We tested only PPO. Longer
 training, other algorithms and residual RL~\cite{johannink2019residual} remain open. The canonical
 traces were unseen by the policies but known to the designers, and one of them carries most of
@@ -396,6 +469,8 @@ rules on raw total cost.
 \item \textbf{Measure the headroom first.} A planner in the simulator shows how much any controller
   could gain, and whether a network falls short because of its design or its training. Ours came
   after every PPO run. It should have come first.
+\item \textbf{Test outside the training generator before claiming a win.} Held-out traces from the same
+  generator gave us no warning.
 \item \textbf{Compare against simple rules, tuned where possible,} and report pod-seconds next to
   SLO cost. A single cost score hides where the cost comes from.
 \item \textbf{Fix stopping rules before screening.} Ours ended the repair study after 30 runs,
@@ -405,16 +480,17 @@ rules on raw total cost.
 \section{Conclusion}
 
 In a simulated five-service mesh, PPO autoscalers lost to simple rules by over-provisioning, and
-three targeted fixes did not change this. The network was not the obstacle. Copying a planner, it
-beat a tuned rule by a small margin with fewer pods. The next steps are a confirmatory test on
-traffic from outside the training generator, and a teacher that does not know the system exactly.
+three targeted fixes did not change this. Copying a planner, the same network beat a tuned rule by a
+small margin on the training generator's traffic, but it lost to that rule on recorded traffic. The
+next steps are a teacher that plans for uncertain traffic, a test on recordings that nobody has used
+yet, and a teacher that does not know the system exactly.
 
 \section*{Acknowledgments and AI use}
 
 Generative AI tools did most of this work. Gemini and ChatGPT proposed the research idea and the
 designs of the simulator, workloads, baselines and main training protocol. Claude Code wrote the
-specifications, the code, the tests, the analysis and this manuscript, and proposed the fixes and
-the follow-up. The author chose among the proposals and approved each study before it ran, except
+specifications, the code, the tests, the analysis and this manuscript, and proposed the fixes,
+the follow-up and the test on real traffic. The author chose among the proposals and approved each study before it ran, except
 that Claude Code added the PPO row of Table~\ref{tab:followup} while drafting. Checking relied on
 automated tests and a script that recomputes the reported numbers from the result files. The
 author did not re-check results or text by hand, and takes full responsibility for the content.
@@ -440,20 +516,25 @@ The author used generative AI tools for most of this work:
 \item \textbf{Claude Code (Anthropic)} wrote the specifications from those designs. It implemented
   the simulator, the safety shield, the synthetic workload generators, and the training,
   evaluation and analysis code with its tests. It proposed the Stage 3 diagnoses, fixes
-  and exit rule, and the follow-up in Section~\ref{sec:followup} with its judging rules. It interpreted the
-  results and proposed the explanations in Section~\ref{sec:discussion}. It searched and summarized the literature, identified the research gap, checked every
+  and exit rule, the follow-up in Section~\ref{sec:followup} with its judging rules, and the test in
+  Section~\ref{sec:real} with its plan, its pass rule and its two recordings. It wrote the code that
+  turns the recordings into traffic. It interpreted the results and proposed the explanations in
+  Section~\ref{sec:discussion}. It searched and summarized the literature, identified the research gap, checked every
   citation against Crossref, the arXiv API or a publisher record, and formatted the
   references. It made the figures, ran simulated peer reviews of the draft, and drafted
   and edited the whole manuscript, including the title, abstract and structure.
 \end{itemize}
 
-No AI tool was used for theoretical results or proofs, translation, or external
-datasets; the paper has none of these. No AI tool is an author.
+No AI tool was used for theoretical results or proofs, or for translation; the paper has
+none of these. The two recordings in Section~\ref{sec:real} are external datasets and were not made by
+an AI tool. No AI tool is an author.
 
 The author signed off each specification before its runs and approved each stage after
 it, choosing among AI-proposed options. The follow-up in Section~\ref{sec:followup} had no specification.
 The author approved the planner study, the two training rounds and the fine-tuning before
-each one ran; Claude Code added the comparison with the PPO networks while drafting. Checking
+each one ran; Claude Code added the comparison with the PPO networks while drafting. The author
+approved the plan of the test in Section~\ref{sec:real}, with its training runs and downloads, before
+any of them ran, and merged the plan and the lock into the public repository before scoring. Checking
 relied on automated tests and mutation checks, cross-review between the AI tools, and a script that recomputes the reported
 numbers from the result files. The author approved stages on the basis of these checks
 and did not re-check results or text by hand. Every number in the paper comes from
@@ -469,8 +550,11 @@ tuning run. It fixed the tuning grid, the selection rule and the statistical fam
 amendments (the tuning selections and the final-run scope) and the commit that pinned the held-out
 evaluation were first pushed on 2026-12-03, about nine minutes after that evaluation finished. The
 repair study's specification was first pushed on 2026-12-07, with its results, so only its commit
-times date it before those runs. The follow-up's rules were first pushed with its results. Nothing
-was deposited with an external registry or reviewed in advance.
+times date it before those runs. The follow-up's rules were first pushed with its results. The plan
+of the test on real traffic was pushed and merged on 2026-12-17, before its training runs and
+downloads. It changed once after that, still before any training: one run was replaced, because an
+earlier trial had used half of its training traces. The lock on the code, networks and windows
+followed the same day, before scoring. Nothing was deposited with an external registry or reviewed in advance.
 
 \section{The repair study, arm by arm}
 \label{app:screening}

@@ -413,10 +413,13 @@ check("F2", "Known future: score; pod-seconds against sim_hpa's", "−0.5734; 18
 
 
 def paired(a, b) -> tuple[float, float, int]:
-    """Mean gap, its standard error over traces, and the number of traces where a is lower."""
+    """Mean gap, its standard error over traces, and the number of traces where a is lower.
+
+    Equal costs can differ by 1e-17 after the logarithm, so a gap below 1e-9 counts as a tie.
+    """
     gap = [x - y for x, y in zip(a, b, strict=True)]
     return (statistics.fmean(gap), statistics.stdev(gap) / math.sqrt(len(gap)),
-            sum(g < 0 for g in gap))
+            sum(g < -1e-9 for g in gap))
 
 
 def run_mean(report: dict) -> list[float]:
@@ -462,7 +465,7 @@ for i, (k, paper_row) in enumerate(table3.items(), start=1):
 T975_DF419 = 1.9656  # Student t, 97.5th percentile, 419 degrees of freedom (n = 420)
 m, se, wins = paired(by["new_networks"], by["tuned_rule"])
 check("F8", "Second round against the tuned rule: gap, 95% interval, traces won",
-      "−0.0167 [−0.0223, −0.0112], 287 of 420",
+      "−0.0167 [−0.0223, −0.0112], 277 of 420",
       f"{interval(m, [m - T975_DF419 * se, m + T975_DF419 * se])}, {wins} of {len(by['tuned_rule'])}")
 means = replay["means"]
 
@@ -471,9 +474,10 @@ def change(k: str, column: str) -> float:
     return 100 * (means[k][column] / means["tuned_rule"][column] - 1)
 
 
-check("F9", "Against the tuned rule: typical trace; summed cost; pod-seconds; PPO's pod-seconds",
-      "1.7% lower; 0.3% lower; 4.8% fewer; 72% more",
-      f"{100 * (1 - math.exp(m)):.1f}% lower; {-change('new_networks', 'cost'):.1f}% lower; "
+middle = statistics.median(x - y for x, y in zip(by["new_networks"], by["tuned_rule"], strict=True))
+check("F9", "Against the tuned rule: average, median; summed cost; pod-seconds; PPO's pod-seconds",
+      "1.7% lower, 0.6% lower; 0.3% lower; 4.8% fewer; 72% more",
+      f"{100 * (1 - math.exp(m)):.1f}% lower, {100 * (1 - math.exp(middle)):.1f}% lower; {-change('new_networks', 'cost'):.1f}% lower; "
       f"{-change('new_networks', 'pod_seconds'):.1f}% fewer; {change('ppo_networks', 'pod_seconds'):.0f}% more")
 rule_scores = [statistics.fmean(by[k]) for k in ("hpa_0.70", "threshold_rule", "tuned_rule")]
 imitation = [r[0] for k in ("pilot_networks", "new_networks") for r in replay["by_run"][k]]
@@ -498,6 +502,109 @@ gains = [paired([by["new_networks"][i] for i in part], [by["pilot_networks"][i] 
 check("F13", "Second round against the first: near the limit; elsewhere", "−0.0445 on 29; no gain on 391",
       f"{signed(gains[0][0])} on {len(near)}; {'no gain' if gains[1][0] >= 0 else 'a gain'} on {len(far)}")
 
+# ---------------------------------------------------------------- the test on real traffic
+section("Section 8 and Tables 4-5 (the test on real traffic)")
+test = load(HEAD / "unfamiliar.json")
+real = test["primary"]
+units = [(w["source"], w["unit"]) for w in load(ROOT / "headroom/unfamiliar_windows.json")["windows"]]
+costs = load(ROOT / "paper/analysis/real_traffic.json")["windows"]
+NORMAL = statistics.NormalDist()
+
+
+def unit_means(values: list[float], source: str, keep=None) -> list[float]:
+    """The mean of each day or owner of one recording, over the windows in keep."""
+    groups = defaultdict(list)
+    for i, (value, unit) in enumerate(zip(values, units, strict=True)):
+        if unit[0] == source and (keep is None or keep[i]):
+            groups[unit[1]].append(value)
+    return [statistics.fmean(g) for g in groups.values()]
+
+
+def balanced(values: list[float]) -> list[float]:
+    """[both recordings, Azure, World Cup], each averaged within days or owners first."""
+    azure, cup = (statistics.fmean(unit_means(values, s)) for s in ("azure", "world_cup"))
+    return [(azure + cup) / 2, azure, cup]
+
+
+def outcome(d: float, se: float, level: float = 0.95) -> tuple[str, str]:
+    z = NORMAL.inv_cdf((1 + level) / 2)
+    word = "ahead" if d + z * se < 0 else "behind" if d - z * se > 0 else "unclear"
+    return f"{signed(d)} ({se:.4f}) [{signed(d - z * se)}, {signed(d + z * se)}]", word
+
+
+scores = real["by_trace"]
+gap = [x - y for x, y in zip(scores["networks"], scores["tuned_rule"], strict=True)]
+luck = statistics.variance(real["by_network"]) / len(real["by_network"])  # between networks
+spread = {s: statistics.variance(unit_means(gap, s)) / len(unit_means(gap, s)) for s in ("azure", "world_cup")}
+d_both, d_azure, d_cup = balanced(gap)
+check("F14", "Windows, World Cup windows and days, Azure windows and owners", "255; 90 from 33; 165 from 165",
+      f"{len(units)}; " + "; ".join(f"{sum(u[0] == s for u in units)} from {len({u for u in units if u[0] == s})}"
+                                    for s in ("world_cup", "azure")))
+se = math.sqrt(sum(spread.values()) / 4 + luck)
+check("F15", "Real traffic: D (SE), interval, reading", "+0.0370 (0.0113) [+0.0148, +0.0591] behind",
+      " ".join(outcome(d_both, se)))
+z = NORMAL.inv_cdf(0.975)
+check("F16", "The same as extra cost, with the interval", "3.8% (1.5% to 6.1%)",
+      "{:.1f}% ({:.1f}% to {:.1f}%)".format(*(100 * (math.exp(x) - 1) for x in (d_both, d_both - z * se, d_both + z * se))))
+check("F17", "Azure alone; World Cup alone, with its interval as reported", "+0.0382; +0.0357 [−0.0008, +0.0721]",
+      f"{signed(d_azure)}; " + interval(d_cup, real["against_tuned_rule"]["by_source"]["world_cup"]["interval"]))
+check("F18", "Networks that lose, and their range of D", "10 of 10, 0.0287 to 0.0439",
+      f"{sum(x > 0 for x in real['by_network'])} of {len(real['by_network'])}, "
+      f"{min(real['by_network']):.4f} to {max(real['by_network']):.4f}")
+
+table4 = {  # S both, Azure, World Cup, gap, SLO + failure, pod-s
+    "sim_hpa": "−0.6043 −0.6539 −0.5548 −0.0254 2,213.9 32,998",
+    "tuned_reactive_threshold": "−0.5776 −0.6484 −0.5067 +0.0013 2,226.5 36,016",
+    "tuned_rule": "−0.5789 −0.5827 −0.5751 reference 2,219.5 31,121",
+    "planner": "−0.4212 −0.4442 −0.3982 +0.1577 2,245.6 30,393",
+    "ppo_networks": "−0.4098 −0.4278 −0.3918 +0.1691 2,221.0 44,173",
+    "networks": "−0.5419 −0.5444 −0.5394 +0.0370 2,226.5 30,037",
+}
+rule = balanced(scores["tuned_rule"])[0]
+
+
+def per_window(name: str, column: str) -> float:
+    return sum(total[column] for total in real["totals"][name].values()) / len(units)
+
+
+for i, (k, paper_row) in enumerate(table4.items(), start=1):
+    row = balanced(scores[k])
+    check(f"F19.{i}", f"Table 4 row {k}: S, Azure, World Cup, gap, SLO+fail, pod-s", paper_row,
+          f"{' '.join(signed(x) for x in row)} {'reference' if k == 'tuned_rule' else signed(row[0] - rule)} "
+          f"{comma(per_window(k, 'slo_failure'), 1)} {comma(per_window(k, 'pod_seconds'))}")
+check("F20", "Against the rule retuned on the other half (as reported)", "+0.0647 [+0.0341, +0.0954]",
+      interval(real["against_retuned_rule"]["difference"], real["against_retuned_rule"]["interval"]))
+
+
+def extra(column: str, windows: list[dict]) -> float:
+    return 100 * (sum(w["networks"][column] for w in windows) / sum(w["tuned_rule"][column] for w in windows) - 1)
+
+
+check("F21", "Summed over windows: cost; pod-seconds", "0.1% more; 3.5% fewer",
+      f"{extra('cost', costs):.1f}% more; {-extra('pod_seconds', costs):.1f}% fewer")
+teacher = [x - y for x, y in zip(scores["planner"], scores["tuned_rule"], strict=True)]
+bad = [i for i, g in enumerate(gap) if g > 0.1]
+check("F22", "Windows won, median gap; windows above 0.1 and below −0.1; the planner above 0.1, and in both",
+      "164, −0.0038; 36, 16; 70, 35",
+      f"{sum(g < -1e-9 for g in gap)}, {signed(statistics.median(gap))}; {len(bad)}, {sum(g < -0.1 for g in gap)}; "
+      f"{sum(t > 0.1 for t in teacher)}, {sum(teacher[i] > 0.1 for i in bad)}")
+check("F23", "On those windows: pod-seconds; SLO + failure", "14% fewer; 52% more",
+      f"{-extra('pod_seconds', [costs[i] for i in bad]):.0f}% fewer; "
+      f"{extra('slo_failure', [costs[i] for i in bad]):.0f}% more")
+table5 = {
+    "unchanged": "−0.0124 (0.0061) [−0.0242, −0.0005] ahead",
+    "slower_start": "+0.0093 (0.0084) [−0.0117, +0.0304] unclear",
+    "slower_pods": "−0.0168 (0.0030) [−0.0244, −0.0093] ahead",
+    "heavier_database": "+0.0025 (0.0079) [−0.0171, +0.0222] unclear",
+    "lighter_database": "−0.0164 (0.0100) [−0.0414, +0.0086] unclear",
+}
+for i, (k, paper_row) in enumerate(table5.items(), start=1):
+    setting = test["secondary"][k]
+    m, se, _ = paired(setting["by_trace"]["networks"], setting["by_trace"]["tuned_rule"])
+    se = math.hypot(se, statistics.stdev(setting["by_network"]) / math.sqrt(len(setting["by_network"])))
+    check(f"F24.{i}", f"Table 5 row {k}: D (SE), interval, reading", paper_row,
+          " ".join(outcome(m, se, 0.95 if k == "unchanged" else 1 - 0.05 / 4)))
+
 print(f"\n{failures} check(s) differ." if failures else "\nEvery check matches.")
-print("Not covered here, check by hand: D1–D4 and E1–E3 in paper/NUMBERS_TO_CHECK.md.")
+print("Not covered here, check by hand: D1–D5 and E1–E3 in paper/NUMBERS_TO_CHECK.md.")
 sys.exit(1 if failures else 0)

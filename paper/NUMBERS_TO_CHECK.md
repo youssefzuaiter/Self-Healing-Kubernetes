@@ -6,8 +6,8 @@ in that folder. The IDs match `paper/check_numbers.py`.
 
 ## How to check
 
-1. **Run the script (2 minutes).** It recomputes 78 values from the result files and prints
-   OK or DIFFERS for each. On 2026-12-16 every check matched. The AI assistant wrote it, so
+1. **Run the script (2 minutes).** It recomputes 98 values from the result files and prints
+   OK or DIFFERS for each. On 2026-12-17 every check matched. The AI assistant wrote it, so
    it shows the paper matches the files. It is not a check you did yourself.
    ```bash
    python3 -I paper/check_numbers.py
@@ -89,7 +89,7 @@ they are for the author's own check.
 
 ## F. Section 7 and Table 3 (imitation follow-up, added 2026-12-16)
 
-The same numbers appear in the abstract and in Sections 1, 8 and 9. `headroom/README.md` is
+The same numbers appear in the abstract and in Sections 1, 9 and 10. `headroom/README.md` is
 the report. The result files are in `headroom/results/`.
 
 | ID | Claim | Paper says | Where to look | ✓ |
@@ -97,10 +97,29 @@ the report. The result files are in `headroom/results/`.
 | F1, F2 | Room above the rules on the validation traces | −0.4870, −0.4275, −0.4494; −0.5734 | Report, "Headroom check" (it lists the 48-step planner, −0.4875) | ☐ |
 | F3, F4 | First round, and PPO fine-tuning | −0.4595; −0.0004 ± 0.0009 | Report, the two results | ☐ |
 | F7 ★ | Table 3 | Table 3 | `check_replay.json`, `means`; scores also in `check.json`, `scores` | ☐ |
-| F8 ★ | The networks beat the tuned rule | −0.0167 [−0.0223, −0.0112], 287 of 420 | `check.json`, `against_tuned_rule`: the interval is the gap ± 1.97 standard errors | ☐ |
-| F9 ★ | Size of the gain | 1.7% typical, 0.3% summed, 4.8% fewer pods, PPO 72% more | Calculator, from `means` | ☐ |
+| F8 ★ | The networks beat the tuned rule | −0.0167 [−0.0223, −0.0112], 277 of 420 | `check.json`, `against_tuned_rule`: the interval is the gap ± 1.97 standard errors | ☐ |
+| F9 ★ | Size of the gain | 1.7% on average, 0.6% median, 0.3% summed, 4.8% fewer pods, PPO 72% more | Calculator, from `means` | ☐ |
 | F10 | All six imitation networks beat the rule; no PPO network beats any rule | 6 of 6; 10 of 10 | `check_replay.json`, `by_run`, first column | ☐ |
 | F11–F13 | Gap by traffic type, without constant traffic, and near the limit | Section 7, limits | `check.json`, `by_type`, `without_steady_traffic`; report | ☐ |
+
+*Corrected 2026-12-17.* F8 said 287 of 420. Ten traces are exact ties, which rounding noise of about
+1e-17 had counted as wins. F9 called the 1.7% the gain "on a typical trace"; it is the average.
+
+## G. Section 8 and Tables 4 and 5 (test on real traffic, added 2026-12-17)
+
+The same numbers appear in the abstract and in Sections 1, 9 and 10. The result file is
+`headroom/results/unfamiliar.json`. The costs per window are in `paper/analysis/real_traffic.json`.
+
+| ID | Claim | Paper says | Where to look | ✓ |
+|---|---|---|---|---|
+| F14 | Windows | 90 from 33 days, 165 from 165 owners | `headroom/unfamiliar_windows.json`, count `source` and `unit` | ☐ |
+| F15 ★ | The win does not hold on real traffic | +0.0370 [+0.0148, +0.0591] | `primary`, `against_tuned_rule` | ☐ |
+| F16 ★ | The same as extra cost | 3.8% (1.5% to 6.1%) | Calculator: exp(D) − 1 | ☐ |
+| F17, F18 | Each recording alone; each network alone | Section 8, first bullet | `against_tuned_rule`, `by_source`; `by_network` | ☐ |
+| F19 ★ | Table 4 | Table 4 | `primary`, `scores` and `totals` (divide by 255) | ☐ |
+| F20 | Against the retuned rule | +0.0647 [+0.0341, +0.0954] | `against_retuned_rule` | ☐ |
+| F21–F23 | Summed cost; the 36 bad windows | Section 8 | Script only | ☐ |
+| F24 | Table 5 | Table 5 | `secondary`, each setting's `against_tuned_rule` | ☐ |
 
 ## D. Dates and tests (by hand)
 
@@ -115,6 +134,7 @@ gh api "repos/youssefzuaiter/Self-Healing-Kubernetes/activity?per_page=100&direc
 | D2 | Amendments and test-open commit pushed after the held-out run | about nine minutes after | Run ended 11:14:14 UTC (`heldout_results.json`, `finished`, which is in UTC+3); push of `8404789` at 11:22:54 UTC | ☐ |
 | D3 | Stage 3 spec reached GitHub only with its results | 2026-12-07 | `stage-3` branch created 08:26:37 UTC at `8dbba42` | ☐ |
 | D4 | Tests | 1,288 | 1,070 + 110 + 108; `results/stage3/gate3b` report §1, "Gate checks" | ☐ |
+| D5 | Section 8's plan and lock were public before its training, downloads and scoring | 2026-12-17 | `main` updated by pull request 12 at 10:20:02 UTC and by pull request 13 at 12:51:34 UTC. First training file at 10:33, first download finished at 11:21, scoring 12:52:52 UTC (file times on the author's computer, which nothing independent confirms) | ☐ |
 
 To count the tests without running them, use the Stage 2 environment:
 ```bash
