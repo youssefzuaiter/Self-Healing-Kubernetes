@@ -87,7 +87,7 @@ Notes for the author, not paper text:
     over traces. The median gain is 0.6%, which Section 7 now gives.
   - Corrected: the networks cost less on 277 of the 420 traces, not 287. Ten traces are exact ties
     that rounding noise had counted as wins.
-  - The AI-use statement has new text. THE AUTHOR HAS NOT CONFIRMED IT YET: see
+  - The AI-use statement has new text. The author confirmed it as accurate on 2026-12-18: see
     AI_USE_DISCLOSURE.md.
 -->
 

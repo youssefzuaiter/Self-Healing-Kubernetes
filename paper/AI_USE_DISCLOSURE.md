@@ -21,9 +21,9 @@ author chose EuroMLSys 2027 over an ICLR workshop that day. The short paragraph 
 there repeats the paper statement; only its section numbers differ. The 2027 call was not out
 yet, so check its AI rule, and ACM's, before submitting.
 
-**Addition of 2026-12-17: NOT YET CONFIRMED by the author.** Section 8 of the paper (the test on
-real traffic) is new, so the statement in `DRAFT.md`, its copy in `euromlsys2027/main.tex` and the
-form version below changed:
+**Addition of 2026-12-17, confirmed by the author on 2026-12-18** ("Yes, it's accurate"). The author
+was shown points 1 to 3. Section 8 of the paper (the test on real traffic) is new, so the statement
+in `DRAFT.md`, its copy in `euromlsys2027/main.tex` and the form version below changed:
 
 1. Claude Code proposed the test, its plan, its pass rule and its two recordings, and wrote the code
    that turns the recordings into traffic.
@@ -32,7 +32,8 @@ form version below changed:
 3. The author approved the plan, with its training runs and downloads, before any of them ran, and
    merged the plan and the lock before scoring. Source: the author's reply "Approve and publish" and
    pull requests 12 and 13, all on 17 December.
-4. The short paragraph in the EuroMLSys version now also names the test on real traffic.
+4. The short paragraph in the EuroMLSys version now also names the test on real traffic, which is
+   point 1 in fewer words.
 
 Written 2026-12-14 with ARS disclosure mode, venue track (`--venue=ICLR`). The paper's own
 statement is in `DRAFT.md`, under Statements. This file records where each fact comes
