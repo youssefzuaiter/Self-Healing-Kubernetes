@@ -1,7 +1,12 @@
 # Plan: can the networks learn to handle real traffic?
 
 **Status: approved by the author on 2026-12-18 ("Approve and publish"), as drafted on 2026-12-18.
-Nothing described here has been run or downloaded. Nothing runs before this plan is on `main`.**
+Nothing ran before the plan was on `main`.**
+
+**Stopped on 2026-12-18 at the first stopping point (Section 6).** The new teacher led the opponent by
+0.0129, and 0.03 was needed. No network was trained, and the Huawei recordings were not downloaded.
+The numbers are in [README.md](README.md#training-on-real-traffic-stopped-at-the-first-check). The text
+below is the plan as approved, apart from the details listed in Section 12.
 
 The networks beat a tuned HPA rule by about 1.7% on generated traffic and lost to it by about 3.8%
 on recorded traffic ([README.md](README.md#test-on-unfamiliar-conditions)). This plan changes how
@@ -258,7 +263,14 @@ Written by Claude Code before any run, so that the result can be compared with i
 - Training and tuning on the 255 windows of the last test, which can then never be a test again.
 - Downloading about 1.2 GB from Huawei's links on Google Drive at step 6.
 
-Changes after approval will be listed here with their date and reason.
+### Details filled in, and changes after approval
+
+| Date | Detail or change | Reason |
+|---|---|---|
+| 2026-12-18 | The fixed sets hold 3 windows per owner and 10 per day: 974 for tuning the rules, 400 for development | The plan did not say how many. Set before any controller ran on them |
+| 2026-12-18 | A future never goes above the highest second of its own 30 minutes, and a step with under 1 request/s counts as 1 when scaling | Without this, a stretch that starts near silence would be scaled up without limit |
+| 2026-12-18 | In the Huawei recordings, a gap is a missing row or value. Zero requests are a real value, as for Azure | The plan defined gaps only for the earlier recordings |
+| 2026-12-18 | The HPA grid has 2,748 different settings, not 2,760 | 12 settings were counted twice |
 
 ## Sources
 

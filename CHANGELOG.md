@@ -92,7 +92,11 @@ releases; milestones are git tags.
   versions of the paper, with the costs per window in `paper/analysis/real_traffic.json`.
 - `headroom/PLAN_REAL_TRAFFIC.md`: the approved plan, with its pass rule and two stopping points, for
   training the imitation networks on recorded traffic and testing them on recordings from Huawei
-  Cloud. Published before any of it runs.
+  Cloud. Published before any of it runs (pull request #15).
+- The first check of that plan, on 2026-12-18: `headroom/real_traffic.py`, `headroom/moves.c` and 32 tests.
+  A teacher that expects traffic to move leads the best simple rule by 0.0129 on 400 development
+  windows, and the plan required 0.03. The work stopped there: no network was trained, and the Huawei
+  recordings were not downloaded. Reported in `headroom/README.md`.
 
 ### Changed
 
