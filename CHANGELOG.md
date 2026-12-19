@@ -101,7 +101,11 @@ releases; milestones are git tags.
   discussion, conclusion, AI-use statement and number checks changed to match.
 - `headroom/PLAN_FORESIGHT.md`: the approved plan for a second attempt, with a teacher that knows the next
   two minutes of traffic, a new training goal and a stricter stopping point. Published before any of it
-  runs.
+  runs (pull request #16).
+- The trials of that plan, on 2026-12-19: `headroom/foresight.py` and 22 tests. Nine networks were trained in
+  three settings, and the tuned rule beats all three. The best is 0.0772 behind, and the plan required a lead
+  of 0.02, so the work stopped. Recorded training traffic (with the old teacher) and the new training goal both made
+  the networks worse. Reported in `headroom/README.md`.
 
 ### Changed
 

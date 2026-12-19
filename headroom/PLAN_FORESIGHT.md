@@ -1,8 +1,13 @@
 # Plan: can the networks learn to see jumps coming?
 
-**Status: approved by the author on 2026-12-19 ("Approve and publish"), as drafted on 2026-12-18. No
-network has been trained for it and nothing has been downloaded. Nothing runs before this plan is on
-`main`.**
+**Status: approved by the author on 2026-12-19 ("Approve and publish"), as drafted on 2026-12-18. Nothing
+ran before the plan was on `main`.**
+
+**Stopped on 2026-12-19 at the stopping point (Section 5).** The best setting, C, scored -0.5656 and
+-0.6628 was needed. It was also behind the rule on Azure alone. The final networks were not trained, and
+the Huawei recordings were not downloaded. The numbers are in
+[README.md](README.md#second-attempt-with-a-teacher-that-knows-the-future-stopped-after-the-trials). The
+text below is the plan as approved.
 
 [PLAN_REAL_TRAFFIC.md](PLAN_REAL_TRAFFIC.md) stopped at its first check. Its new teacher led the best
 simple rule by 0.0129, and 0.03 was needed. This is a second attempt with a different teacher. It is

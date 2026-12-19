@@ -355,20 +355,84 @@ What the numbers say. Only the comparison with 0.03 was planned; the rest descri
   see.
 - **There is room, but only for a controller that sees jumps coming.** A planner that knows the next
   two minutes costs about 11% less than the rule. No real controller has that information.
-- **Not tested:** whether recorded training traffic would help the networks.
+- **Not tested here:** whether recorded training traffic would help the networks. The second attempt
+  below tested it.
 
 For the three rows with every column filled in, all 400 windows were recomputed in the frozen
 simulator, and the costs match the fast copy exactly. The code for the later steps is written and tested, but it has never been run on
 real data. The Huawei recordings can still be used for a future test.
 
-**Next:** [PLAN_FORESIGHT.md](PLAN_FORESIGHT.md), a second attempt with a teacher that knows the next two
-minutes of traffic. Approved on 2026-12-19, not run yet.
+## Second attempt, with a teacher that knows the future: stopped after the trials
+
+[PLAN_FORESIGHT.md](PLAN_FORESIGHT.md) set the first plan's stop aside for two of its settings and added
+a third, F. It was public before anything ran. Nine networks were trained, three for each of B, C and F.
+The best setting had to lead the rule by 0.02 on the 400 development windows, and also lead it on the
+Azure windows alone. Only then would ten final networks be trained and tested on new recordings.
+
+### Result, 2026-12-19
+
+**No setting passed, so the work stopped. The rule beats all of them, and the Huawei recordings were not
+downloaded.** The best setting, C, is 0.0772 behind the rule (95% interval 0.0329 to 0.1214), which is
+about 8% more cost. It is also behind on Azure alone, by 0.0694.
+
+| Setting | Teacher | Training goal | Training traffic | Both | Azure | World Cup | SLO + failure | Pod-seconds |
+|---|---|---|---|---|---|---|---|---|
+| **The rule** | | | | **-0.6428** | -0.6346 | -0.6510 | 1,874.0 | 31,868 |
+| C | Knows the future | Current | Half recorded | -0.5656 | -0.5652 | -0.5660 | 1,828.9 | 35,505 |
+| A (earlier networks) | Steady | Current | Generated | -0.5606 | -0.4973 | -0.6239 | 1,918.6 | 27,568 |
+| F | Knows the future | New | Half recorded | -0.5014 | -0.4868 | -0.5159 | 1,826.5 | 42,542 |
+| B | Steady | Current | Half recorded | -0.4946 | -0.4672 | -0.5219 | 1,930.9 | 27,543 |
+
+Scores are means of three networks, lower is better, and the last two columns are means per window. The
+rule is the opponent of the first attempt, on the same windows.
+
+What the numbers say. Only the stopping point was planned as a test; the rest describes it. With three
+networks per setting, the intervals are rough.
+
+| Comparison | Difference | 95% interval |
+|---|---|---|
+| Recorded traffic, with the steady teacher (B against A) | +0.0660, worse | [+0.0448, +0.0873] |
+| A teacher that knows the future (C against B) | -0.0710, better | [-0.1253, -0.0168] |
+| The new training goal (F against C) | +0.0642, worse | [+0.0461, +0.0824] |
+
+- **The two changes in C cancel out.** It ends only 0.005 ahead of the networks from before.
+- **C loses on quiet traffic.** It is cheaper than the rule on 270 of the 400 windows, and the median gap
+  is -0.0113. But on the quarter with the least traffic it runs 2.1 times as many pods as the rule, and
+  the mean gap there is +0.326. On the other three quarters it lies between -0.021 and +0.002.
+- **A and B make the opposite mistake.** On that quarter they run 17% to 18% fewer pods than the rule, and
+  have 25% to 28% more SLO and failure cost.
+- **F runs more pods for nothing.** It uses 20% more pod-seconds than C for the same SLO and failure cost.
+  The made-up example in the plan, where the new goal was right, did not carry over.
+
+Why C and F keep so many pods on quiet traffic was not tested.
+
+### Against the predictions in the plan
+
+| Prediction | Outcome |
+|---|---|
+| The work stops here: more likely than not | Right |
+| Recorded traffic alone (B) does not help much | It made the networks worse |
+| F is the best of the three | Wrong: C is, and F is well behind it |
+| C keeps too few pods | Wrong: it keeps more than the rule |
+| F learns to keep spare pods at the right level | Wrong: it keeps too many |
+
+### Checks
+
+- The scores come from the frozen simulator. A separate calculation from the raw costs gives the same
+  means, and 45 network episodes replayed in the fast copy differ by less than one part in 10^14.
+- Drawing owners, days and networks again 20,000 times gives [+0.0368, +0.1200] for C against the rule.
+- Every network trained for all 12 rounds, and the code did not change during the training.
+
+The 400 development windows are now used up. Every Azure owner that is busy enough has been used too, so
+another attempt would need new recordings to choose its settings on. The Huawei recordings are still
+unopened.
 
 ## Results in this folder
 
 `results/` holds the outputs behind the tables above: `validation_*.json` (21 validation
 traces), `tuned_rule.json`, `check.json` (the judging), `check_replay.json`, `unfamiliar.json` (the
-test on unfamiliar conditions) and `real_traffic_teacher.json` (the check of the new teacher).
+test on unfamiliar conditions), `real_traffic_teacher.json` (the check of the new teacher) and
+`foresight_trials.json` (the trials of the second attempt, with the networks' hashes).
 `validation_foresight.json` leaves out the 360-step schedules. The trained networks, logs and
 development trials stay in `~/rl_autoscaler_artifacts/headroom`.
 
@@ -404,4 +468,11 @@ For training on real traffic. It needs the downloads above and stopped after the
 $P -B -m headroom.real_traffic build
 $P -B -m headroom.real_traffic rules
 $P -B -m headroom.real_traffic teacher    # about 15 minutes
+```
+
+For the second attempt. It needs `build` and `rules` from above and stopped after the second command:
+
+```bash
+$P -B -m headroom.foresight trial --setting B --run 0    # B, C and F with runs 0, 1 and 2; rerun to resume
+$P -B -m headroom.foresight choose    # about 8 minutes, once
 ```
