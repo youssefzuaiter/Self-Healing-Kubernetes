@@ -316,11 +316,59 @@ So the earlier win repeats on new generated traffic, and it survives slower pods
 
 These windows are now spent. Nothing should be tuned on them and then tested on them.
 
+## Training on real traffic: stopped at the first check
+
+[PLAN_REAL_TRAFFIC.md](PLAN_REAL_TRAFFIC.md) set out to train the networks on recorded traffic with a
+teacher that expects traffic to move. It was public before anything ran. Its first check comes before
+any training: the new teacher, run as a controller, must be at least 0.03 better than the best simple
+rule on 400 development windows. Networks have kept about half of their teacher's lead, so a smaller
+lead would leave them nothing that the final test could detect.
+
+### Result, 2026-12-18
+
+**The new teacher did not pass, so the work stopped. No network was trained, and the Huawei
+recordings were not downloaded.** Its lead is 0.0129, and the 95% interval of the difference,
+[-0.0339, +0.0080], includes 0.
+
+| 400 development windows | Both | Azure (100 owners) | World Cup (10 days) | SLO + failure | Pod-seconds |
+|---|---|---|---|---|---|
+| **New teacher (best of five)** | -0.6557 | -0.6124 | -0.6990 | 1,813.3 | 34,801 |
+| **Best simple rule (the opponent)** | -0.6428 | -0.6346 | -0.6510 | 1,874.0 | 31,868 |
+| HPA rule, target 0.70 (`sim_hpa`) | -0.6406 | -0.6223 | -0.6590 | | |
+| Old teacher | -0.4271 | -0.4007 | -0.4535 | | |
+| Planner that knows the future | -0.7570 | -0.7869 | -0.7270 | 1,798.1 | 27,614 |
+
+The first three columns are scores, lower is better, and the last two are means per window. The
+opponent is an HPA rule with target 0.62 and tolerance 0.15, the best of 2,979 settings of two rules
+on 974 training windows.
+
+What the numbers say. Only the comparison with 0.03 was planned; the rest describes it.
+
+- **Expecting movement fixed most of the teacher's problem.** It went from far behind the rule
+  (+0.2157) to level with it or slightly ahead. This was measured on the teacher, not on networks.
+- **The lead depends on the source.** The new teacher is ahead on the World Cup (-0.0480, interval
+  [-0.0666, -0.0295]) and not on Azure (+0.0221, interval [-0.0154, +0.0597]).
+- **It is cheaper on 299 of the 400 windows,** but on 53 it costs over 10% more. It runs 9% more pods
+  than the rule and has 3% less SLO and failure cost.
+- **The comparison flatters the new teacher.** Its finishing rule is the best of five on these same
+  windows, and 46% of its stretches come from later in the window, which no controller in use could
+  see.
+- **There is room, but only for a controller that sees jumps coming.** A planner that knows the next
+  two minutes costs about 11% less than the rule. No real controller has that information.
+- **Not tested:** whether recorded training traffic would help the networks.
+
+For the three rows with every column filled in, all 400 windows were recomputed in the frozen
+simulator, and the costs match the fast copy exactly. The code for the later steps is written and tested, but it has never been run on
+real data. The Huawei recordings can still be used for a future test.
+
+**Next:** [PLAN_FORESIGHT.md](PLAN_FORESIGHT.md), a second attempt with a teacher that knows the next two
+minutes of traffic. Approved on 2026-12-19, not run yet.
+
 ## Results in this folder
 
 `results/` holds the outputs behind the tables above: `validation_*.json` (21 validation
-traces), `tuned_rule.json`, `check.json` (the judging), `check_replay.json` and
-`unfamiliar.json` (the test on unfamiliar conditions).
+traces), `tuned_rule.json`, `check.json` (the judging), `check_replay.json`, `unfamiliar.json` (the
+test on unfamiliar conditions) and `real_traffic_teacher.json` (the check of the new teacher).
 `validation_foresight.json` leaves out the 360-step schedules. The trained networks, logs and
 development trials stay in `~/rl_autoscaler_artifacts/headroom`.
 
@@ -348,4 +396,12 @@ SSL_CERT_FILE=/etc/ssl/cert.pem $P -B -m headroom.recordings fetch    # about 1.
 $P -B -m headroom.recordings build
 $P -B -m headroom.unfamiliar lock
 $P -B -m headroom.unfamiliar score    # once, after the lock is on GitHub's main
+```
+
+For training on real traffic. It needs the downloads above and stopped after the third command:
+
+```bash
+$P -B -m headroom.real_traffic build
+$P -B -m headroom.real_traffic rules
+$P -B -m headroom.real_traffic teacher    # about 15 minutes
 ```

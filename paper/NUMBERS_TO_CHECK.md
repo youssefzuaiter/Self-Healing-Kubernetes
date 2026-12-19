@@ -6,8 +6,8 @@ in that folder. The IDs match `paper/check_numbers.py`.
 
 ## How to check
 
-1. **Run the script (2 minutes).** It recomputes 98 values from the result files and prints
-   OK or DIFFERS for each. On 2026-12-17 every check matched. The AI assistant wrote it, so
+1. **Run the script (2 minutes).** It recomputes 102 values from the result files and prints
+   OK or DIFFERS for each. On 2026-12-18 every check matched. The AI assistant wrote it, so
    it shows the paper matches the files. It is not a check you did yourself.
    ```bash
    python3 -I paper/check_numbers.py
@@ -121,6 +121,17 @@ The same numbers appear in the abstract and in Sections 1, 9 and 10. The result 
 | F21–F23 | Summed cost; the 36 bad windows | Section 8 | Script only | ☐ |
 | F24 | Table 5 | Table 5 | `secondary`, each setting's `against_tuned_rule` | ☐ |
 
+## H. Section 8, the second planner (added 2026-12-18)
+
+The result file is `headroom/results/real_traffic_teacher.json`, with the scores per window.
+
+| ID | Claim | Paper says | Where to look | ✓ |
+|---|---|---|---|---|
+| F25 | Development windows | 300 from 100 owners, 100 from 10 days | `by_window`, count `source` and `unit` | ☐ |
+| F26 ★ | The planner did not pass | lead 0.0129; [−0.0339, +0.0080] | `first_stopping_point`; `against_opponent`, `new_teacher` | ☐ |
+| F27 | The first planner; the new futures alone | 0.2157; 0.1663 | `against_opponent`, `steady_planner`; its score minus the `development` score for target 0.9 in `teacher_settings_tried` | ☐ |
+| F28 | The planner that knows two minutes | 0.1142 | `against_opponent`, `planner_that_knows` | ☐ |
+
 ## D. Dates and tests (by hand)
 
 This command lists every push to GitHub with its time in UTC:
@@ -135,6 +146,7 @@ gh api "repos/youssefzuaiter/Self-Healing-Kubernetes/activity?per_page=100&direc
 | D3 | Stage 3 spec reached GitHub only with its results | 2026-12-07 | `stage-3` branch created 08:26:37 UTC at `8dbba42` | ☐ |
 | D4 | Tests | 1,288 | 1,070 + 110 + 108; `results/stage3/gate3b` report §1, "Gate checks" | ☐ |
 | D5 | Section 8's plan and lock were public before its training, downloads and scoring | 2026-12-17 | `main` updated by pull request 12 at 10:20:02 UTC and by pull request 13 at 12:51:34 UTC. First training file at 10:33, first download finished at 11:21, scoring 12:52:52 UTC (file times on the author's computer, which nothing independent confirms) | ☐ |
+| D6 | The second planner's plan was merged before any of it ran | 2026-12-18 | `main` updated by pull request 15 at 14:07:42 UTC. First output file at 14:19, the check ran from 14:24 to 14:39 UTC (file times on the author's computer, which nothing independent confirms) | ☐ |
 
 To count the tests without running them, use the Stage 2 environment:
 ```bash
@@ -151,3 +163,4 @@ To count the tests without running them, use the Stage 2 environment:
 | E1 | M3-self-loop parameters that never learn; parameter range | 17,664 of 52,933; 52,933–54,197 | `docs/SPEC_03_RL_TRAINING.md` lines 215 and 240–242 | ☐ |
 | E2 | Drop in critic fit under F2; F123's fit | 0.18–0.20 (M4), 0.28–0.30 (M3-self-loop); 0.445 | `results/stage3/gate3b` report §5, "Mean minus F0" column | ☐ |
 | E3 | Zhang et al. (2026): six algorithms, 70% CPU target, five seeds, 50,000 steps. Ours is "about 20 times" theirs | 1,036,800 ÷ 50,000 = 20.7 | The preprint itself, arXiv:2605.26418, §5 Limitations | ☐ |
+| E4 | The second planner: settings and windows the rule was tuned on; share of stretches from later in the window | 2,979; 974; almost half (46%) | `headroom/README.md`, "Training on real traffic"; recomputed on 2026-12-18 from `rule_grid`, `windows` and `stretches` in `headroom/real_traffic.py` | ☐ |

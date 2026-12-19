@@ -89,6 +89,11 @@ Notes for the author, not paper text:
     that rounding noise had counted as wins.
   - The AI-use statement has new text. The author confirmed it as accurate on 2026-12-18: see
     AI_USE_DISCLOSURE.md.
+- 2026-12-18, the second planner (headroom/PLAN_REAL_TRAFFIC.md), stopped at its first check, is in:
+  - Section 8 ends with a note on it. Sections 9 and 10 and appendix item H changed to match. The
+    abstract, the introduction and the contributions are unchanged.
+  - The AI-use statement says two new things. The author confirmed them as accurate on
+    2026-12-18: see AI_USE_DISCLOSURE.md.
 -->
 
 # Do Graph-Based PPO Autoscalers Beat Simple Rules? A Negative Result Under a Protocol Fixed in Advance
@@ -761,6 +766,30 @@ happen.
 - **The same simulator.** The traffic is recorded, but every controller still runs in our model of
   a mesh.
 
+**A first attempt at a repair, stopped early.** The planner assumes that traffic stays steady, and
+recorded traffic does not. So we built a second planner that prices each action as its mean cost over
+eight futures. Each future is a two-minute stretch from another moment of the same window, scaled to
+the current level. Its plan was merged on 2026-12-18, before any of it ran. Training could start only
+if the planner itself, run as a controller, led the best simple rule by at least 0.03, because the
+networks of Section 7 kept only about half of their teacher's lead.
+
+We compared them on 400 development windows: 300 from 100 Azure owners that the test above did not
+use, and 100 from 10 of its World Cup days. The rule was an HPA rule, the best of 2,979 settings of
+two rules on 974 windows from other owners and days.
+- **The planner did not pass.** It scored −0.6557 against −0.6428 for the rule. The lead is 0.0129,
+  and the 95% interval of the difference, [−0.0339, +0.0080], includes zero. It led on the World Cup
+  (−0.0480) and not on Azure (+0.0221). We trained no network on it.
+- **The comparison favours the planner.** The rule that completes its lookahead was the best of five
+  on these same windows. Almost half of its stretches come from later in the window, which no
+  controller in use could see.
+- **The steady-traffic assumption did cost the first planner.** That planner trailed the same rule by
+  0.2157. With its finishing rule unchanged, the new futures alone recover 0.1663 of this.
+- **There is room, but it needs foresight.** A planner that knows the next two minutes of traffic led
+  the rule by 0.1142.
+
+Whether recorded training traffic would help the networks remains untested. We did not download the
+recordings that were set aside for the final test.
+
 ## 9 Discussion and threats to validity
 
 **Why might the rules beat PPO here?** Section 7 removes two explanations. On the generator's
@@ -795,12 +824,13 @@ directly.
    formally. Dulac-Arnold et al. (2021)<!--ref:dulacarnold2021challenges--> formalize
    challenges that real-world systems pose for RL.
 
-**Why might the win not carry over?** Section 8 does not test this, but its results fit one
-explanation. The planner assumes that traffic stays at the last step's mean. Six of the seven
+**Why might the win not carry over?** We did not test this on the networks, but the results of
+Section 8 fit one explanation. The planner assumes that traffic stays at the last step's mean. Six of the seven
 training families have no random noise, so the assumption costs little there. Recorded traffic
 moves all the time, and there the planner itself loses to the tuned rule, by 0.1577. A network that
 copies it learns to keep little spare capacity. A utilization target keeps some spare capacity
-whatever the traffic does.
+whatever the traffic does. Dropping the assumption and retuning the planner brought it about level
+with the best rule, but not clearly past it.
 
 **Three objections.**
 - **Scope.** The claim covers PPO in this simulator against these baselines. It is not a
@@ -877,9 +907,10 @@ Under a plan published in advance, ten such networks lost to the same rule on re
 serverless traffic, by about 3.8% on average. In this study, the simple rules remain the better
 choice for traffic that the training did not cover.
 
-Two steps follow. The first is a teacher that plans for uncertain traffic instead of steady
-traffic, with recorded traffic among the training traces. Any result needs recordings that nobody
-has used yet, because the windows of Section 8 are spent. The second is to relax the perfect
+A teacher that expects traffic to move was not enough. On development windows it only about matched
+the best simple rule, so we stopped before training networks on it (Section 8). Two steps follow. The
+first is a teacher that anticipates jumps in traffic, tested on recordings that nobody has used yet,
+because the windows of Section 8 are spent. The second is to relax the perfect
 teacher, by planning in a learned or deliberately wrong model. Residual RL
 (Johannink et al., 2019)<!--ref:johannink2019residual--> is an untested alternative. It
 learns a correction on top of a rule, so it starts from the rule's low pod count. Systems
@@ -927,8 +958,9 @@ tools named in the AI-use statement, under the author's direction.
 - **Claude Code (Anthropic)** wrote the specifications from those designs. It implemented
   the simulator, the safety shield, the synthetic workload generators, and the training,
   evaluation and analysis code with its tests. It proposed the Stage 3 diagnoses, fixes
-  and exit rule, the follow-up in Section 7 with its judging rules, and the test in Section 8
-  with its plan, its pass rule and its two recordings. It wrote the code that turns the
+  and exit rule, the follow-up in Section 7 with its judging rules, the test in Section 8
+  with its plan, its pass rule and its two recordings, and the second planner in Section 8 with
+  its plan and its stopping rule. It wrote the code that turns the
   recordings into traffic. It interpreted the results and proposed the explanations in Section 9.
   It searched and summarized the literature, identified the research gap, checked every
   citation against Crossref, the arXiv API or a publisher record, and formatted the
@@ -944,7 +976,8 @@ it, choosing among AI-proposed options. The follow-up in Section 7 had no specif
 The author approved the planner study, the two training rounds and the fine-tuning before
 each one ran; Claude Code added the comparison with the PPO networks while drafting. The author
 approved the plan of the test in Section 8, with its training runs and downloads, before any of
-them ran, and merged the plan and the lock into the public repository before scoring. Checking
+them ran, and merged the plan and the lock into the public repository before scoring. The author
+also approved and merged the plan of the second planner before any of it ran. Checking
 relied on automated tests and mutation checks, cross-review between the AI tools, and a script that recomputes the reported
 numbers from the result files. The author approved stages on the basis of these checks
 and did not re-check results or text by hand. Every number in the paper comes from
@@ -1208,4 +1241,5 @@ https://doi.org/10.1145/3445814.3446693
   traces, the rules written before scoring, per-run scores, and the gap by traffic family with
   standard errors.
 - **H.** The test on real traffic: the plan, the choice of windows, per-network scores, the
-  steady and unsteady windows apart, and the 102 tests of the follow-up's code.
+  steady and unsteady windows apart, the five versions of the second planner, and the 134 tests of
+  the follow-up's code.
