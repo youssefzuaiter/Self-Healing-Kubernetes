@@ -28,7 +28,7 @@ runs on a real Kubernetes cluster.**
 | Follow-up | `headroom/`: a planner, and networks trained to copy it | Exploratory, done. Not a stage, no signed-off specification: [report](headroom/README.md) |
 | Follow-up test | The same networks on recorded real traffic and in a changed simulator, 102 tests in `headroom/` | Scored once. The win does not hold on real traffic: [plan](headroom/PLAN_UNFAMILIAR.md), [result](headroom/README.md#test-on-unfamiliar-conditions) |
 | Follow-up training | A teacher that expects traffic to move, then training on recorded traffic, 32 more tests | Stopped at its first check. The new teacher did not beat the best simple rule by the required margin, so no network was trained: [plan](headroom/PLAN_REAL_TRAFFIC.md), [result](headroom/README.md#training-on-real-traffic-stopped-at-the-first-check) |
-| Second attempt | Networks that learn from a planner that knows the next two minutes of traffic | Plan approved, not run yet: [plan](headroom/PLAN_FORESIGHT.md) |
+| Second attempt | Networks that learn from a planner that knows the next two minutes of traffic | Nine trial networks trained, 22 more tests. Stopped: the tuned rule beats every setting, so nothing was tested on new recordings: [plan](headroom/PLAN_FORESIGHT.md), [result](headroom/README.md#second-attempt-with-a-teacher-that-knows-the-future-stopped-after-the-trials) |
 | Paper | [Full draft](paper/DRAFT.md) and a [short version](paper/euromlsys2027/main.pdf) | Draft, not submitted |
 
 The frozen Stage 1A/1B code is tagged `stage-1b-frozen`. Stage 2 work happened on the
@@ -512,8 +512,8 @@ python -B -m rl3.launcher select-screening --output-dir ~/autoscaler-stage3-scre
 
 ### Follow-up
 
-The follow-up uses the Stage 2 environment and a C compiler (`cc`). Run its 134 tests in their
-own process. Expected: `134 passed`, in about 5 minutes on an Apple M2.
+The follow-up uses the Stage 2 environment and a C compiler (`cc`). Run its 156 tests in their
+own process. Expected: `156 passed`, in about 6 minutes on an Apple M2.
 
 ```bash
 python -B -m pytest -q -p no:cacheprovider -o python_files='check_*.py' headroom
