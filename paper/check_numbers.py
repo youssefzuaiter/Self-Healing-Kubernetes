@@ -605,6 +605,44 @@ for i, (k, paper_row) in enumerate(table5.items(), start=1):
     check(f"F24.{i}", f"Table 5 row {k}: D (SE), interval, reading", paper_row,
           " ".join(outcome(m, se, 0.95 if k == "unchanged" else 1 - 0.05 / 4)))
 
+# ---------------------------------------------------------------- the second planner, stopped
+section("Section 8, the second planner (development windows)")
+second = load(HEAD / "real_traffic_teacher.json")
+dev = second["by_window"]
+
+
+def dev_gap(name: str, other: str | None = "opponent") -> tuple[float, float, dict]:
+    """S of one controller, minus another's, averaged as D is; its standard error; each recording alone."""
+    groups = {s: defaultdict(list) for s in ("azure", "world_cup")}
+    for w in dev:
+        groups[w["source"]][w["unit"]].append(w[name] - (w[other] if other else 0.0))
+    means = {s: [statistics.fmean(v) for v in g.values()] for s, g in groups.items()}
+    alone = {s: statistics.fmean(v) for s, v in means.items()}
+    error = math.sqrt(sum(statistics.variance(v) / len(v) for v in means.values())) / 2
+    return statistics.fmean(alone.values()), error, alone
+
+
+check("F25", "Development windows; from Azure owners; from World Cup days; owners also in the test",
+      "400; 300 from 100; 100 from 10; 0",
+      f"{len(dev)}; " + "; ".join(f"{sum(w['source'] == s for w in dev)} from "
+                                  f"{len({w['unit'] for w in dev if w['source'] == s})}" for s in ("azure", "world_cup"))
+      + f"; {len({w['unit'] for w in dev if w['source'] == 'azure'} & {u[1] for u in units if u[0] == 'azure'})}")
+lead, lead_se, lead_alone = dev_gap("new_teacher")
+check("F26", "S of the second planner and of the rule; difference, interval; each recording alone",
+      "−0.6557, −0.6428; −0.0129 [−0.0339, +0.0080]; World Cup −0.0480, Azure +0.0221",
+      f"{signed(dev_gap('new_teacher', None)[0])}, {signed(dev_gap('opponent', None)[0])}; "
+      + interval(lead, [lead - z * lead_se, lead + z * lead_se])
+      + f"; World Cup {signed(lead_alone['world_cup'])}, Azure {signed(lead_alone['azure'])}")
+same_finish = next(t["development"] for t in second["teacher_settings_tried"] if t["targets"] == [0.9] * 4)
+check("F27", "The first planner behind the rule; recovered by the new futures alone; settings tried",
+      "0.2157; 0.1663; 5",
+      f"{dev_gap('steady_planner')[0]:.4f}; {dev_gap('steady_planner', None)[0] - same_finish:.4f}; "
+      f"{len(second['teacher_settings_tried'])}")
+check("F28", "Lead of the planner that knows two minutes of traffic; lead needed; teacher's lead the networks kept",
+      "0.1142; 0.03; about half",
+      f"{-dev_gap('planner_that_knows')[0]:.4f}; {second['first_stopping_point']['needed']}; "
+      + ("about half" if 0.45 < 0.0167 / 0.0343 < 0.55 else "not half"))
+
 print(f"\n{failures} check(s) differ." if failures else "\nEvery check matches.")
-print("Not covered here, check by hand: D1–D5 and E1–E3 in paper/NUMBERS_TO_CHECK.md.")
+print("Not covered here, check by hand: D1–D6 and E1–E4 in paper/NUMBERS_TO_CHECK.md.")
 sys.exit(1 if failures else 0)

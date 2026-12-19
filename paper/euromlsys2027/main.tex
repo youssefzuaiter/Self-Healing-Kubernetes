@@ -397,6 +397,15 @@ clear difference.
 \para{Limits.} There are only two recordings, from 1998 and 2019, and neither records a microservice
 mesh. The level of the traffic and its noise within a minute are our choices, and every controller still runs in our simulator.
 
+\para{A first attempt at a repair, stopped early.} The planner assumes steady traffic. We built a second
+planner that instead prices each action over eight futures, two-minute stretches from other moments of
+the same window. Its plan, public before it ran, allowed training on it only if the planner itself led
+the best simple rule by 0.03. On 400 development windows it led by 0.0129, and the 95\% interval of the
+difference, [\minus0.0339, +0.0080], includes zero, so we trained no network on it. Even this
+comparison favours the planner, because almost half of its stretches come from later in the window. The
+first planner trailed the same rule by 0.2157, and one that knows the next two minutes of traffic led it
+by 0.1142. So there is room, but it needs foresight.
+
 \section{Related work}
 
 \para{Autoscaling.} Beyond threshold and utilization rules, model-based autoscalers such as
@@ -445,10 +454,11 @@ hypotheses fit the results, and none was tested directly:
   more steps later~\cite{katsikopoulos2003delays,dulacarnold2021challenges}.
 \end{itemize}
 
-\para{Why might the imitation win not carry over?} We did not test this, but one explanation fits. The planner
-assumes that traffic stays at the last step's mean. That costs little on the training traffic, which
+\para{Why might the imitation win not carry over?} We did not test this on the networks, but one explanation
+fits. The planner assumes that traffic stays at the last step's mean. That costs little on the training traffic, which
 is mostly free of random noise. Recorded traffic moves all the time, and there the planner itself
-loses to the tuned rule. A network that copies it learns to keep little spare capacity.
+loses to the tuned rule. A network that copies it learns to keep little spare capacity. Dropping the
+assumption and retuning the planner brought it about level with the best rule, but not clearly past it.
 
 \para{Did PPO simply fail to train?} The evidence speaks against a trivial failure. Every
 configuration was tuned on a fixed grid, and each run had about 20 times the budget of the closest
@@ -481,16 +491,17 @@ rules on raw total cost.
 
 In a simulated five-service mesh, PPO autoscalers lost to simple rules by over-provisioning, and
 three targeted fixes did not change this. Copying a planner, the same network beat a tuned rule by a
-small margin on the training generator's traffic, but it lost to that rule on recorded traffic. The
-next steps are a teacher that plans for uncertain traffic, a test on recordings that nobody has used
-yet, and a teacher that does not know the system exactly.
+small margin on the training generator's traffic, but it lost to that rule on recorded traffic. A
+planner that expects traffic to move only about matched the best simple rule. The next steps are a
+teacher that anticipates jumps in traffic, a test on recordings that nobody has used yet, and a teacher
+that does not know the system exactly.
 
 \section*{Acknowledgments and AI use}
 
 Generative AI tools did most of this work. Gemini and ChatGPT proposed the research idea and the
 designs of the simulator, workloads, baselines and main training protocol. Claude Code wrote the
 specifications, the code, the tests, the analysis and this manuscript, and proposed the fixes,
-the follow-up and the test on real traffic. The author chose among the proposals and approved each study before it ran, except
+the follow-up, the test on real traffic and the second planner. The author chose among the proposals and approved each study before it ran, except
 that Claude Code added the PPO row of Table~\ref{tab:followup} while drafting. Checking relied on
 automated tests and a script that recomputes the reported numbers from the result files. The
 author did not re-check results or text by hand, and takes full responsibility for the content.
@@ -516,8 +527,9 @@ The author used generative AI tools for most of this work:
 \item \textbf{Claude Code (Anthropic)} wrote the specifications from those designs. It implemented
   the simulator, the safety shield, the synthetic workload generators, and the training,
   evaluation and analysis code with its tests. It proposed the Stage 3 diagnoses, fixes
-  and exit rule, the follow-up in Section~\ref{sec:followup} with its judging rules, and the test in
-  Section~\ref{sec:real} with its plan, its pass rule and its two recordings. It wrote the code that
+  and exit rule, the follow-up in Section~\ref{sec:followup} with its judging rules, the test in
+  Section~\ref{sec:real} with its plan, its pass rule and its two recordings, and the second planner
+  in Section~\ref{sec:real} with its plan and its stopping rule. It wrote the code that
   turns the recordings into traffic. It interpreted the results and proposed the explanations in
   Section~\ref{sec:discussion}. It searched and summarized the literature, identified the research gap, checked every
   citation against Crossref, the arXiv API or a publisher record, and formatted the
@@ -534,7 +546,8 @@ it, choosing among AI-proposed options. The follow-up in Section~\ref{sec:follow
 The author approved the planner study, the two training rounds and the fine-tuning before
 each one ran; Claude Code added the comparison with the PPO networks while drafting. The author
 approved the plan of the test in Section~\ref{sec:real}, with its training runs and downloads, before
-any of them ran, and merged the plan and the lock into the public repository before scoring. Checking
+any of them ran, and merged the plan and the lock into the public repository before scoring. The author
+also approved and merged the plan of the second planner before any of it ran. Checking
 relied on automated tests and mutation checks, cross-review between the AI tools, and a script that recomputes the reported
 numbers from the result files. The author approved stages on the basis of these checks
 and did not re-check results or text by hand. Every number in the paper comes from
@@ -554,7 +567,8 @@ times date it before those runs. The follow-up's rules were first pushed with it
 of the test on real traffic was pushed and merged on 2026-12-17, before its training runs and
 downloads. It changed once after that, still before any training: one run was replaced, because an
 earlier trial had used half of its training traces. The lock on the code, networks and windows
-followed the same day, before scoring. Nothing was deposited with an external registry or reviewed in advance.
+followed the same day, before scoring. The plan of the second planner was pushed and merged on
+2026-12-18, before any of it ran. Nothing was deposited with an external registry or reviewed in advance.
 
 \section{The repair study, arm by arm}
 \label{app:screening}
