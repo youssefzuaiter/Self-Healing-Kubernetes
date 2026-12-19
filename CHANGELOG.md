@@ -97,6 +97,11 @@ releases; milestones are git tags.
   A teacher that expects traffic to move leads the best simple rule by 0.0129 on 400 development
   windows, and the plan required 0.03. The work stopped there: no network was trained, and the Huawei
   recordings were not downloaded. Reported in `headroom/README.md`.
+- A note on that result in both versions of the paper, at the end of the section on real traffic. The
+  discussion, conclusion, AI-use statement and number checks changed to match.
+- `headroom/PLAN_FORESIGHT.md`: the approved plan for a second attempt, with a teacher that knows the next
+  two minutes of traffic, a new training goal and a stricter stopping point. Published before any of it
+  runs.
 
 ### Changed
 

@@ -350,6 +350,9 @@ What the numbers say. Only the comparison with 0.03 was planned; the rest descri
   [-0.0666, -0.0295]) and not on Azure (+0.0221, interval [-0.0154, +0.0597]).
 - **It is cheaper on 299 of the 400 windows,** but on 53 it costs over 10% more. It runs 9% more pods
   than the rule and has 3% less SLO and failure cost.
+- **The comparison flatters the new teacher.** Its finishing rule is the best of five on these same
+  windows, and 46% of its stretches come from later in the window, which no controller in use could
+  see.
 - **There is room, but only for a controller that sees jumps coming.** A planner that knows the next
   two minutes costs about 11% less than the rule. No real controller has that information.
 - **Not tested:** whether recorded training traffic would help the networks.
@@ -357,6 +360,9 @@ What the numbers say. Only the comparison with 0.03 was planned; the rest descri
 For the three rows with every column filled in, all 400 windows were recomputed in the frozen
 simulator, and the costs match the fast copy exactly. The code for the later steps is written and tested, but it has never been run on
 real data. The Huawei recordings can still be used for a future test.
+
+**Next:** [PLAN_FORESIGHT.md](PLAN_FORESIGHT.md), a second attempt with a teacher that knows the next two
+minutes of traffic. Approved on 2026-12-19, not run yet.
 
 ## Results in this folder
 
