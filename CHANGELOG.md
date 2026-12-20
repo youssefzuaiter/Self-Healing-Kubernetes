@@ -108,6 +108,9 @@ releases; milestones are git tags.
   the networks worse. Reported in `headroom/README.md` (pull request #17).
 - That result in both versions of the paper, with a new Table 6 in the full one. The discussion, conclusion,
   AI-use statement and number checks changed to match.
+- `paper/archive/`: the script that builds the public archive of trained networks and run records, its README,
+  a checker for downloads, and the upload steps. The archive itself is not published yet, so the paper still
+  has no DOI for it.
 
 ### Changed
 
