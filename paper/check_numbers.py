@@ -611,10 +611,10 @@ second = load(HEAD / "real_traffic_teacher.json")
 dev = second["by_window"]
 
 
-def dev_gap(name: str, other: str | None = "opponent") -> tuple[float, float, dict]:
+def dev_gap(name: str, other: str | None = "opponent", windows: list[dict] = dev) -> tuple[float, float, dict]:
     """S of one controller, minus another's, averaged as D is; its standard error; each recording alone."""
     groups = {s: defaultdict(list) for s in ("azure", "world_cup")}
-    for w in dev:
+    for w in windows:
         groups[w["source"]][w["unit"]].append(w[name] - (w[other] if other else 0.0))
     means = {s: [statistics.fmean(v) for v in g.values()] for s, g in groups.items()}
     alone = {s: statistics.fmean(v) for s, v in means.items()}
@@ -643,6 +643,49 @@ check("F28", "Lead of the planner that knows two minutes of traffic; lead needed
       f"{-dev_gap('planner_that_knows')[0]:.4f}; {second['first_stopping_point']['needed']}; "
       + ("about half" if 0.45 < 0.0167 / 0.0343 < 0.55 else "not half"))
 
+# ---------------------------------------------------------------- the second attempt, stopped
+section("Section 8, the second attempt (the same windows)")
+trials = load(HEAD / "foresight_trials.json")
+runs = trials["by_window"]
+check("F29", "The same windows as before; networks per setting", "400; 3, 3, 3, 3",
+      f"{sum(a['sha256'] == b['sha256'] for a, b in zip(dev, runs, strict=True))}; "
+      + ", ".join(str(len(trials["by_network"][s])) for s in "ABCF"))
+
+
+def trial_gap(name: str, other: str) -> tuple[float, float]:
+    """The difference, and its standard error over owners or days and over networks."""
+    gap, se, _ = dev_gap(name, other, runs)
+    mine, theirs = trials["by_network"][name], trials["by_network"].get(other, [0.0] * 3)
+    return gap, math.hypot(se, statistics.stdev(a - b for a, b in zip(mine, theirs, strict=True)) / math.sqrt(len(mine)))
+
+
+table6 = {  # S both, Azure, World Cup, gap, SLO + failure, pod-s
+    "opponent": "−0.6428 −0.6346 −0.6510 reference 1,874.0 31,868",
+    "A": "−0.5606 −0.4973 −0.6239 +0.0822 1,918.6 27,568",
+    "B": "−0.4946 −0.4672 −0.5219 +0.1482 1,930.9 27,543",
+    "C": "−0.5656 −0.5652 −0.5660 +0.0772 1,828.9 35,505",
+    "F": "−0.5014 −0.4868 −0.5159 +0.1414 1,826.5 42,542",
+}
+for i, (k, paper_row) in enumerate(table6.items(), start=1):
+    both, _, alone = dev_gap(k, None, runs)
+    means = trials["means_per_window"][k]
+    check(f"F30.{i}", f"Table 6 row {k}: S, Azure, World Cup, gap, SLO+fail, pod-s", paper_row,
+          f"{signed(both)} {signed(alone['azure'])} {signed(alone['world_cup'])} "
+          f"{'reference' if k == 'opponent' else signed(trial_gap(k, 'opponent')[0])} "
+          f"{comma(means['slo_failure'], 1)} {comma(means['pod_seconds'])}")
+best, best_se = trial_gap("C", "opponent")
+check("F31", "The best setting behind the rule, with interval; extra cost; on Azure alone; lead needed",
+      "+0.0772 [+0.0329, +0.1214]; about 8%; 0.0694; 0.02",
+      f"{interval(best, [best - z * best_se, best + z * best_se])}; about {100 * (math.exp(best) - 1):.0f}%; "
+      f"{dev_gap('C', 'opponent', runs)[2]['azure']:.4f}; {trials['stopping_point']['needed']}")
+steps = {pair: trial_gap(*pair) for pair in (("B", "A"), ("C", "B"), ("F", "C"))}
+check("F32", "Recorded traffic; teacher with foresight; new goal; intervals that include zero",
+      "+0.0660; −0.0710; +0.0642; 0",
+      "; ".join(signed(gap) for gap, _ in steps.values())
+      + f"; {sum(abs(gap) < z * se for gap, se in steps.values())}")
+check("F33", "Windows on which the best setting costs less than the rule", "270",
+      f"{sum(w['C'] - w['opponent'] < -1e-9 for w in runs)}")
+
 print(f"\n{failures} check(s) differ." if failures else "\nEvery check matches.")
-print("Not covered here, check by hand: D1–D6 and E1–E4 in paper/NUMBERS_TO_CHECK.md.")
+print("Not covered here, check by hand: D1–D7 and E1–E6 in paper/NUMBERS_TO_CHECK.md.")
 sys.exit(1 if failures else 0)

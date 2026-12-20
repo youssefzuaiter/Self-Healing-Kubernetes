@@ -500,7 +500,44 @@ We compared them on 400 development windows: 300 from 100 Azure owners that the 
 \item \textbf{There is room, but it needs foresight.} A planner that knows the next two minutes of traffic led the rule by 0.1142.
 \end{itemize}
 
-Whether recorded training traffic would help the networks remains untested. We did not download the recordings that were set aside for the final test.
+\textbf{A second attempt, stopped after trial networks.} No controller in use can see two minutes ahead. But a network can learn from a planner that does, and then act on its normal observation alone. The first plan had ruled out any training after its stop. A second plan set this aside for networks with other teachers. It was merged on 2026-12-19, before any of it ran.
+
+We trained nine M4 networks, three in each of three settings, on 1,008 episodes each. Half of the episodes used recorded traffic, from 248 Azure owners and 23 World Cup days outside the development windows. Starting from the second round of Section 7, each setting adds one change (Table 6):
+
+\begin{enumerate}
+\item \textbf{Recorded traffic.} The teacher is still the planner of Section 7, which assumes steady traffic.
+\item \textbf{A teacher with foresight.} The planner knows the next two minutes.
+\item \textbf{A new training goal.} The old goal also rewards copying the teacher's best action. The new one keeps only the expected extra cost, and a small term against overconfidence.
+\end{enumerate}
+
+Final networks would be trained, and tested on new recordings, only if the best setting passed two conditions on the same 400 development windows. It had to lead the same rule by at least 0.02, and also lead it on Azure alone.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{The second attempt, on the 400 development windows. Network rows are means over three networks, and each row with a plus adds one change to the row above it. Columns as in Table 4. The rule is the one that the second planner was compared with.}
+\label{tab:6}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Controller} & S & Azure & World Cup & Gap & SLO + failure & Pod-s \\
+\midrule
+best simple rule & \ensuremath{-}0.6428 & \ensuremath{-}0.6346 & \ensuremath{-}0.6510 & reference & 1,874.0 & 31,868 \\
+M4, second round of Section 7 & \ensuremath{-}0.5606 & \ensuremath{-}0.4973 & \ensuremath{-}0.6239 & +0.0822 & 1,918.6 & 27,568 \\
++ recorded traffic & \ensuremath{-}0.4946 & \ensuremath{-}0.4672 & \ensuremath{-}0.5219 & +0.1482 & 1,930.9 & 27,543 \\
++ teacher with foresight & \ensuremath{-}0.5656 & \ensuremath{-}0.5652 & \ensuremath{-}0.5660 & +0.0772 & 1,828.9 & 35,505 \\
++ new training goal & \ensuremath{-}0.5014 & \ensuremath{-}0.4868 & \ensuremath{-}0.5159 & +0.1414 & 1,826.5 & 42,542 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item \textbf{No setting passed.} The best one trails the rule by 0.0772, with a 95\% interval of [+0.0329, +0.1214]. That is about 8\% more cost. On Azure alone it trails by 0.0694. The same windows picked it as the best of three, which favours it.
+\item \textbf{Foresight in the teacher helped. The other two changes hurt.} It improved S by 0.0710. Recorded traffic with the old teacher made S worse by 0.0660, and so the two nearly cancel. The new goal made S worse by 0.0642, although the plan expected it to do best. All three 95\% intervals exclude zero, but they are rough with three networks per setting.
+\item \textbf{The loss comes from quiet traffic.} We looked at this afterwards. The best setting costs less than the rule on 270 of the 400 windows. But on the quarter of the windows with the least traffic it uses 2.1 times the rule's pod-seconds, and its mean gap is +0.326. On the other quarters the mean gap lies between \ensuremath{-}0.021 and +0.002. The networks with the old teacher err the other way on quiet traffic. They use 17\% to 18\% fewer pod-seconds than the rule and pay 25\% to 28\% more SLO + failure cost.
+\end{itemize}
+
+So we trained no final networks, and did not download the recordings that were set aside for the final test. The development windows have now been used for both attempts, and they are spent too.
 
 \section{Discussion and threats to validity}
 
@@ -512,7 +549,7 @@ Whether recorded training traffic would help the networks remains untested. We d
 \item \textbf{Delays stretch credit assignment.} A pod is ready 20~s, or four control steps, after it is requested. A service cannot scale down for 30~s after it scales up. So a scale-up is paid for at once, while its effect on latency and failures arrives four or more steps later. \citet{katsikopoulos2003delays} treat Markov decision processes with delays formally. \citet{dulacarnold2021challenges} formalize challenges that real-world systems pose for RL.
 \end{enumerate}
 
-\textbf{Why might the win not carry over?} We did not test this on the networks, but the results of Section 8 fit one explanation. The planner assumes that traffic stays at the last step's mean. Six of the seven training families have no random noise, so the assumption costs little there. Recorded traffic moves all the time, and there the planner itself loses to the tuned rule, by 0.1577. A network that copies it learns to keep little spare capacity. A utilization target keeps some spare capacity whatever the traffic does. Dropping the assumption and retuning the planner brought it about level with the best rule, but not clearly past it.
+\textbf{Why might the win not carry over?} The results of Section 8 fit one explanation, but do not prove it. The planner assumes that traffic stays at the last step's mean. Six of the seven training families have no random noise, so the assumption costs little there. Recorded traffic moves all the time, and there the planner itself loses to the tuned rule, by 0.1577. A network that copies it learns to keep little spare capacity. A utilization target keeps some spare capacity whatever the traffic does. Dropping the assumption and retuning the planner brought it about level with the best rule, but not clearly past it. Networks with the same training traffic did better when their teacher knew the next two minutes, which also fits. Even so they lost to the rule, now by keeping too many pods on quiet traffic. We did not test why.
 
 \textbf{Three objections.}
 
@@ -566,7 +603,9 @@ They over-provisioned, using 42\% to 77\% more pod-seconds than the rules for SL
 
 On the traffic it was trained on, the network was not the obstacle. In an exploratory follow-up, the same architecture with the same observation copied a planner and beat a tuned rule on 420 new traces, by about 1.7\% on average and with 5\% fewer pod-seconds. But that win did not carry over. Under a plan published in advance, ten such networks lost to the same rule on recorded web and serverless traffic, by about 3.8\% on average. In this study, the simple rules remain the better choice for traffic that the training did not cover.
 
-A teacher that expects traffic to move was not enough. On development windows it only about matched the best simple rule, so we stopped before training networks on it (Section 8). Two steps follow. The first is a teacher that anticipates jumps in traffic, tested on recordings that nobody has used yet, because the windows of Section 8 are spent. The second is to relax the perfect teacher, by planning in a learned or deliberately wrong model. Residual RL \citep{johannink2019residual} is an untested alternative. It learns a correction on top of a rule, so it starts from the rule's low pod count. Systems that put a learned layer over heuristics, such as Autothrottle \citep{wang2024autothrottle} and AWARE \citep{qiu2023aware}, suggest that this design is practical.
+Two attempts at a repair stopped early, under rules fixed in advance (Section 8). A planner that expects traffic to move only about matched the best simple rule. Networks taught by a planner that knows the next two minutes still cost about 8\% more than that rule on development windows. A better teacher alone was not enough.
+
+Two steps follow. The first is to correct a rule instead of replacing it. Residual RL \citep{johannink2019residual} learns a correction on top of a controller, so it would start from the rule's low pod count. Systems that put a learned layer over heuristics, such as Autothrottle \citep{wang2024autothrottle} and AWARE \citep{qiu2023aware}, suggest that this design is practical. We have not tested it, and a test needs recordings that nobody has used yet, because the windows of Section 8 are spent. The second is to relax the perfect teacher, by planning in a learned or deliberately wrong model.
 
 % End-of-paper statements, as the ICLR 2027 template places them.
 
@@ -590,12 +629,12 @@ The author used generative AI tools for most of this work:
 
 \begin{itemize}
 \item \textbf{Gemini (Google) and ChatGPT (OpenAI)} proposed the research idea and the designs for the simulator, the workloads, the baselines and the Stage 2 training protocol, from which the specifications were written. They also critiqued the specifications and the code at stage gates. The author collected their proposals, had the tools critique one another, and chose the ideas to keep.
-\item \textbf{Claude Code (Anthropic)} wrote the specifications from those designs. It implemented the simulator, the safety shield, the synthetic workload generators, and the training, evaluation and analysis code with its tests. It proposed the Stage 3 diagnoses, fixes and exit rule, the follow-up in Section 7 with its judging rules, the test in Section 8 with its plan, its pass rule and its two recordings, and the second planner in Section 8 with its plan and its stopping rule. It wrote the code that turns the recordings into traffic. It interpreted the results and proposed the explanations in Section 9. It searched and summarized the literature, identified the research gap, checked every citation against Crossref, the arXiv API or a publisher record, and formatted the references. It made the figures, ran simulated peer reviews of the draft, and drafted and edited the whole manuscript, including the title, abstract and structure.
+\item \textbf{Claude Code (Anthropic)} wrote the specifications from those designs. It implemented the simulator, the safety shield, the synthetic workload generators, and the training, evaluation and analysis code with its tests. It proposed the Stage 3 diagnoses, fixes and exit rule, the follow-up in Section 7 with its judging rules, the test in Section 8 with its plan, its pass rule and its two recordings, and the two attempts at a repair in Section 8 with their plans and stopping rules. It wrote the code that turns the recordings into traffic. It interpreted the results and proposed the explanations in Section 9. It searched and summarized the literature, identified the research gap, checked every citation against Crossref, the arXiv API or a publisher record, and formatted the references. It made the figures, ran simulated peer reviews of the draft, and drafted and edited the whole manuscript, including the title, abstract and structure.
 \end{itemize}
 
 No AI tool was used for theoretical results or proofs, or for translation; the paper has none of these. The two recordings in Section 8 are external datasets and were not made by an AI tool. No AI tool is an author.
 
-The author signed off each specification before its runs and approved each stage after it, choosing among AI-proposed options. The follow-up in Section 7 had no specification. The author approved the planner study, the two training rounds and the fine-tuning before each one ran; Claude Code added the comparison with the PPO networks while drafting. The author approved the plan of the test in Section 8, with its training runs and downloads, before any of them ran, and merged the plan and the lock into the public repository before scoring. The author also approved and merged the plan of the second planner before any of it ran. Checking relied on automated tests and mutation checks, cross-review between the AI tools, and a script that recomputes the reported numbers from the result files. The author approved stages on the basis of these checks and did not re-check results or text by hand. Every number in the paper comes from recorded code runs, not from model-generated text. The author takes full responsibility for the content of this paper.
+The author signed off each specification before its runs and approved each stage after it, choosing among AI-proposed options. The follow-up in Section 7 had no specification. The author approved the planner study, the two training rounds and the fine-tuning before each one ran; Claude Code added the comparison with the PPO networks while drafting. The author approved the plan of the test in Section 8, with its training runs and downloads, before any of them ran, and merged the plan and the lock into the public repository before scoring. The author also approved and merged the plan of each attempt at a repair before any of it ran. Checking relied on automated tests and mutation checks, cross-review between the AI tools, and a script that recomputes the reported numbers from the result files. The author approved stages on the basis of these checks and did not re-check results or text by hand. Every number in the paper comes from recorded code runs, not from model-generated text. The author takes full responsibility for the content of this paper.
 
 \bibliography{../references}
 \bibliographystyle{iclr2027_conference}
@@ -611,7 +650,7 @@ The author signed off each specification before its runs and approved each stage
 \item \textbf{E.} The Stage 3 pod-seconds replay and its checks.
 \item \textbf{F.} Reproducibility: commits, specifications, the three test suites (1,070 + 110 + 108 = 1,288 tests), the mutation check (23 of 23 mutants killed), run times and the software versions (PyTorch 2.15.0, Python 3.13.0; \citealp{harris2020numpy}; \citealp{paszke2019pytorch}).
 \item \textbf{G.} The imitation study: the planner, the loss, the settings tried on development traces, the rules written before scoring, per-run scores, and the gap by traffic family with standard errors.
-\item \textbf{H.} The test on real traffic: the plan, the choice of windows, per-network scores, the steady and unsteady windows apart, the five versions of the second planner, and the 134 tests of the follow-up's code.
+\item \textbf{H.} The test on real traffic: the plan, the choice of windows, per-network scores, the steady and unsteady windows apart, the five versions of the second planner, the nine trial networks, and the 156 tests of the follow-up's code.
 \end{itemize}
 
 \end{document}

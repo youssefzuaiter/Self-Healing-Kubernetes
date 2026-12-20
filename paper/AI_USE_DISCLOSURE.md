@@ -47,6 +47,16 @@ its first check. The statement in `DRAFT.md`, its copy in
 The short paragraph in the EuroMLSys version now also names the second planner, which is point 1 in
 fewer words.
 
+**Addition of 2026-12-20, confirmed by the author the same day** ("Yes, it's accurate"). The author was
+shown points 1 and 2 and the changed passages. Section 8 now also reports a second attempt, which
+stopped after nine trial networks. The statement in `DRAFT.md`, its copy in `euromlsys2027/main.tex`,
+the short paragraph there and the form version below now speak of two attempts at a repair, where they
+named only the second planner. This adds two claims:
+
+1. Claude Code proposed the second attempt, its plan and its stopping rule.
+2. The author approved and merged that plan before any of it ran. Source: the author's replies
+   "Approve and publish" and "I merged it", and pull request 16, all on 19 December.
+
 Written 2026-12-14 with ARS disclosure mode, venue track (`--venue=ICLR`). The paper's own
 statement is in `DRAFT.md`, under Statements. This file records where each fact comes
 from, gives the shorter form version, and says where each one goes.
@@ -71,7 +81,7 @@ from, gives the shorter form version, and says where each one goes.
 |---|---|---|
 | Tools | Gemini (Google), ChatGPT (OpenAI), Claude Code (Anthropic). No versions are given; ICLR does not require them. | Author, 2026-12-14; session record |
 | Gemini and ChatGPT tasks | The research idea and designs behind SPEC_01–03 and the long prompts of 6–28 Nov, plus the "independent audit" critiques | Author: "it was a mix of the best ideas that i got from gemini and chatgpt"; "i just made the ai fight with each other about who got the best idea" |
-| Claude Code tasks | Specs, all code and tests, Stage 3 proposals and reports, the imitation follow-up, the test on real traffic, the second planner, literature and citations, figures, simulated review, the whole manuscript | Session record and git history (34 of 41 commits on main carry a Claude co-author line) |
+| Claude Code tasks | Specs, all code and tests, Stage 3 proposals and reports, the imitation follow-up, the test on real traffic, the two attempts at a repair, literature and citations, figures, simulated review, the whole manuscript | Session record and git history (34 of 41 commits on main carry a Claude co-author line) |
 | Author's own checking | None by hand | Author, 2026-12-14: "nothing" |
 | Full responsibility | Accepted | Author, 2026-12-14: "yes i do but i just supervised" |
 | AI listed as an author | No | Author line |
@@ -80,7 +90,7 @@ from, gives the shorter form version, and says where each one goes.
 
 | Category | Status | Tool and use |
 |---|---|---|
-| Research design (models, hypotheses, experiments) | USED | Gemini and ChatGPT: idea and designs. Claude Code: specs, Stage 3 design, the follow-up, the test on real traffic, the second planner, Section 9 explanations |
+| Research design (models, hypotheses, experiments) | USED | Gemini and ChatGPT: idea and designs. Claude Code: specs, Stage 3 design, the follow-up, the test on real traffic, the two attempts at a repair, Section 9 explanations |
 | Implementation and synthetic data | USED | Claude Code: simulator, shield, workload generators, training and analysis code |
 | Analysis and interpretation | USED | Claude Code: statistics, stage reports, interpretation |
 | Research assistance | USED | Claude Code: literature search, summaries, research gap |
@@ -100,8 +110,8 @@ For the OpenReview field (plain text):
 > had the tools critique one another and chose among their proposals. Claude Code
 > (Anthropic) wrote the specifications and all code and tests, proposed the Stage 3 fixes
 > and exit rule, the imitation follow-up with its judging rules, the test on two public
-> traffic recordings with its plan and pass rule, and a second planner with its plan and
-> stopping rule, interpreted the results, searched the
+> traffic recordings with its plan and pass rule, and two attempts at a repair with their plans and
+> stopping rules, interpreted the results, searched the
 > literature and checked every citation, made the figures, ran simulated reviews, and drafted
 > the whole paper. The author approved each stage on the basis of automated tests,
 > cross-review between the AI tools and a script that recomputes the reported numbers, and did not re-check results
