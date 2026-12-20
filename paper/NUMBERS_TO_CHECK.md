@@ -6,8 +6,8 @@ in that folder. The IDs match `paper/check_numbers.py`.
 
 ## How to check
 
-1. **Run the script (2 minutes).** It recomputes 102 values from the result files and prints
-   OK or DIFFERS for each. On 2026-12-18 every check matched. The AI assistant wrote it, so
+1. **Run the script (2 minutes).** It recomputes 111 values from the result files and prints
+   OK or DIFFERS for each. It needs Python 3.10 or newer. On 2026-12-20 every check matched. The AI assistant wrote it, so
    it shows the paper matches the files. It is not a check you did yourself.
    ```bash
    python3 -I paper/check_numbers.py
@@ -132,6 +132,19 @@ The result file is `headroom/results/real_traffic_teacher.json`, with the scores
 | F27 | The first planner; the new futures alone | 0.2157; 0.1663 | `against_opponent`, `steady_planner`; its score minus the `development` score for target 0.9 in `teacher_settings_tried` | ☐ |
 | F28 | The planner that knows two minutes | 0.1142 | `against_opponent`, `planner_that_knows` | ☐ |
 
+## I. Section 8, the second attempt (added 2026-12-20)
+
+The result file is `headroom/results/foresight_trials.json`. It names the settings A (the networks of
+Section 7's second round), B (recorded traffic), C (teacher with foresight) and F (new goal).
+
+| ID | Claim | Paper says | Where to look | ✓ |
+|---|---|---|---|---|
+| F29 | The same 400 windows; three networks per setting | Section 8 | `by_window`, `by_network` | ☐ |
+| F30 | Table 6 | Table 6 | `stopping_point` for the scores; `means_per_window` for the last two columns | ☐ |
+| F31 ★ | No setting passed | 0.0772; [+0.0329, +0.1214]; about 8%; Azure 0.0694 | `comparisons`, `C - opponent` | ☐ |
+| F32 | What each change did | 0.0660 worse; 0.0710 better; 0.0642 worse | `comparisons`: `B - A`, `C - B`, `F - C` | ☐ |
+| F33 | Windows the best setting wins | 270 of 400 | `by_window`: `C` below `opponent` | ☐ |
+
 ## D. Dates and tests (by hand)
 
 This command lists every push to GitHub with its time in UTC:
@@ -147,6 +160,7 @@ gh api "repos/youssefzuaiter/Self-Healing-Kubernetes/activity?per_page=100&direc
 | D4 | Tests | 1,288 | 1,070 + 110 + 108; `results/stage3/gate3b` report §1, "Gate checks" | ☐ |
 | D5 | Section 8's plan and lock were public before its training, downloads and scoring | 2026-12-17 | `main` updated by pull request 12 at 10:20:02 UTC and by pull request 13 at 12:51:34 UTC. First training file at 10:33, first download finished at 11:21, scoring 12:52:52 UTC (file times on the author's computer, which nothing independent confirms) | ☐ |
 | D6 | The second planner's plan was merged before any of it ran | 2026-12-18 | `main` updated by pull request 15 at 14:07:42 UTC. First output file at 14:19, the check ran from 14:24 to 14:39 UTC (file times on the author's computer, which nothing independent confirms) | ☐ |
+| D7 | The second attempt's plan was merged before any of it ran | 2026-12-19 | `main` updated by pull request 16 at 10:58:25 UTC. First training log at 11:11, scoring finished at 12:07 UTC (file times on the author's computer, which nothing independent confirms) | ☐ |
 
 To count the tests without running them, use the Stage 2 environment:
 ```bash
@@ -164,3 +178,5 @@ To count the tests without running them, use the Stage 2 environment:
 | E2 | Drop in critic fit under F2; F123's fit | 0.18–0.20 (M4), 0.28–0.30 (M3-self-loop); 0.445 | `results/stage3/gate3b` report §5, "Mean minus F0" column | ☐ |
 | E3 | Zhang et al. (2026): six algorithms, 70% CPU target, five seeds, 50,000 steps. Ours is "about 20 times" theirs | 1,036,800 ÷ 50,000 = 20.7 | The preprint itself, arXiv:2605.26418, §5 Limitations | ☐ |
 | E4 | The second planner: settings and windows the rule was tuned on; share of stretches from later in the window | 2,979; 974; almost half (46%) | `headroom/README.md`, "Training on real traffic"; recomputed on 2026-12-18 from `rule_grid`, `windows` and `stretches` in `headroom/real_traffic.py` | ☐ |
+| E5 | The second attempt's training: episodes per network; recorded half; where it comes from | 1,008; 42 of 84 per round; 248 Azure owners and 23 World Cup days, none in the development windows | `ROUNDS`, `MIX` and `windows` in `headroom/real_traffic.py`, recomputed on 2026-12-19 | ☐ |
+| E6 | The quarter of the windows with the least traffic | 2.1 times the pod-seconds; gap +0.326, and −0.021 to +0.002 elsewhere; 17% to 18% fewer pod-seconds and 25% to 28% more SLO + failure cost with the old teacher | `headroom/README.md`, second attempt. Recomputed on 2026-12-19 from the raw costs in `~/rl_autoscaler_artifacts/headroom/foresight/rows.npz`, which are not in the repository | ☐ |
