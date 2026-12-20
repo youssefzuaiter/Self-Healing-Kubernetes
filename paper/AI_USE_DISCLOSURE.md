@@ -57,6 +57,11 @@ named only the second planner. This adds two claims:
 2. The author approved and merged that plan before any of it ran. Source: the author's replies
    "Approve and publish" and "I merged it", and pull request 16, all on 19 December.
 
+**Archive of trained networks, confirmed by the author on 2026-12-20** ("Yes, it's accurate"). The
+README and the Zenodo description of the archive (`archive/`) carry one line: "The author used
+generative AI tools for most of this work. Claude Code (Anthropic) wrote the code and this
+description." The paper's own statement did not change.
+
 Written 2026-12-14 with ARS disclosure mode, venue track (`--venue=ICLR`). The paper's own
 statement is in `DRAFT.md`, under Statements. This file records where each fact comes
 from, gives the shorter form version, and says where each one goes.
