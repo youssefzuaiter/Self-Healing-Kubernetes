@@ -168,6 +168,7 @@ releases; milestones are git tags.
 - Two corrections to the imitation follow-up of 2026-12-16. Its 1.7% gain is an average, not the
   gain "on a typical trace" (the median is 0.6%). The networks cost less than the tuned rule on 277
   of the 420 traces, not 287: ten traces are exact ties. Scores and intervals do not change.
+- The paper's contribution list is confirmed by the author and no longer marked "(proposed)".
 
 ## [stage-1b-frozen] - 2026-11-25
 

@@ -12,7 +12,7 @@ Notes for the author, not paper text:
   the Stage 3 sentence now says SPEC_04 reached GitHub only with its results.
 - Round 2 (paper/review/REVIEW_ROUND2.md) found five small problems in the round 1 text,
   N1-N5. All five are fixed; the round 1 text is kept in paper/review/DRAFT_R1.md.
-- Contributions C1-C5 are proposals for you to confirm, edit or drop.
+- Contributions C1-C7 were confirmed by the author on 2026-12-23 ("Keep all seven").
 - C4 is written the way the Gate 2C report reads: message passing over the call graph
   RAISED cost (D_msg > 0), recurrence lowered it. PLAN.md's C4 had the D_msg direction
   reversed.
@@ -189,7 +189,7 @@ Last, we tested ten such networks on traffic recorded from real systems, with a 
 pass rule published in advance (Section 8). There they lost to the same rule, by about 3.8% on
 average.
 
-**Contributions** (proposed):
+**Contributions:**
 
 - **C1, a controlled comparison.** Six PPO architectures, 10 seeds each and about 20 times
   the training budget of the closest prior study, against rules not tuned on the training
