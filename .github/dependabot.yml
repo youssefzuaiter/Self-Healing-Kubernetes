@@ -12,6 +12,10 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    # Every recorded result used torch 2.15.0, and rl/tests/check_frozen.py requires it. The
+    # Tests workflow does not install torch, so it cannot show that an update breaks this.
+    ignore:
+      - dependency-name: "torch"
 
   - package-ecosystem: github-actions
     directory: "/"
