@@ -19,9 +19,10 @@ deadline was 15 February, later moved to 24 February.
 
 - Read the 2027 call: page limit, template, review type, deadline and AI rule.
 - Rebuild with the newest `acmart`. Tectonic supplies version 1.83 (February 2022). With it, the
-  main text and the acknowledgments end on page 6, with four or five lines free. ACM's rights text
+  main text and the acknowledgments end on page 6, with about a dozen lines free. ACM's rights text
   is switched off and will take some space on page 1 after acceptance, so a few lines may have to go.
-- The author fills in name, institution and email. Review was single-blind in 2026.
+- The author's name, places and email are filled in (2026-12-26). Review was single-blind in 2026. If the
+  2027 call asks for anonymous papers, take them out again.
 - Generate the CCS concept codes at https://dl.acm.org/ccs if the paper is accepted.
 
 The author last confirmed the short AI-use paragraph on 2026-12-20 (see `../AI_USE_DISCLOSURE.md`). If
