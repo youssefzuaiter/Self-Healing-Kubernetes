@@ -296,7 +296,7 @@ def figure4() -> dict:
 
 def box(ax, x, y, w, h, text, *, edge=INK_2, fill=SURFACE, weight="normal", size=7.5):
     ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h,
-                                boxstyle="round,pad=0.0,rounding_size=0.012",
+                                boxstyle="round,pad=0.0,rounding_size=0.05",
                                 linewidth=0.9, edgecolor=edge, facecolor=fill))
     ax.text(x, y, text, ha="center", va="center", color=INK, fontsize=size,
             fontweight=weight, linespacing=1.25)
@@ -309,45 +309,47 @@ def arrow(ax, a, b, *, color=INK_2, rad=0.0, lw=0.9):
 
 
 def figure1() -> None:
-    fig, ax = plt.subplots(figsize=(6.75, 2.9))
-    ax.set_xlim(0, 1)
-    ax.set_ylim(0, 1)
+    # Coordinates are inches, so a gap can be compared with the text that must fit in it.
+    width, height, edge = 5.55, 2.2, 0.01  # the margin keeps the outer borders whole
+    fig = plt.figure(figsize=(width + 2 * edge, height))
+    ax = fig.add_axes((0, 0, 1, 1))
+    ax.set_xlim(-edge, width + edge)
+    ax.set_ylim(0, height)
     ax.axis("off")
 
     # Left: the mesh (SPEC_01 Sections 5.1, 6 and 16).
-    ax.text(0.01, 0.97, "Simulated mesh", fontsize=8.5, fontweight="bold", color=INK,
+    ax.text(0.0, height, "Simulated mesh", fontsize=8.5, fontweight="bold", color=INK,
             va="top")
-    w, h = 0.10, 0.12
-    gx, mx, dx = 0.075, 0.235, 0.40
-    ys = {"Auth": 0.76, "Catalog": 0.52, "Order": 0.28}
-    box(ax, gx, 0.52, w, h, "Gateway")
-    for name, y in ys.items():
+    w, h, dw = 0.55, 0.28, 0.68
+    gx, mx, dx, mid = 0.275, 1.325, 2.44, 1.14
+    rows = [("Auth", 1.69, 0.09, "\u00d71.0", "\u00d70.3"),
+            ("Catalog", mid, 0.0, "\u00d70.8", "\u00d70.5"),
+            ("Order", 0.59, -0.09, "\u00d70.2", "\u00d71.0")]
+    for name, y, port, m_in, m_out in rows:
+        # Each edge has its own port, so the three lines do not meet in one point. Sloped
+        # edges carry their label on the line; the short level edge has it above.
+        for a, b, label in [((gx + w / 2, mid + port), (mx - w / 2, y), m_in),
+                            ((mx + w / 2, y), (dx - dw / 2, mid + port), m_out)]:
+            arrow(ax, a, b)
+            ax.text((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + (0.0 if port else 0.08), label,
+                    ha="center", va="center", fontsize=7, color=INK_2,
+                    bbox=dict(facecolor=SURFACE, edgecolor="none", pad=0.8) if port else None)
         box(ax, mx, y, w, h, name)
-    box(ax, dx, 0.52, 0.13, 0.17, "Database\n1 pod, fixed", fill="#f2f2f2", size=7)
-    # Edge labels sit beside each edge: left of the fan-out edges, right of the fan-in.
-    nudge = {"Auth": (-0.028, 0.0), "Catalog": (0.0, 0.04), "Order": (-0.028, 0.0)}
-    for (name, y), m_in, m_out in zip(ys.items(), ("\u00d71.0", "\u00d70.8", "\u00d70.2"),
-                                      ("\u00d70.3", "\u00d70.5", "\u00d71.0")):
-        ddx, ddy = nudge[name]
-        arrow(ax, (gx + w / 2, 0.52), (mx - w / 2, y))
-        ax.text((gx + w / 2 + mx - w / 2) / 2 + ddx, (0.52 + y) / 2 + ddy, m_in,
-                ha="center", va="center", fontsize=7, color=INK_2)
-        arrow(ax, (mx + w / 2, y), (dx - 0.065, 0.52))
-        ax.text((mx + w / 2 + dx - 0.065) / 2 - ddx, (0.52 + y) / 2 + ddy, m_out,
-                ha="center", va="center", fontsize=7, color=INK_2)
-    arrow(ax, (0.0, 0.52), (gx - w / 2, 0.52))
-    ax.text(0.0, 0.575, "requests", fontsize=7, color=INK_2, ha="left")
-    ax.text(0.01, 0.07,
-            "Scalable: Gateway, Auth, Catalog, Order (1\u201310 pods each)\n"
+    box(ax, gx, mid, w, h, "Gateway")
+    box(ax, dx, mid, dw, 0.4, "Database\n1 pod, fixed", fill="#f2f2f2", size=7)
+    arrow(ax, (gx, 1.58), (gx, mid + h / 2))
+    ax.text(gx, 1.61, "requests", fontsize=7, color=INK_2, ha="center", va="bottom")
+    ax.text(0.0, 0.0,
+            "Scalable: all but the Database (1\u201310 pods each)\n"
             "Cluster quota 28 pods \u00b7 boot 20 s \u00b7 termination 5 s\n"
             "Edge labels: downstream calls per completed request",
-            fontsize=6.6, color=INK_2, va="center", linespacing=1.35)
+            fontsize=6.6, color=INK_2, va="bottom", linespacing=1.35)
 
     # Right: one control step (SPEC_01 Sections 24 and 28; SPEC_03 Section 1).
-    ax.text(0.50, 0.97, "One control step (5 \u00d7 1 s substeps)", fontsize=8.5,
+    bw, bh = 1.1, 0.46
+    ox, px, top, bot = 3.55, 5.0, 1.58, 0.75
+    ax.text(ox - bw / 2, height, "One control step (5 \u00d7 1 s substeps)", fontsize=8.5,
             fontweight="bold", color=INK, va="top")
-    bw, bh = 0.21, 0.2
-    ox, px, top, bot = 0.605, 0.855, 0.70, 0.30
     box(ax, ox, top, bw, bh, "Observation\n5 nodes \u00d7 9 features\nand the call graph",
         size=6.8)
     box(ax, px, top, bw, bh, "PPO policy\nMLP, GATv2\nor GATv2 + GRU", edge=PPO,
@@ -359,9 +361,9 @@ def figure1() -> None:
     arrow(ax, (px, top - bh / 2), (px, bot + bh / 2))
     arrow(ax, (px - bw / 2, bot), (ox + bw / 2, bot))
     arrow(ax, (ox, bot + bh / 2), (ox, top - bh / 2))
-    ax.text(px - 0.012, 0.50, "proposal: \u22121, 0, +1 or +2\nper scalable service",
+    ax.text(px - 0.07, (top + bot) / 2, "proposal: \u22121, 0, +1 or +2\nper scalable service",
             fontsize=6.6, color=INK_2, ha="right", va="center", linespacing=1.25)
-    ax.text((ox + px) / 2, bot - bh / 2 - 0.05,
+    ax.text((ox + px) / 2, bot - bh / 2 - 0.1,
             "The shield issues an ApprovedAction token:\none use, bound to this step",
             fontsize=6.6, color=INK_2, ha="center", va="top", linespacing=1.25)
     save(fig, "fig1_system")

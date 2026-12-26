@@ -31,6 +31,7 @@ body = tex[tex.index(r"\newcommand{\paperabstract}"):tex.index(r"\bibliographyst
     tex[tex.index(r"\appendix"):]
 body = re.sub(r"(?<!\\)%.*", "", body)
 body = re.sub(r"\\ccsdesc\[\d+\]", "", body)      # the template's relevance weight, not a result
+body = re.sub(r"\\email\{[^}]*\}", "", body)       # an address, not a result
 cites = {k.strip() for c in re.findall(r"\\cite[tp]?\{([^}]+)\}", body) for k in c.split(",")}
 bib = set(re.findall(r"^@\w+\{(\w+),", (HERE.parent / "references.bib").read_text(encoding="utf-8"), re.M))
 tables = re.findall(r"\\midrule(.*?)\\bottomrule", body, re.S)
