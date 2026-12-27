@@ -171,6 +171,8 @@ releases; milestones are git tags.
 - The paper's contribution list is confirmed by the author and no longer marked "(proposed)".
 - The short version of the paper names its author.
 - Figure 1 of the paper is redrawn, because labels ran into boxes and lines. It shows the same facts.
+- `requirements-rl.txt` pins `torch==2.15.0` again, the version behind every recorded result. An
+  automatic update to 2.16.0 (pull request #21) had broken a Stage 2 check. Dependabot now skips torch.
 
 ## [stage-1b-frozen] - 2026-11-25
 

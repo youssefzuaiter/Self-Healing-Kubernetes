@@ -114,6 +114,10 @@ the Tests workflow must pass on Python 3.11, 3.12 and 3.13, and run the mutation
 before merging, because a new dependency version can change the simulator's numerics. Don't
 merge an update that drops Python 3.11 support for NumPy.
 
+Dependabot skips PyTorch. `requirements-rl.txt` stays at `torch==2.15.0`, the version behind every
+recorded result, and `rl/tests/check_frozen.py` requires it. The Tests workflow does not install
+PyTorch, so it would pass even with a wrong version.
+
 ## Reporting problems
 
 Open an issue with one of the [issue forms](.github/ISSUE_TEMPLATE): a bug report, a spec
