@@ -111,6 +111,8 @@ releases; milestones are git tags.
 - `paper/archive/`: the script that builds the public archive of trained networks and run records, its README,
   a checker for downloads, and the upload steps. The archive itself is not published yet, so the paper still
   has no DOI for it.
+- `cluster/PLAN_CLUSTER.md`: the approved plan, with its pass rule and three checks that can stop the work, for
+  comparing the simulator's predictions with a small real Kubernetes cluster. Published before any of it runs.
 
 ### Changed
 
