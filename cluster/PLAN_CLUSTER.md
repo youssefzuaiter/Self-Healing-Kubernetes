@@ -1,7 +1,8 @@
 # Plan: do the simulator's clear results hold on a real Kubernetes cluster?
 
 **Status: approved by the author on 2026-12-28 ("Approve and publish"), as drafted the same day. Nothing here
-has been downloaded, built or run, and nothing runs before this plan is on `main`.**
+has been downloaded, built or run, and nothing runs before this plan is on `main`. Changed later the same day,
+before any download: Section 13.**
 
 Everything in this repository so far ran in a simulator. This plan puts three existing controllers in
 charge of a small Kubernetes cluster on one Mac, sends it real HTTP requests, and compares what happens
@@ -31,8 +32,9 @@ Three, all as they are.
 One network of each kind is a limit: the result is about these two networks. Ten of each would
 take about 17 nights, because the cluster runs in real time.
 
-The rule is this project's own, not the Kubernetes HPA. That one reads CPU use, and the stand-in
-services below use almost none.
+**No other rule is tested.** The tuned rule is this project's own: it runs every 5 s, like `sim_hpa`, with other
+targets. `sim_hpa` itself is left out for time. The native Kubernetes HPA (`autoscaling/v2`) is left out because it
+usually reads processor use, and the stand-in services below use almost none. So nothing here is a result about it.
 
 ## 3. The cluster
 
@@ -67,13 +69,16 @@ in one service. If the Mac cannot keep up (check 1 in Section 6), the work stops
 |---|---|
 | Cluster | `kind` 0.33.0 with one node, Kubernetes 1.34, which matches the `kubectl` already on this Mac |
 | Services and traffic sender | One Go program that plays every part, standard library only |
+| Work | A pod waits for its set time on a timer instead of computing, so the services need little processor time. Late timers are recorded |
+| Processor | The sender and the collector get a reserved share. No pod has a processor limit, because Kubernetes enforces one by pausing the pod, which would look like queueing |
 | Connections | Closed after one second, so that a new pod gets traffic soon after it is ready |
 | Measurements | A collector in the cluster reads every pod's counters once a second |
 | Controller | Runs on the Mac every 5 s in the existing Python environment. No new Python package, and no Kubernetes one |
 | Safety | `convert_proposal` and `arbitrate` from `sim/shield.py`, imported unchanged, then `kubectl scale` |
 
 The controllers get the same nine numbers per service as in the simulator, computed from the pods'
-counters with the same formulas.
+counters with the same formulas and scales: new arrivals, retries, queue, utilization, ready pods, pending
+pods, latency, failures and cooldown. Check 3 in Section 6 compares them with the simulator's.
 
 ### 3.4 Keeping other work on this Mac safe
 
@@ -121,32 +126,65 @@ as the prediction?
 By coin flips, 11 or more would happen 2.9% of the time. If the simulator is right on 90% of such traces,
 the test passes with a chance of 96%; at 80%, with 70%.
 
-**An easy part, stated openly.** The PPO network keeps about 1.9 times as many pods as the rule, and pods
-cost the same in both worlds. Part of the agreement is therefore almost certain. So the report gives the
-same count twice more: for the pod part alone, and for latency and failures alone.
+**An easy part, stated openly.** On earlier traces with a clear gap, the PPO networks kept about 2.3 times
+as many pods as the rule, and pods cost the same in both worlds. Part of the agreement is therefore almost
+certain. So the report gives the same count twice more: for the pod part alone, and for latency and failures
+alone.
 
-**Level.** The typical error is the median over the 42 runs of |ln(measured cost / predicted cost)|. Up to
-0.10 is called "close", up to 0.25 "rough", and anything above that "poor".
+**Pods (secondary).** The ratio of pod-seconds, PPO over the rule, as a geometric mean over the 14 traces. The
+pod gap "holds" if the measured ratio is between 0.80 and 1.25 times the predicted one.
+
+**Level (secondary).** The typical error is the median over the 42 runs of |ln(measured cost / predicted
+cost)|. Up to 0.10 is called "close", up to 0.25 "rough", and anything above that "poor".
+
+**Three separate verdicts.** Order, pods and level are reported side by side, and none can rescue or fail another.
+A cluster with higher costs everywhere can still pass on order. A full ranking of all controllers is not
+tested: on the 420 earlier traces the simulator puts the tuned rule, `sim_hpa` and the copying networks within
+0.02 of each other, so noise would decide.
 
 **Always reported, whatever the outcome:** every run's predicted and measured cost in its four parts; pods
-over time; the time from decision to ready pod; the copying network against the rule on each trace; and the
-cost from the simulator's own latency and failure formulas, fed with measured numbers. That last row shows
-whether an error comes from the formulas or from the queues.
+over time; the time from decision to ready pod; the results by position in the running order; the copying
+network against the rule on each trace; and the cost from the simulator's own latency and failure formulas,
+fed with measured numbers. That last row shows whether an error comes from the formulas or from the queues.
 
 ## 6. Checks before the main runs
 
-Each one can stop the work. No comparison between controllers is made before all three pass.
+Each one can stop the work. No comparison between controllers is made before all four pass.
 
 | Check | What is run | Continue only if |
 |---|---|---|
 | 1. The Mac keeps up | Fixed pods, 10 minutes at 1,000 requests/s | 99% of requests leave within 50 ms of their planned moment, and Docker uses less than 60% of the processor |
-| 2. The stand-ins behave | One service at a time, no controller | Top speed within 5% of its setting, median time to a ready pod between 18 and 22 s, and a new pod gets traffic within 2 s |
-| 3. Repeats agree | The tuned rule twice on each of the 4 noise traces | The typical difference in ln(cost) between repeats (root mean square) is at most 0.05 |
+| 2. The stand-ins behave | One service at a time, no controller | Top speed within 5% of its setting (2% for the database), median time to a ready pod between 18 and 22 s with 90% of pods between 16 and 24 s, and a new pod gets traffic within 2 s |
+| 3. Fixed pods match the simulator | The whole application without a controller, on both sides with the same requests (below) | All the limits below are met |
+| 4. Repeats agree | The tuned rule twice on each of the 4 noise traces | The typical difference in ln(cost) between repeats (root mean square) is at most 0.05 |
+
+**Check 3 in detail.** Four runs of 10 minutes, about 40 minutes in total. The first three keep 5, 4, 5 and 2 pods
+for Gateway, Auth, Catalog and Order. In the simulator, 150 and 300 requests/s are then served in full. At 400 the
+database reaches its limit of 300 calls/s, and about 120 calls/s time out. The fourth run holds 150 requests/s and
+plays a fixed list of 12 scaling steps.
+
+| What is compared | Limit |
+|---|---|
+| Work completed per second, each service, at 150, 300 and 400 requests/s | Within 5% |
+| Database timeouts per second at 400 requests/s | Within 15% |
+| Share of timed-out calls that are sent again | 47% to 53% |
+| Inputs 0, 1, 3 and 7 (new arrivals, retries, utilization, failures) | Average difference of at most 0.03 on their scale from 0 to 1 |
+| Inputs 4 and 5 (ready and pending pods) | The same, allowing a change to show one step earlier or later |
+| Input 8 (cooldown) | Identical |
+| Age of the newest counter when a decision is made | At most 1.5 s |
+
+Inputs 2 and 6, queue and latency, should differ, because the simulator has no waiting below full load. They
+get no limit. They are recomputed from the raw counters to rule out a mistake in scale, and the difference
+is reported. The report also counts how often each controller would decide differently if it saw the
+simulator's numbers instead of the cluster's.
+
+After a failed check only bugs are fixed. The stand-ins are never adjusted to bring latency closer to the
+simulator, because that is part of what the main runs measure.
 
 With a typical difference of 0.05, noise alone turns a gap of 0.10 around about once in 44 times. At 0.10
 it would be about once in 6. Four pairs give only a rough estimate, and the report will say so.
 
-Checks 1 and 2 may be repeated after fixing a bug in the new code. Check 3 runs once.
+Checks 1 to 3 may be repeated after fixing a bug in the new code. Check 4 runs once.
 
 ## 7. What I expect
 
@@ -167,18 +205,20 @@ Each step needs the one before it.
 2. **Download three things**, about 430 MB: `kind` (10 MB, from kind.sigs.k8s.io), its Kubernetes 1.34 node
    image (346 MB, Docker Hub) and the official Go image (72 MB, Docker Hub). Versions and hashes are recorded.
 3. **Write the code, tests first** (Section 9).
-4. **Run checks 1 and 2.**
+4. **Run checks 1 to 3**, about an hour.
 5. **Publish the lock:** the code, the hashes of the networks, the 18 traces and every predicted cost.
-6. **Run check 3**, about 4.3 hours.
+6. **Run check 4**, about 4.3 hours.
 7. **Main runs:** 14 traces × 3 controllers, 30 minutes each plus about 2 minutes to reset, about 22.4 hours.
-   The three controllers run one after another on each trace, in a random order that the lock fixes.
+   The three controllers run one after another on each trace. The lock fixes the order, drawn at random so that
+   each controller runs first, second and third 4 or 5 times. A Mac that warms up then slows all three alike.
 8. **Report** in this folder and the README, whichever way it goes. The paper changes only if the author asks.
 
 Steps 6 and 7 fit in three nights of about 9 hours. The Mac must stay plugged in, awake and otherwise
 unused, with Docker running. A stopped session continues at the next run.
 
 **Invalid runs.** A run is repeated, at most twice, only if the Mac slept, the sender fell behind the limit
-in check 1, a pod crashed, or the collector missed more than 1% of the seconds. The script decides this
+in check 1, a pod crashed, the collector missed more than 1% of the seconds, or more than 1% of a service's
+timers were over 10 ms late (a sign that the processor was too busy). The script decides this
 without looking at the cost, and every repeat is listed. If a run fails three times, its trace counts as
 not agreeing.
 
@@ -205,7 +245,10 @@ Tests that must fail first and then pass:
 6. Trace choice follows Section 4 and uses only new seeds.
 7. Runs refuse to start without the lock, with one changed byte, or against another cluster.
 8. The analysis returns the right verdict on made-up results at 3, 4, 10 and 11 agreements.
-9. One stand-in pod keeps its set speed, drops work after 5 s and refuses work when its queue is full.
+9. One stand-in pod keeps its set speed, drops work after 5 s, refuses work when its queue is full, and records
+   late timers.
+10. The comparison in check 3 passes on two equal records, and fails when one input is rescaled or arrives late.
+11. The running order gives every controller each position 4 or 5 times.
 
 `sim/`, `rl/`, `rl3/` and the locked files in `headroom/` stay byte-identical, and the existing tests must
 still pass.
@@ -227,6 +270,9 @@ still pass.
 | A rented cluster | Closer to practice, but it costs money and needs an account. It makes sense after this test |
 | Training with varied simulator settings first | The earlier test did not show that changed settings are the weakness. Real traffic patterns were |
 | Adding `static`, `sim_hpa` or the planner | About 7.5 more hours each, and none is needed for the primary question |
+| Only gradual ramps and database bottlenecks | Few clear gaps: 11 and 13 of 60 earlier traces, against 47 for constant load and 48 for flash crowds |
+| Recorded real traffic | About 1.6 more hours per window. It could follow if this test passes |
+| Running faster or slower than real time | Changes the waiting times (Section 3.2) |
 
 ## 12. Decisions approved on 2026-12-28
 
@@ -237,7 +283,17 @@ still pass.
 
 ## 13. Changes after approval
 
-None yet.
+All made on 2026-12-28, before any download, after a list of five checks that the author supplied. Approved by
+the author the same day ("Approve and publish").
+
+| Change | Reason |
+|---|---|
+| New check 3 with fixed pods, and tighter limits in check 2 | A wrong set-up must not be mistaken for an error of the simulator |
+| The nine inputs are compared with the simulator's in check 3 | A network could lose only because its inputs are late or on another scale |
+| Timers instead of computing, reserved processor shares, late timers as a reason to repeat a run, balanced running order | Everything shares one laptop |
+| The pod ratio has its own verdict, and the three verdicts are independent | Higher latency everywhere must not hide a correct order |
+| Section 2 says which rules are not tested, and Section 11 has three more options | To be clear about what the result covers |
+| "1.9 times as many pods" is now 2.3 | 1.9 is the median over all earlier traces. The test uses traces with a clear gap |
 
 ## Sources
 
