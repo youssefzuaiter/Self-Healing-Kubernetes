@@ -1,8 +1,9 @@
 # Plan: do the simulator's clear results hold on a real Kubernetes cluster?
 
-**Status: approved by the author on 2026-12-28 ("Approve and publish"), as drafted the same day. Nothing here
-has been downloaded, built or run, and nothing runs before this plan is on `main`. Changed later the same day,
-before any download: Section 13.**
+**Status: approved by the author on 2026-12-28 ("Approve and publish") and published before anything was
+downloaded, built or run. Changed later the same day, before any download, and on 2026-12-29 while the code was
+written, before any check ran. Check 1 failed the same day, the author allowed one repeat, and then checks 1 to 3
+passed: Section 13.**
 
 Everything in this repository so far ran in a simulator. This plan puts three existing controllers in
 charge of a small Kubernetes cluster on one Mac, sends it real HTTP requests, and compares what happens
@@ -47,7 +48,7 @@ simulator's picture of Kubernetes and of queues, not its picture of a particular
 |---|---|
 | Whole requests that arrive at random moments | The call graph and how often each call is made |
 | One queue per pod. The simulator has one per service | Work per request: 100, 120, 80, 50 and 300 requests/s per pod |
-| Kubernetes spreading connections over pods at random | A request that waits over 5 s is dropped, and half of those are sent again |
+| Kubernetes spreading connections over pods at random | A request still waiting at the end of its fifth clock second is dropped, and half of those are sent again |
 | Pods being scheduled, started, marked ready and stopped | A start-up wait, so that a new pod is ready about 20 s after the decision |
 | Measurements that arrive late, and decisions that take time | Slower services when the database queue is over half full |
 | Latency and failures measured by the sender | The 28-pod quota, the cooldown and the cost weights |
@@ -228,8 +229,8 @@ Any change to Sections 2 to 6 after step 1 is listed in Section 13 with its date
 
 | New file in `cluster/` | Job |
 |---|---|
-| `mesh/main.go`, `mesh/Dockerfile` | The stand-in services, the collector and the traffic sender |
-| `mesh.yaml` | The five deployments and their services |
+| `mesh/main.go`, `mesh/Dockerfile` | The stand-in services, the collector and the traffic sender, with tests beside them |
+| `mesh.yaml`, `kind.yaml` | The five deployments and their services, and the cluster itself |
 | `bridge.py` | From counters to the nine numbers, through the safety rules, to `kubectl scale` |
 | `run.py` | Trace choice, lock, checks, runs, resuming |
 | `analyse.py` | Costs, the test and the tables |
@@ -294,6 +295,55 @@ the author the same day ("Approve and publish").
 | The pod ratio has its own verdict, and the three verdicts are independent | Higher latency everywhere must not hide a correct order |
 | Section 2 says which rules are not tested, and Section 11 has three more options | To be clear about what the result covers |
 | "1.9 times as many pods" is now 2.3 | 1.9 is the median over all earlier traces. The test uses traces with a clear gap |
+
+### Details settled on 2026-12-29, while the code was written and before any check ran
+
+| Detail | Reason |
+|---|---|
+| A request is dropped at the end of its fifth clock second, so after 4 to 5 s. Before: "over 5 s" | This is the simulator's rule. With exactly 5 s, the database queue at 400 requests/s would be about 2,000 instead of 1,680, and Order would be 12% slower. Check 3 would then fail because of a different rule |
+| After Auth, a request goes to Catalog (80%) or Order (20%), one call after another. A failed call does not stop the next one | The simulator's latency and failure formulas say the same, and it makes every call for each completed request |
+| A pod starts one request every 1/speed seconds, and each then takes the service's base latency | In the simulator, a request that does not wait takes the base latency |
+| The queue limit of a service is shared equally by its ready pods | The simulator has one limit per service |
+| The start-up wait is 17.3 s | Kubernetes takes the rest of the 20 s. Measured in short trials |
+| The requests between services use a few lines of our own HTTP/1.1 code | In a trial at 1,000 requests/s, Go's own code filled the memory of the test cluster |
+| The test cluster forgets a closed connection after 3 s, not 120 s, and may use at most 2.6 GB of memory | The same trial filled the kernel's connection table. The memory limit protects the other containers |
+| A run starts only when macOS reports no critical memory pressure and other programs use less than 1.5 of the 8 processor cores. The script waits for this, half an hour at most | In a trial at 300 requests/s, other programs on the Mac stalled the cluster for seconds. Such runs are invalid, and three of them would lose a trace |
+| Check 1 uses 10, 9, 6, 2 and 1 pods | 28 is the most the quota allows |
+| Check 2 sends one pod 1.4 times its top speed, then times 24 new pods, three at a time | The plan gave the limits but not the method |
+| Check 3 applies the limit of 0.03 twice: to the average size of the difference, and to the average shift of the worst service | An error in one service must not hide in the average of five |
+
+### Change on 2026-12-29, after check 1 had failed once
+
+**Check 1 may be repeated once, although no bug was fixed.** Section 6 allows a repeat only after a bug fix, so this
+changes the rule after a result was seen. The author decided it ("Repeat it once") before the repeat started.
+
+- **First attempt, 14:45 to 14:55: failed.** 97.5% of the requests left within 50 ms, and 99% was needed. Docker used
+  18% of the processor. Of the late requests, 94% fall into two of the ten minutes. In the other eight, 99.8% left on
+  time.
+- **Likely cause, not proven:** a test suite of another project started on the same Mac at 14:49 and was still
+  running at the end.
+- **The first attempt stays in the results** (`results/check1_attempt1.json`) and is reported.
+- **From now on the script records during every run what other programs use.** This is only for the report and never
+  decides whether a run counts.
+- **If the repeat fails too, the cluster test ends there.**
+
+**Outcome, added after the repeat:** it passed, with 99.9% of the requests on time and 10% of the processor used.
+Checks 2 and 3 followed at once and passed too (`results/check1.json` to `check3.json`). Python programs of other
+projects used about one processor core during much of check 3, so a single busy core does not by itself explain the
+first failure.
+
+### Last corrections on 2026-12-29, after check 3 and before the lock
+
+None of them changes a rule of Sections 2 to 6. The stand-in services are the ones that passed the checks.
+
+- **Check 4 and the main runs first bring the cluster to its settings.** A restart of Docker would otherwise have
+  brought back the long memory for closed connections without anyone noticing.
+- **The runs refuse other versions of Python, NumPy or PyTorch than the locked ones.** The lock refuses checks that
+  ran with other stand-ins.
+- **A repeat does not start when it would end after the time given for the night.**
+- **The report now holds the pods over time and the time from a decision to a ready pod,** as Section 5 promises.
+- **Rehearsal:** each of the three controllers ran the cluster for 90 seconds on check traffic. This tested the code
+  only. No cost was looked at, and nothing was kept.
 
 ## Sources
 

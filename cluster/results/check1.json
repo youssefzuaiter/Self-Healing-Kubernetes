@@ -1,0 +1,33 @@
+{
+ "image": "autoscaler-mesh:49e59b086c0a",
+ "on_time": 0.9989684829033123,
+ "late_ms_percentiles": {
+  "50": 0.559,
+  "99": 2.171,
+  "99.9": 51.387098000006056,
+  "100": 152.297
+ },
+ "processor_mean": 0.10458995458564538,
+ "processor_highest": 0.6227106227106227,
+ "free_memory_lowest_gib": 0.8859405517578125,
+ "late_timers": {
+  "gateway": 0.004065515842068612,
+  "auth": 0.003597243681049847,
+  "catalog": 0.003400685804970669,
+  "order": 0.0036222626365863555,
+  "database": 0.008681158413778735
+ },
+ "other_programs": {
+  "samples": 61,
+  "mean_percent": 83.06557377049181,
+  "highest_percent": 249,
+  "at_the_highest": {
+   "Python": 81,
+   "Claude Helper (Renderer)": 42,
+   "WindowServer": 37
+  },
+  "highest_pressure": 2
+ },
+ "invalid": [],
+ "passed": true
+}

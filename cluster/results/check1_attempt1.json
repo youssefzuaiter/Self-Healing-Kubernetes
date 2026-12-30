@@ -1,0 +1,29 @@
+{
+ "image": "autoscaler-mesh:49e59b086c0a",
+ "on_time": 0.9750919450013081,
+ "late_ms_percentiles": {
+  "50": 0.584,
+  "99": 895.3989600000072,
+  "99.9": 2329.781914,
+  "100": 3410.298
+ },
+ "processor_mean": 0.1809567586340645,
+ "processor_highest": 1.0,
+ "free_memory_lowest_gib": 0.0,
+ "late_timers": {
+  "gateway": 0.03393117998963524,
+  "auth": 0.029907645993054226,
+  "catalog": 0.03214088166814597,
+  "order": 0.03336879485757953,
+  "database": 0.05118382563330435
+ },
+ "invalid": [
+  "the sender was over 50 ms late for 2.5% of the requests",
+  "3.4% of the timers of gateway were late",
+  "3.0% of the timers of auth were late",
+  "3.2% of the timers of catalog were late",
+  "3.3% of the timers of order were late",
+  "5.1% of the timers of database were late"
+ ],
+ "passed": false
+}

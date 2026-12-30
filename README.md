@@ -9,8 +9,9 @@ and non-graph reinforcement learning autoscalers on it. Every PPO model scored w
 the three baselines. In an exploratory follow-up, one of those networks (M4), trained to copy
 a planner instead, beat a tuned scaling rule by about 1.7% on average, on traffic from the
 training generator. On recorded real traffic, in a test fixed in advance, it lost to the same
-rule by about 3.8%. **All models are trained and evaluated in simulation only, and nothing here
-runs on a real Kubernetes cluster.**
+rule by about 3.8%. **All models are trained and evaluated in simulation only.** A
+[test on a small real Kubernetes cluster](cluster/PLAN_CLUSTER.md) is prepared, but no controllers
+have been compared on it yet.
 
 ## Status
 
@@ -29,7 +30,7 @@ runs on a real Kubernetes cluster.**
 | Follow-up test | The same networks on recorded real traffic and in a changed simulator, 102 tests in `headroom/` | Scored once. The win does not hold on real traffic: [plan](headroom/PLAN_UNFAMILIAR.md), [result](headroom/README.md#test-on-unfamiliar-conditions) |
 | Follow-up training | A teacher that expects traffic to move, then training on recorded traffic, 32 more tests | Stopped at its first check. The new teacher did not beat the best simple rule by the required margin, so no network was trained: [plan](headroom/PLAN_REAL_TRAFFIC.md), [result](headroom/README.md#training-on-real-traffic-stopped-at-the-first-check) |
 | Second attempt | Networks that learn from a planner that knows the next two minutes of traffic | Nine trial networks trained, 22 more tests. Stopped: the tuned rule beats every setting, so nothing was tested on new recordings: [plan](headroom/PLAN_FORESIGHT.md), [result](headroom/README.md#second-attempt-with-a-teacher-that-knows-the-future-stopped-after-the-trials) |
-| Cluster test | Three existing controllers on a small real Kubernetes cluster, against the simulator's predictions | Planned, nothing run yet: [plan](cluster/PLAN_CLUSTER.md) |
+| Cluster test | Three existing controllers on a small real Kubernetes cluster, against the simulator's predictions, 65 tests in `cluster/` | Checks 1 to 3 passed, check 1 on its one allowed repeat. Traces and predictions locked. No controllers compared yet: [plan](cluster/PLAN_CLUSTER.md), [lock](cluster/cluster_lock.json) |
 | Paper | [Full draft](paper/DRAFT.md) and a [short version](paper/euromlsys2027/main.pdf) | Draft, not submitted |
 
 The frozen Stage 1A/1B code is tagged `stage-1b-frozen`. Stage 2 work happened on the
@@ -580,7 +581,7 @@ rl3/diagnostics.py                Gate 3A diagnostics D1 to D5
 rl3/mutation_check.py             Stage 3 mutation check
 rl3/tests/check_*.py              the 108 Stage 3 tests
 headroom/                         follow-up: planner, imitation training, tests and results
-cluster/                          cluster test: the plan, nothing run yet
+cluster/                          cluster test: plan, code, tests, lock and the results of checks 1 to 3
 paper/                            paper drafts, figures and the scripts that check their numbers
 requirements.txt                  pinned direct dependencies
 requirements-rl.txt               Stage 2 pins: the frozen three plus torch

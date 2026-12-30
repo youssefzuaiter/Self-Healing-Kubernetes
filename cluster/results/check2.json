@@ -1,0 +1,165 @@
+{
+ "image": "autoscaler-mesh:49e59b086c0a",
+ "speeds": {
+  "gateway": {
+   "measured": 100.0,
+   "set": 100.0,
+   "passed": true
+  },
+  "auth": {
+   "measured": 120.0,
+   "set": 120.0,
+   "passed": true
+  },
+  "catalog": {
+   "measured": 80.0,
+   "set": 80.0,
+   "passed": true
+  },
+  "order": {
+   "measured": 50.0,
+   "set": 50.0,
+   "passed": true
+  },
+  "database": {
+   "measured": 300.0,
+   "set": 300.0,
+   "passed": true
+  }
+ },
+ "pods": [
+  {
+   "service": "gateway",
+   "ready_after": 18.99,
+   "traffic_after": 0
+  },
+  {
+   "service": "gateway",
+   "ready_after": 18.99,
+   "traffic_after": 1
+  },
+  {
+   "service": "gateway",
+   "ready_after": 18.99,
+   "traffic_after": -1
+  },
+  {
+   "service": "gateway",
+   "ready_after": 18.99,
+   "traffic_after": 1
+  },
+  {
+   "service": "gateway",
+   "ready_after": 18.99,
+   "traffic_after": -1
+  },
+  {
+   "service": "gateway",
+   "ready_after": 18.99,
+   "traffic_after": 1
+  },
+  {
+   "service": "auth",
+   "ready_after": 19.0,
+   "traffic_after": 1
+  },
+  {
+   "service": "auth",
+   "ready_after": 19.0,
+   "traffic_after": 1
+  },
+  {
+   "service": "auth",
+   "ready_after": 19.0,
+   "traffic_after": -1
+  },
+  {
+   "service": "auth",
+   "ready_after": 18.99,
+   "traffic_after": 1
+  },
+  {
+   "service": "auth",
+   "ready_after": 18.99,
+   "traffic_after": -1
+  },
+  {
+   "service": "auth",
+   "ready_after": 18.99,
+   "traffic_after": 1
+  },
+  {
+   "service": "catalog",
+   "ready_after": 18.99,
+   "traffic_after": 0
+  },
+  {
+   "service": "catalog",
+   "ready_after": 18.99,
+   "traffic_after": -1
+  },
+  {
+   "service": "catalog",
+   "ready_after": 18.99,
+   "traffic_after": 0
+  },
+  {
+   "service": "catalog",
+   "ready_after": 18.99,
+   "traffic_after": -1
+  },
+  {
+   "service": "catalog",
+   "ready_after": 18.99,
+   "traffic_after": 0
+  },
+  {
+   "service": "catalog",
+   "ready_after": 18.99,
+   "traffic_after": 1
+  },
+  {
+   "service": "order",
+   "ready_after": 18.99,
+   "traffic_after": 1
+  },
+  {
+   "service": "order",
+   "ready_after": 18.99,
+   "traffic_after": -1
+  },
+  {
+   "service": "order",
+   "ready_after": 18.99,
+   "traffic_after": 1
+  },
+  {
+   "service": "order",
+   "ready_after": 18.99,
+   "traffic_after": 1
+  },
+  {
+   "service": "order",
+   "ready_after": 18.99,
+   "traffic_after": -1
+  },
+  {
+   "service": "order",
+   "ready_after": 18.99,
+   "traffic_after": 1
+  }
+ ],
+ "ready_after_median": 18.99,
+ "ready_after_range": [
+  18.99,
+  19.0
+ ],
+ "tests": {
+  "speeds": true,
+  "pods_seen": true,
+  "ready_median": true,
+  "ready_spread": true,
+  "traffic": true
+ },
+ "passed": true
+}
