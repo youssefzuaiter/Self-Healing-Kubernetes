@@ -1,0 +1,251 @@
+# The five stand-in services, the sender and the collector. The numbers are the simulator's
+# (sim/config.py); check_cluster.py fails if they differ. {IMAGE} is filled in by run.py.
+apiVersion: v1
+kind: Namespace
+metadata: {name: mesh}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: collector, namespace: mesh}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: read-pods, namespace: mesh}
+rules: [{apiGroups: [""], resources: [pods], verbs: [list]}]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: read-pods, namespace: mesh}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: read-pods}
+subjects: [{kind: ServiceAccount, name: collector, namespace: mesh}]
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: mesh, namespace: mesh}
+data:
+  TIMEOUT_SECONDS: "5"
+  RETRY: "0.5"
+  DATABASE_QUEUE: "3000"
+  THRESHOLD: "0.5"
+  BOOT_SECONDS: "17.3"  # Kubernetes needs the rest of the 20 s (check 2)
+  STOP_SECONDS: "4"
+  GOMAXPROCS: "2"
+  GOMEMLIMIT: 200MiB
+  ADDRESS_GATEWAY: "10.96.100.1:8080"
+  ADDRESS_AUTH: "10.96.100.2:8080"
+  ADDRESS_CATALOG: "10.96.100.3:8080"
+  ADDRESS_ORDER: "10.96.100.4:8080"
+  ADDRESS_DATABASE: "10.96.100.5:8080"
+  CONTROL_DATABASE: "10.96.100.5:8081"
+---
+apiVersion: v1
+kind: Service
+metadata: {name: gateway, namespace: mesh}
+spec: {clusterIP: 10.96.100.1, selector: {service: gateway}, ports: [{port: 8080}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: gateway, namespace: mesh}
+spec:
+  replicas: 2
+  selector: {matchLabels: {service: gateway}}
+  template:
+    metadata: {labels: {service: gateway}}
+    spec:
+      terminationGracePeriodSeconds: 10
+      automountServiceAccountToken: false
+      containers:
+        - name: mesh
+          image: {IMAGE}
+          imagePullPolicy: Never
+          args: [service]
+          envFrom: [{configMapRef: {name: mesh}}]
+          env:
+            - {name: SERVICE, value: gateway}
+            - {name: RATE, value: "100"}
+            - {name: BASE_MS, value: "5"}
+            - {name: QUEUE, value: "2000"}
+            - {name: KAPPA, value: "0"}
+            - {name: CALLS, value: "auth=1 catalog=0.8 order=0.2"}
+          readinessProbe: {httpGet: {path: /ready, port: 8081}, periodSeconds: 1, timeoutSeconds: 1}
+          resources: {requests: {cpu: 50m, memory: 32Mi}}  # no limit: it would pause the pod
+---
+apiVersion: v1
+kind: Service
+metadata: {name: auth, namespace: mesh}
+spec: {clusterIP: 10.96.100.2, selector: {service: auth}, ports: [{port: 8080}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: auth, namespace: mesh}
+spec:
+  replicas: 2
+  selector: {matchLabels: {service: auth}}
+  template:
+    metadata: {labels: {service: auth}}
+    spec:
+      terminationGracePeriodSeconds: 10
+      automountServiceAccountToken: false
+      containers:
+        - name: mesh
+          image: {IMAGE}
+          imagePullPolicy: Never
+          args: [service]
+          envFrom: [{configMapRef: {name: mesh}}]
+          env:
+            - {name: SERVICE, value: auth}
+            - {name: RATE, value: "120"}
+            - {name: BASE_MS, value: "8"}
+            - {name: QUEUE, value: "2000"}
+            - {name: KAPPA, value: "1.0"}
+            - {name: CALLS, value: "database=0.3"}
+          readinessProbe: {httpGet: {path: /ready, port: 8081}, periodSeconds: 1, timeoutSeconds: 1}
+          resources: {requests: {cpu: 50m, memory: 32Mi}}  # no limit: it would pause the pod
+---
+apiVersion: v1
+kind: Service
+metadata: {name: catalog, namespace: mesh}
+spec: {clusterIP: 10.96.100.3, selector: {service: catalog}, ports: [{port: 8080}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: catalog, namespace: mesh}
+spec:
+  replicas: 2
+  selector: {matchLabels: {service: catalog}}
+  template:
+    metadata: {labels: {service: catalog}}
+    spec:
+      terminationGracePeriodSeconds: 10
+      automountServiceAccountToken: false
+      containers:
+        - name: mesh
+          image: {IMAGE}
+          imagePullPolicy: Never
+          args: [service]
+          envFrom: [{configMapRef: {name: mesh}}]
+          env:
+            - {name: SERVICE, value: catalog}
+            - {name: RATE, value: "80"}
+            - {name: BASE_MS, value: "15"}
+            - {name: QUEUE, value: "1500"}
+            - {name: KAPPA, value: "1.5"}
+            - {name: CALLS, value: "database=0.5"}
+          readinessProbe: {httpGet: {path: /ready, port: 8081}, periodSeconds: 1, timeoutSeconds: 1}
+          resources: {requests: {cpu: 50m, memory: 32Mi}}  # no limit: it would pause the pod
+---
+apiVersion: v1
+kind: Service
+metadata: {name: order, namespace: mesh}
+spec: {clusterIP: 10.96.100.4, selector: {service: order}, ports: [{port: 8080}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: order, namespace: mesh}
+spec:
+  replicas: 2
+  selector: {matchLabels: {service: order}}
+  template:
+    metadata: {labels: {service: order}}
+    spec:
+      terminationGracePeriodSeconds: 10
+      automountServiceAccountToken: false
+      containers:
+        - name: mesh
+          image: {IMAGE}
+          imagePullPolicy: Never
+          args: [service]
+          envFrom: [{configMapRef: {name: mesh}}]
+          env:
+            - {name: SERVICE, value: order}
+            - {name: RATE, value: "50"}
+            - {name: BASE_MS, value: "25"}
+            - {name: QUEUE, value: "1000"}
+            - {name: KAPPA, value: "2.5"}
+            - {name: CALLS, value: "database=1"}
+          readinessProbe: {httpGet: {path: /ready, port: 8081}, periodSeconds: 1, timeoutSeconds: 1}
+          resources: {requests: {cpu: 50m, memory: 32Mi}}  # no limit: it would pause the pod
+---
+apiVersion: v1
+kind: Service
+metadata: {name: database, namespace: mesh}
+spec: {clusterIP: 10.96.100.5, selector: {service: database}, ports: [{name: work, port: 8080}, {name: control, port: 8081}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: database, namespace: mesh}
+spec:
+  replicas: 1
+  selector: {matchLabels: {service: database}}
+  template:
+    metadata: {labels: {service: database}}
+    spec:
+      terminationGracePeriodSeconds: 10
+      automountServiceAccountToken: false
+      containers:
+        - name: mesh
+          image: {IMAGE}
+          imagePullPolicy: Never
+          args: [service]
+          envFrom: [{configMapRef: {name: mesh}}]
+          env:
+            - {name: SERVICE, value: database}
+            - {name: RATE, value: "300"}
+            - {name: BASE_MS, value: "10"}
+            - {name: QUEUE, value: "3000"}
+            - {name: KAPPA, value: "0"}
+            - {name: CALLS, value: ""}
+          readinessProbe: {httpGet: {path: /ready, port: 8081}, periodSeconds: 1, timeoutSeconds: 1}
+          resources: {requests: {cpu: 50m, memory: 32Mi}}  # no limit: it would pause the pod
+---
+apiVersion: v1
+kind: Service
+metadata: {name: collector, namespace: mesh}
+spec: {type: NodePort, selector: {role: collector}, ports: [{port: 8080, nodePort: 30080}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: collector, namespace: mesh}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {role: collector}}
+  template:
+    metadata: {labels: {role: collector}}
+    spec:
+      terminationGracePeriodSeconds: 1
+      serviceAccountName: collector
+      containers:
+        - name: mesh
+          image: {IMAGE}
+          imagePullPolicy: Never
+          args: [collector]
+          envFrom: [{configMapRef: {name: mesh}}]
+          env: [{name: GOMAXPROCS, value: "2"}, {name: GOMEMLIMIT, value: 700MiB}]
+          resources: {requests: {cpu: 500m, memory: 64Mi}}  # the reserved share
+---
+apiVersion: v1
+kind: Service
+metadata: {name: sender, namespace: mesh}
+spec: {type: NodePort, selector: {role: sender}, ports: [{port: 8080, nodePort: 30081}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: sender, namespace: mesh}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {role: sender}}
+  template:
+    metadata: {labels: {role: sender}}
+    spec:
+      terminationGracePeriodSeconds: 1
+      automountServiceAccountToken: false
+      containers:
+        - name: mesh
+          image: {IMAGE}
+          imagePullPolicy: Never
+          args: [sender]
+          envFrom: [{configMapRef: {name: mesh}}]
+          env: [{name: GOMAXPROCS, value: "4"}, {name: GOMEMLIMIT, value: 700MiB}]
+          resources: {requests: {cpu: 1500m, memory: 256Mi}}  # the reserved share

@@ -113,6 +113,12 @@ releases; milestones are git tags.
   has no DOI for it.
 - `cluster/PLAN_CLUSTER.md`: the approved plan, with its pass rules and four checks that can stop the work, for
   comparing the simulator's predictions with a small real Kubernetes cluster. Published before any of it runs.
+- The cluster test's code in `cluster/`: five stand-in services in Go, the bridge from their counters to the
+  controllers, the runner, the analysis and 65 tests. Checks 1 to 3 ran on 2026-12-29. Check 1 failed at first (97.5%
+  of the requests on time, 99% needed) and passed on the one repeat that the author allowed (99.9%). Checks 2 and 3
+  passed. Both attempts are in `cluster/results/`.
+- `cluster/cluster_lock.json`: the 18 traces, every predicted cost, and the hashes of the code and networks, fixed
+  before any controllers are compared on the cluster.
 
 ### Changed
 

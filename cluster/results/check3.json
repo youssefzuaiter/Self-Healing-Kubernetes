@@ -1,0 +1,838 @@
+{
+ "image": "autoscaler-mesh:49e59b086c0a",
+ "limits": [
+  {
+   "what": "work completed per second at 150: gateway",
+   "cluster": 150.49167,
+   "simulator": 150.49167,
+   "limit": "within 5%",
+   "passed": true
+  },
+  {
+   "what": "work completed per second at 150: auth",
+   "cluster": 150.48667,
+   "simulator": 150.24167,
+   "limit": "within 5%",
+   "passed": true
+  },
+  {
+   "what": "work completed per second at 150: catalog",
+   "cluster": 120.40167,
+   "simulator": 120.19333,
+   "limit": "within 5%",
+   "passed": true
+  },
+  {
+   "what": "work completed per second at 150: order",
+   "cluster": 30.07667,
+   "simulator": 30.04833,
+   "limit": "within 5%",
+   "passed": true
+  },
+  {
+   "what": "work completed per second at 150: database",
+   "cluster": 135.66667,
+   "simulator": 134.985,
+   "limit": "within 5%",
+   "passed": true
+  },
+  {
+   "what": "work completed per second at 300: gateway",
+   "cluster": 300.48667,
+   "simulator": 300.48667,
+   "limit": "within 5%",
+   "passed": true
+  },
+  {
+   "what": "work completed per second at 300: auth",
+   "cluster": 300.48167,
+   "simulator": 300.01833,
+   "limit": "within 5%",
+   "passed": true
+  },
+  {
+   "what": "work completed per second at 300: catalog",
+   "cluster": 240.165,
+   "simulator": 240.01467,
+   "limit": "within 5%",
+   "passed": true
+  },
+  {
+   "what": "work completed per second at 300: order",
+   "cluster": 60.30833,
+   "simulator": 60.00367,
+   "limit": "within 5%",
+   "passed": true
+  },
+  {
+   "what": "work completed per second at 300: database",
+   "cluster": 270.43,
+   "simulator": 269.5545,
+   "limit": "within 5%",
+   "passed": true
+  },
+  {
+   "what": "work completed per second at 400: gateway",
+   "cluster": 398.655,
+   "simulator": 398.68,
+   "limit": "within 5%",
+   "passed": true
+  },
+  {
+   "what": "work completed per second at 400: auth",
+   "cluster": 398.62667,
+   "simulator": 398.03833,
+   "limit": "within 5%",
+   "passed": true
+  },
+  {
+   "what": "work completed per second at 400: catalog",
+   "cluster": 318.27,
+   "simulator": 318.43067,
+   "limit": "within 5%",
+   "passed": true
+  },
+  {
+   "what": "work completed per second at 400: order",
+   "cluster": 79.335,
+   "simulator": 79.60767,
+   "limit": "within 5%",
+   "passed": true
+  },
+  {
+   "what": "work completed per second at 400: database",
+   "cluster": 299.97833,
+   "simulator": 299.0,
+   "limit": "within 5%",
+   "passed": true
+  },
+  {
+   "what": "database timeouts per second at 400",
+   "cluster": 111.165,
+   "simulator": 111.58051,
+   "limit": "within 15%",
+   "passed": true
+  },
+  {
+   "what": "share of timed-out calls sent again",
+   "cluster": 0.49824,
+   "simulator": 0.5,
+   "limit": "0.47 to 0.53",
+   "passed": true
+  },
+  {
+   "what": "new arrivals, run 150: average difference",
+   "cluster": 0.0058,
+   "simulator": null,
+   "limit": "at most 0.03",
+   "passed": true
+  },
+  {
+   "what": "new arrivals, run 150: shift of the worst service",
+   "cluster": 0.00224,
+   "simulator": null,
+   "limit": "at most 0.03",
+   "passed": true
+  },
+  {
+   "what": "retries, run 150: average difference",
+   "cluster": 0.0,
+   "simulator": null,
+   "limit": "at most 0.03",
+   "passed": true
+  },
+  {
+   "what": "retries, run 150: shift of the worst service",
+   "cluster": 0.0,
+   "simulator": null,
+   "limit": "at most 0.03",
+   "passed": true
+  },
+  {
+   "what": "utilization, run 150: average difference",
+   "cluster": 0.01015,
+   "simulator": null,
+   "limit": "at most 0.03",
+   "passed": true
+  },
+  {
+   "what": "utilization, run 150: shift of the worst service",
+   "cluster": 0.00223,
+   "simulator": null,
+   "limit": "at most 0.03",
+   "passed": true
+  },
+  {
+   "what": "failures, run 150: average difference",
+   "cluster": 0.0,
+   "simulator": null,
+   "limit": "at most 0.03",
+   "passed": true
+  },
+  {
+   "what": "failures, run 150: shift of the worst service",
+   "cluster": 0.0,
+   "simulator": null,
+   "limit": "at most 0.03",
+   "passed": true
+  },
+  {
+   "what": "ready pods, run 150: values more than one step off",
+   "cluster": 0.0,
+   "simulator": null,
+   "limit": "0",
+   "passed": true
+  },
+  {
+   "what": "pending pods, run 150: values more than one step off",
+   "cluster": 0.0,
+   "simulator": null,
+   "limit": "0",
+   "passed": true
+  },
+  {
+   "what": "cooldown, run 150: values that differ",
+   "cluster": 0.0,
+   "simulator": null,
+   "limit": "0",
+   "passed": true
+  },
+  {
+   "what": "new arrivals, run 300: average difference",
+   "cluster": 0.00727,
+   "simulator": null,
+   "limit": "at most 0.03",
+   "passed": true
+  },
+  {
+   "what": "new arrivals, run 300: shift of the worst service",
+   "cluster": 0.00297,
+   "simulator": null,
+   "limit": "at most 0.03",
+   "passed": true
+  },
+  {
+   "what": "retries, run 300: average difference",
+   "cluster": 0.0,
+   "simulator": null,
+   "limit": "at most 0.03",
+   "passed": true
+  },
+  {
+   "what": "retries, run 300: shift of the worst service",
+   "cluster": 0.0,
+   "simulator": null,
+   "limit": "at most 0.03",
+   "passed": true
+  },
+  {
+   "what": "utilization, run 300: average difference",
+   "cluster": 0.01394,
+   "simulator": null,
+   "limit": "at most 0.03",
+   "passed": true
+  },
+  {
+   "what": "utilization, run 300: shift of the worst service",
+   "cluster": 0.00297,
+   "simulator": null,
+   "limit": "at most 0.03",
+   "passed": true
+  },
+  {
+   "what": "failures, run 300: average difference",
+   "cluster": 0.0,
+   "simulator": null,
+   "limit": "at most 0.03",
+   "passed": true
+  },
+  {
+   "what": "failures, run 300: shift of the worst service",
+   "cluster": 0.0,
+   "simulator": null,
+   "limit": "at most 0.03",
+   "passed": true
+  },
+  {
+   "what": "ready pods, run 300: values more than one step off",
+   "cluster": 0.0,
+   "simulator": null,
+   "limit": "0",
+   "passed": true
+  },
+  {
+   "what": "pending pods, run 300: values more than one step off",
+   "cluster": 0.0,
+   "simulator": null,
+   "limit": "0",
+   "passed": true
+  },
+  {
+   "what": "cooldown, run 300: values that differ",
+   "cluster": 0.0,
+   "simulator": null,
+   "limit": "0",
+   "passed": true
+  },
+  {
+   "what": "new arrivals, run 400: average difference",
+   "cluster": 0.0039,
+   "simulator": null,
+   "limit": "at most 0.03",
+   "passed": true
+  },
+  {
+   "what": "new arrivals, run 400: shift of the worst service",
+   "cluster": 0.00225,
+   "simulator": null,
+   "limit": "at most 0.03",
+   "passed": true
+  },
+  {
+   "what": "retries, run 400: average difference",
+   "cluster": 0.00239,
+   "simulator": null,
+   "limit": "at most 0.03",
+   "passed": true
+  },
+  {
+   "what": "retries, run 400: shift of the worst service",
+   "cluster": 0.00115,
+   "simulator": null,
+   "limit": "at most 0.03",
+   "passed": true
+  },
+  {
+   "what": "utilization, run 400: average difference",
+   "cluster": 0.01278,
+   "simulator": null,
+   "limit": "at most 0.03",
+   "passed": true
+  },
+  {
+   "what": "utilization, run 400: shift of the worst service",
+   "cluster": 0.00321,
+   "simulator": null,
+   "limit": "at most 0.03",
+   "passed": true
+  },
+  {
+   "what": "failures, run 400: average difference",
+   "cluster": 0.00197,
+   "simulator": null,
+   "limit": "at most 0.03",
+   "passed": true
+  },
+  {
+   "what": "failures, run 400: shift of the worst service",
+   "cluster": 0.00111,
+   "simulator": null,
+   "limit": "at most 0.03",
+   "passed": true
+  },
+  {
+   "what": "ready pods, run 400: values more than one step off",
+   "cluster": 0.0,
+   "simulator": null,
+   "limit": "0",
+   "passed": true
+  },
+  {
+   "what": "pending pods, run 400: values more than one step off",
+   "cluster": 0.0,
+   "simulator": null,
+   "limit": "0",
+   "passed": true
+  },
+  {
+   "what": "cooldown, run 400: values that differ",
+   "cluster": 0.0,
+   "simulator": null,
+   "limit": "0",
+   "passed": true
+  },
+  {
+   "what": "new arrivals, run scaling: average difference",
+   "cluster": 0.00551,
+   "simulator": null,
+   "limit": "at most 0.03",
+   "passed": true
+  },
+  {
+   "what": "new arrivals, run scaling: shift of the worst service",
+   "cluster": 0.00291,
+   "simulator": null,
+   "limit": "at most 0.03",
+   "passed": true
+  },
+  {
+   "what": "retries, run scaling: average difference",
+   "cluster": 0.0,
+   "simulator": null,
+   "limit": "at most 0.03",
+   "passed": true
+  },
+  {
+   "what": "retries, run scaling: shift of the worst service",
+   "cluster": 0.0,
+   "simulator": null,
+   "limit": "at most 0.03",
+   "passed": true
+  },
+  {
+   "what": "utilization, run scaling: average difference",
+   "cluster": 0.00886,
+   "simulator": null,
+   "limit": "at most 0.03",
+   "passed": true
+  },
+  {
+   "what": "utilization, run scaling: shift of the worst service",
+   "cluster": 0.00291,
+   "simulator": null,
+   "limit": "at most 0.03",
+   "passed": true
+  },
+  {
+   "what": "failures, run scaling: average difference",
+   "cluster": 0.0,
+   "simulator": null,
+   "limit": "at most 0.03",
+   "passed": true
+  },
+  {
+   "what": "failures, run scaling: shift of the worst service",
+   "cluster": 0.0,
+   "simulator": null,
+   "limit": "at most 0.03",
+   "passed": true
+  },
+  {
+   "what": "ready pods, run scaling: values more than one step off",
+   "cluster": 0.0,
+   "simulator": null,
+   "limit": "0",
+   "passed": true
+  },
+  {
+   "what": "pending pods, run scaling: values more than one step off",
+   "cluster": 0.0,
+   "simulator": null,
+   "limit": "0",
+   "passed": true
+  },
+  {
+   "what": "cooldown, run scaling: values that differ",
+   "cluster": 0.0,
+   "simulator": null,
+   "limit": "0",
+   "passed": true
+  },
+  {
+   "what": "age of the newest counter",
+   "cluster": 0.20366,
+   "simulator": null,
+   "limit": "at most 1.5 s",
+   "passed": true
+  }
+ ],
+ "runs": {
+  "150": {
+   "invalid": [],
+   "processor_mean": 0.051302760834998816,
+   "processor_highest": 0.21202003338898165,
+   "free_memory_lowest_gib": 1.4616241455078125,
+   "late_timers": {
+    "gateway": 0.0004374598533678871,
+    "auth": 0.0005039261941943272,
+    "catalog": 0.000650609080841639,
+    "order": 0.0007481089468288493,
+    "database": 0.0005221226435376574
+   },
+   "other_programs": {
+    "samples": 61,
+    "mean_percent": 120.91803278688525,
+    "highest_percent": 376,
+    "at_the_highest": {
+     "Python": 97,
+     "routined": 58,
+     "WindowServer": 30
+    },
+    "highest_pressure": 2
+   },
+   "scaling_errors": [],
+   "scaling_took_at_most_s": 2.3603439331054688e-05,
+   "end_to_end_latency_ms": 52.86676168312873,
+   "failed_share": 0.0,
+   "mean_difference": {
+    "new arrivals": {
+     "gateway": -0.0,
+     "auth": 0.0002,
+     "catalog": 0.0003,
+     "order": 0.0,
+     "database": 0.0023
+    },
+    "retries": {
+     "gateway": 0.0,
+     "auth": 0.0,
+     "catalog": 0.0,
+     "order": 0.0,
+     "database": 0.0
+    },
+    "queue": {
+     "gateway": 0.0002,
+     "auth": 0.0002,
+     "catalog": 0.0002,
+     "order": 0.0001,
+     "database": 0.0001
+    },
+    "utilization": {
+     "gateway": -0.0,
+     "auth": 0.0005,
+     "catalog": 0.0005,
+     "order": 0.0001,
+     "database": 0.0022
+    },
+    "ready pods": {
+     "gateway": 0.0,
+     "auth": 0.0,
+     "catalog": 0.0,
+     "order": 0.0,
+     "database": 0.0
+    },
+    "pending pods": {
+     "gateway": 0.0,
+     "auth": 0.0,
+     "catalog": 0.0,
+     "order": 0.0,
+     "database": 0.0
+    },
+    "latency": {
+     "gateway": 0.0027,
+     "auth": 0.0022,
+     "catalog": 0.003,
+     "order": 0.0052,
+     "database": 0.002
+    },
+    "failures": {
+     "gateway": 0.0,
+     "auth": 0.0,
+     "catalog": 0.0,
+     "order": 0.0,
+     "database": 0.0
+    },
+    "cooldown": {
+     "gateway": 0.0,
+     "auth": 0.0,
+     "catalog": 0.0,
+     "order": 0.0,
+     "database": 0.0
+    }
+   },
+   "queue_and_latency_inputs_recomputed_within": 1.0408340855860843e-17,
+   "decisions_that_would_differ_of_120": {
+    "rule": 0,
+    "ppo": 0,
+    "copying": 0
+   }
+  },
+  "300": {
+   "invalid": [],
+   "processor_mean": 0.0667207491366234,
+   "processor_highest": 0.22509225092250923,
+   "free_memory_lowest_gib": 1.4459953308105469,
+   "late_timers": {
+    "gateway": 0.0012535290169781077,
+    "auth": 0.0011925396935450322,
+    "catalog": 0.001325482222229933,
+    "order": 0.0015753036605082426,
+    "database": 0.0015161133263896164
+   },
+   "other_programs": {
+    "samples": 61,
+    "mean_percent": 187.7704918032787,
+    "highest_percent": 400,
+    "at_the_highest": {
+     "corespotlightd": 152,
+     "Python": 100,
+     "duetexpertd": 72
+    },
+    "highest_pressure": 2
+   },
+   "scaling_errors": [],
+   "scaling_took_at_most_s": 2.3603439331054688e-05,
+   "end_to_end_latency_ms": 80.94233338683688,
+   "failed_share": 0.0,
+   "mean_difference": {
+    "new arrivals": {
+     "gateway": 0.0,
+     "auth": 0.0004,
+     "catalog": 0.0002,
+     "order": 0.0006,
+     "database": 0.003
+    },
+    "retries": {
+     "gateway": 0.0,
+     "auth": 0.0,
+     "catalog": 0.0,
+     "order": 0.0,
+     "database": 0.0
+    },
+    "queue": {
+     "gateway": 0.0014,
+     "auth": 0.001,
+     "catalog": 0.0017,
+     "order": 0.0009,
+     "database": 0.0014
+    },
+    "utilization": {
+     "gateway": -0.0,
+     "auth": 0.001,
+     "catalog": 0.0005,
+     "order": 0.003,
+     "database": 0.003
+    },
+    "ready pods": {
+     "gateway": 0.0,
+     "auth": 0.0,
+     "catalog": 0.0,
+     "order": 0.0,
+     "database": 0.0
+    },
+    "pending pods": {
+     "gateway": 0.0,
+     "auth": 0.0,
+     "catalog": 0.0,
+     "order": 0.0,
+     "database": 0.0
+    },
+    "latency": {
+     "gateway": 0.0091,
+     "auth": 0.0069,
+     "catalog": 0.0104,
+     "order": 0.0182,
+     "database": 0.0182
+    },
+    "failures": {
+     "gateway": 0.0,
+     "auth": 0.0,
+     "catalog": 0.0,
+     "order": 0.0,
+     "database": 0.0
+    },
+    "cooldown": {
+     "gateway": 0.0,
+     "auth": 0.0,
+     "catalog": 0.0,
+     "order": 0.0,
+     "database": 0.0
+    }
+   },
+   "queue_and_latency_inputs_recomputed_within": 1.3877787807814457e-17,
+   "decisions_that_would_differ_of_120": {
+    "rule": 1,
+    "ppo": 1,
+    "copying": 0
+   }
+  },
+  "400": {
+   "invalid": [],
+   "processor_mean": 0.09509402961355329,
+   "processor_highest": 0.7645875251509054,
+   "free_memory_lowest_gib": 1.3328323364257812,
+   "late_timers": {
+    "gateway": 0.002437377582397368,
+    "auth": 0.002521177051017251,
+    "catalog": 0.0025031420192710516,
+    "order": 0.002815126050420168,
+    "database": 0.00536432101474841
+   },
+   "other_programs": {
+    "samples": 61,
+    "mean_percent": 96.14754098360656,
+    "highest_percent": 288,
+    "at_the_highest": {
+     "corespotlightd": 43,
+     "ODDIExperimentationExtension": 42,
+     "ollama": 27
+    },
+    "highest_pressure": 2
+   },
+   "scaling_errors": [],
+   "scaling_took_at_most_s": 0.0001232624053955078,
+   "end_to_end_latency_ms": 4219.874195630159,
+   "failed_share": 0.13887984996325267,
+   "mean_difference": {
+    "new arrivals": {
+     "gateway": 0.0,
+     "auth": 0.0005,
+     "catalog": -0.0001,
+     "order": -0.0006,
+     "database": 0.0023
+    },
+    "retries": {
+     "gateway": 0.0,
+     "auth": 0.0,
+     "catalog": 0.0,
+     "order": 0.0,
+     "database": -0.0012
+    },
+    "queue": {
+     "gateway": 0.0045,
+     "auth": 0.0083,
+     "catalog": 0.0099,
+     "order": 0.0084,
+     "database": -0.0039
+    },
+    "utilization": {
+     "gateway": -0.0001,
+     "auth": 0.0013,
+     "catalog": -0.0002,
+     "order": -0.0031,
+     "database": 0.0032
+    },
+    "ready pods": {
+     "gateway": 0.0,
+     "auth": 0.0,
+     "catalog": 0.0,
+     "order": 0.0,
+     "database": 0.0
+    },
+    "pending pods": {
+     "gateway": 0.0,
+     "auth": 0.0,
+     "catalog": 0.0,
+     "order": 0.0,
+     "database": 0.0
+    },
+    "latency": {
+     "gateway": 0.0259,
+     "auth": 0.042,
+     "catalog": 0.0594,
+     "order": 0.1203,
+     "database": 0.0016
+    },
+    "failures": {
+     "gateway": 0.0,
+     "auth": 0.0,
+     "catalog": 0.0,
+     "order": 0.0,
+     "database": -0.0011
+    },
+    "cooldown": {
+     "gateway": 0.0,
+     "auth": 0.0,
+     "catalog": 0.0,
+     "order": 0.0,
+     "database": 0.0
+    }
+   },
+   "queue_and_latency_inputs_recomputed_within": 5.551115123125783e-17,
+   "decisions_that_would_differ_of_120": {
+    "rule": 36,
+    "ppo": 0,
+    "copying": 27
+   }
+  },
+  "scaling": {
+   "invalid": [],
+   "processor_mean": 0.06278991463674377,
+   "processor_highest": 0.2847854356306892,
+   "free_memory_lowest_gib": 1.3006782531738281,
+   "late_timers": {
+    "gateway": 0.0004856482566902234,
+    "auth": 0.00039075583342637046,
+    "catalog": 0.0005097195844039772,
+    "order": 0.0006404722786889811,
+    "database": 0.0005875985773929179
+   },
+   "other_programs": {
+    "samples": 61,
+    "mean_percent": 113.29508196721312,
+    "highest_percent": 199,
+    "at_the_highest": {
+     "Python": 99,
+     "Claude Helper (Renderer)": 32,
+     "WindowServer": 23
+    },
+    "highest_pressure": 2
+   },
+   "scaling_errors": [],
+   "scaling_took_at_most_s": 0.31944990158081055,
+   "end_to_end_latency_ms": 51.54435440385153,
+   "failed_share": 0.0,
+   "mean_difference": {
+    "new arrivals": {
+     "gateway": -0.0,
+     "auth": 0.0002,
+     "catalog": 0.0001,
+     "order": 0.0003,
+     "database": 0.0029
+    },
+    "retries": {
+     "gateway": 0.0,
+     "auth": 0.0,
+     "catalog": 0.0,
+     "order": 0.0,
+     "database": 0.0
+    },
+    "queue": {
+     "gateway": 0.0001,
+     "auth": 0.0002,
+     "catalog": 0.0002,
+     "order": 0.0001,
+     "database": 0.0001
+    },
+    "utilization": {
+     "gateway": -0.0006,
+     "auth": -0.0004,
+     "catalog": -0.0004,
+     "order": -0.0002,
+     "database": 0.0029
+    },
+    "ready pods": {
+     "gateway": 0.0,
+     "auth": 0.0,
+     "catalog": 0.0,
+     "order": 0.0,
+     "database": 0.0
+    },
+    "pending pods": {
+     "gateway": 0.0,
+     "auth": 0.0,
+     "catalog": 0.0,
+     "order": 0.0,
+     "database": 0.0
+    },
+    "latency": {
+     "gateway": 0.0021,
+     "auth": 0.002,
+     "catalog": 0.0022,
+     "order": 0.0035,
+     "database": 0.0021
+    },
+    "failures": {
+     "gateway": 0.0,
+     "auth": 0.0,
+     "catalog": 0.0,
+     "order": 0.0,
+     "database": 0.0
+    },
+    "cooldown": {
+     "gateway": 0.0,
+     "auth": 0.0,
+     "catalog": 0.0,
+     "order": 0.0,
+     "database": 0.0
+    }
+   },
+   "queue_and_latency_inputs_recomputed_within": 1.0408340855860843e-17,
+   "decisions_that_would_differ_of_120": {
+    "rule": 0,
+    "ppo": 1,
+    "copying": 0
+   }
+  }
+ },
+ "passed": true
+}

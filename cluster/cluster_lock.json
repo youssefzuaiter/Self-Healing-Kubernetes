@@ -1,0 +1,693 @@
+{
+ "plan": "cluster/PLAN_CLUSTER.md",
+ "image": "autoscaler-mesh:49e59b086c0a",
+ "versions": {
+  "python": "3.13.0",
+  "numpy": "2.5.5",
+  "torch": "2.15.0"
+ },
+ "traces": {
+  "main": [
+   {
+    "seed": 980000003,
+    "type": "flash_crowd",
+    "gap": 0.45104872728453915,
+    "requests": 268827,
+    "times_sha256": "8f537fc3f8d6474335b2760a4294936322d9192870070615fc5277cf219b792d",
+    "predicted": {
+     "rule": {
+      "total": 194.08908950027237,
+      "latency": 108.41220459851434,
+      "failure": 28.741170616043796,
+      "pods": 55.91071428571427,
+      "scaling": 1.0250000000000001,
+      "pod_seconds": 15655.0
+     },
+     "ppo": {
+      "total": 304.7116760757925,
+      "latency": 109.52149763975154,
+      "failure": 24.883035578898138,
+      "pods": 169.85714285714283,
+      "scaling": 0.45,
+      "pod_seconds": 47560.0
+     },
+     "copying": {
+      "total": 198.7682847070607,
+      "latency": 114.61520857593274,
+      "failure": 26.81021898827085,
+      "pods": 56.26785714285713,
+      "scaling": 1.075,
+      "pod_seconds": 15755.0
+     }
+    },
+    "order": [
+     "rule",
+     "copying",
+     "ppo"
+    ]
+   },
+   {
+    "seed": 980000004,
+    "type": "burst_and_drop",
+    "gap": 0.10196112544053257,
+    "requests": 260226,
+    "times_sha256": "699b2a7425d53edae39ff26e5c8add08dada47cdca9748b38df14f07682439e2",
+    "predicted": {
+     "rule": {
+      "total": 489.08842293478307,
+      "latency": 366.0034068690788,
+      "failure": 55.545730351418364,
+      "pods": 65.7142857142857,
+      "scaling": 1.8250000000000002,
+      "pod_seconds": 18400.0
+     },
+     "ppo": {
+      "total": 541.5873813913579,
+      "latency": 318.4254494828656,
+      "failure": 53.561931908492404,
+      "pods": 169.125,
+      "scaling": 0.47500000000000003,
+      "pod_seconds": 47355.0
+     },
+     "copying": {
+      "total": 533.9652688129114,
+      "latency": 415.1331837994656,
+      "failure": 51.70708501344577,
+      "pods": 64.125,
+      "scaling": 3.0,
+      "pod_seconds": 17955.0
+     }
+    },
+    "order": [
+     "copying",
+     "ppo",
+     "rule"
+    ]
+   },
+   {
+    "seed": 980000006,
+    "type": "seeded_bursty_poisson",
+    "gap": -0.14438870628857822,
+    "requests": 326992,
+    "times_sha256": "11d60fe0d6beb9f94df26fc1379ca7b992d0e9e56f33410526b35624b07c9d45",
+    "predicted": {
+     "rule": {
+      "total": 1356.438122234887,
+      "latency": 1076.4289660281543,
+      "failure": 153.41987049244725,
+      "pods": 113.08928571428572,
+      "scaling": 13.5,
+      "pod_seconds": 31665.0
+     },
+     "ppo": {
+      "total": 1174.066695228102,
+      "latency": 916.1601108718677,
+      "failure": 84.913727213377,
+      "pods": 172.51785714285714,
+      "scaling": 0.47500000000000003,
+      "pod_seconds": 48305.0
+     },
+     "copying": {
+      "total": 1473.391857991057,
+      "latency": 1174.9610365667218,
+      "failure": 161.9093928529066,
+      "pods": 122.19642857142858,
+      "scaling": 14.325000000000001,
+      "pod_seconds": 34215.0
+     }
+    },
+    "order": [
+     "ppo",
+     "rule",
+     "copying"
+    ]
+   },
+   {
+    "seed": 980000007,
+    "type": "constant",
+    "gap": 0.1502394246717483,
+    "requests": 577098,
+    "times_sha256": "05390c9a6c498617f1b1d7a61d55a75bc4fffa64bf5af5999c9b55d694954de6",
+    "predicted": {
+     "rule": {
+      "total": 357.35633144388305,
+      "latency": 248.94584000000006,
+      "failure": 8.917634301025693,
+      "pods": 98.64285714285712,
+      "scaling": 0.8500000000000001,
+      "pod_seconds": 27620.0
+     },
+     "ppo": {
+      "total": 415.28824107598405,
+      "latency": 227.85184000000007,
+      "failure": 8.03282964741258,
+      "pods": 178.92857142857144,
+      "scaling": 0.47500000000000003,
+      "pod_seconds": 50100.0
+     },
+     "copying": {
+      "total": 325.79506949394363,
+      "latency": 225.34987735583687,
+      "failure": 7.227334995249626,
+      "pods": 92.39285714285714,
+      "scaling": 0.8250000000000001,
+      "pod_seconds": 25870.0
+     }
+    },
+    "order": [
+     "rule",
+     "copying",
+     "ppo"
+    ]
+   },
+   {
+    "seed": 980000009,
+    "type": "gradual_ramp",
+    "gap": 0.22039584244380273,
+    "requests": 567795,
+    "times_sha256": "5f22cf73379ace67edca39907a386143d951817c7d6572d9032c34112df0d4c1",
+    "predicted": {
+     "rule": {
+      "total": 1859.578364451374,
+      "latency": 1536.7361600000002,
+      "failure": 219.28149016565948,
+      "pods": 102.16071428571428,
+      "scaling": 1.4000000000000001,
+      "pod_seconds": 28605.0
+     },
+     "ppo": {
+      "total": 2318.0947473477436,
+      "latency": 1857.4592,
+      "failure": 290.71411877631476,
+      "pods": 169.44642857142858,
+      "scaling": 0.47500000000000003,
+      "pod_seconds": 47445.0
+     },
+     "copying": {
+      "total": 1848.4073627753608,
+      "latency": 1540.3418138296843,
+      "failure": 204.80840608853353,
+      "pods": 101.23214285714286,
+      "scaling": 2.025,
+      "pod_seconds": 28345.0
+     }
+    },
+    "order": [
+     "rule",
+     "copying",
+     "ppo"
+    ]
+   },
+   {
+    "seed": 980000010,
+    "type": "flash_crowd",
+    "gap": 0.11374273175203747,
+    "requests": 330257,
+    "times_sha256": "732ca639c4530ae52ad54e8b3725430c8f21218d44dda30932914f29c216c25c",
+    "predicted": {
+     "rule": {
+      "total": 578.9556958807419,
+      "latency": 380.4261000195696,
+      "failure": 131.51531014688666,
+      "pods": 65.5892857142857,
+      "scaling": 1.425,
+      "pod_seconds": 18365.0
+     },
+     "ppo": {
+      "total": 648.6989152691956,
+      "latency": 377.97375529639385,
+      "failure": 117.89658854423035,
+      "pods": 152.30357142857144,
+      "scaling": 0.525,
+      "pod_seconds": 42645.0
+     },
+     "copying": {
+      "total": 572.5123946507606,
+      "latency": 372.65705923862583,
+      "failure": 136.38390684070606,
+      "pods": 61.32142857142858,
+      "scaling": 2.15,
+      "pod_seconds": 17170.0
+     }
+    },
+    "order": [
+     "ppo",
+     "copying",
+     "rule"
+    ]
+   },
+   {
+    "seed": 980000012,
+    "type": "db_bottleneck",
+    "gap": -1.0203072678567768,
+    "requests": 386590,
+    "times_sha256": "bc80582aa38278e7809a8a6579c972933a0303730b587e2035304012b06d232e",
+    "predicted": {
+     "rule": {
+      "total": 855.0100002860452,
+      "latency": 776.529193481191,
+      "failure": 3.377235376282686,
+      "pods": 73.67857142857142,
+      "scaling": 1.425,
+      "pod_seconds": 20630.0
+     },
+     "ppo": {
+      "total": 308.2175600000028,
+      "latency": 128.7425600000028,
+      "failure": 0.0,
+      "pods": 179.0,
+      "scaling": 0.47500000000000003,
+      "pod_seconds": 50120.0
+     },
+     "copying": {
+      "total": 851.5729499667723,
+      "latency": 779.2588000000001,
+      "failure": 8.289149966772483,
+      "pods": 62.999999999999986,
+      "scaling": 1.0250000000000001,
+      "pod_seconds": 17640.0
+     }
+    },
+    "order": [
+     "rule",
+     "ppo",
+     "copying"
+    ]
+   },
+   {
+    "seed": 980000014,
+    "type": "constant",
+    "gap": 1.1748863189083967,
+    "requests": 288313,
+    "times_sha256": "ec370c4b6781266213f3449e16c932143496166ca3766a87413fc7057f0a5eb0",
+    "predicted": {
+     "rule": {
+      "total": 51.4892857142857,
+      "latency": 0.0,
+      "failure": 0.0,
+      "pods": 51.4642857142857,
+      "scaling": 0.025,
+      "pod_seconds": 14410.0
+     },
+     "ppo": {
+      "total": 166.71071428571432,
+      "latency": 0.0,
+      "failure": 0.0,
+      "pods": 166.2857142857143,
+      "scaling": 0.42500000000000004,
+      "pod_seconds": 46560.0
+     },
+     "copying": {
+      "total": 51.4892857142857,
+      "latency": 0.0,
+      "failure": 0.0,
+      "pods": 51.4642857142857,
+      "scaling": 0.025,
+      "pod_seconds": 14410.0
+     }
+    },
+    "order": [
+     "copying",
+     "rule",
+     "ppo"
+    ]
+   },
+   {
+    "seed": 980000016,
+    "type": "gradual_ramp",
+    "gap": 0.3745677220401991,
+    "requests": 457943,
+    "times_sha256": "2b098a1101a84cd3651d0e992df127d4e6a45c41a513dd956b77139db64e476f",
+    "predicted": {
+     "rule": {
+      "total": 1080.5757744539383,
+      "latency": 904.28096,
+      "failure": 90.17695731108103,
+      "pods": 84.39285714285714,
+      "scaling": 1.725,
+      "pod_seconds": 23630.0
+     },
+     "ppo": {
+      "total": 1571.5489818329916,
+      "latency": 1252.7941333333333,
+      "failure": 159.72627707108677,
+      "pods": 158.55357142857142,
+      "scaling": 0.47500000000000003,
+      "pod_seconds": 44395.0
+     },
+     "copying": {
+      "total": 1077.7877479912624,
+      "latency": 914.8363216268259,
+      "failure": 85.37642636443667,
+      "pods": 76.25,
+      "scaling": 1.3250000000000002,
+      "pod_seconds": 21350.0
+     }
+    },
+    "order": [
+     "copying",
+     "ppo",
+     "rule"
+    ]
+   },
+   {
+    "seed": 980000018,
+    "type": "burst_and_drop",
+    "gap": 0.18567071567140003,
+    "requests": 346805,
+    "times_sha256": "6e8edb73e252f5d7f75f4faf29c2dff3b32e7edaf8712a2dc78cfe7edb5af410",
+    "predicted": {
+     "rule": {
+      "total": 377.4816771878872,
+      "latency": 255.15617074054686,
+      "failure": 60.864792161626085,
+      "pods": 60.28571428571427,
+      "scaling": 1.175,
+      "pod_seconds": 16880.0
+     },
+     "ppo": {
+      "total": 454.49765129293877,
+      "latency": 223.47809842525834,
+      "failure": 53.383838581966174,
+      "pods": 177.16071428571428,
+      "scaling": 0.47500000000000003,
+      "pod_seconds": 49605.0
+     },
+     "copying": {
+      "total": 376.1836848587096,
+      "latency": 257.866749529259,
+      "failure": 56.620506758022145,
+      "pods": 60.57142857142856,
+      "scaling": 1.125,
+      "pod_seconds": 16960.0
+     }
+    },
+    "order": [
+     "copying",
+     "rule",
+     "ppo"
+    ]
+   },
+   {
+    "seed": 980000022,
+    "type": "step_jump",
+    "gap": -0.3434739388999984,
+    "requests": 494107,
+    "times_sha256": "d6de969f2418b1c2dc109d47e6c99b8db0bbee1bfe7dfcba258905ab2e911062",
+    "predicted": {
+     "rule": {
+      "total": 250.58841740126633,
+      "latency": 153.80208000000002,
+      "failure": 9.222051686980642,
+      "pods": 86.7142857142857,
+      "scaling": 0.8500000000000001,
+      "pod_seconds": 24280.0
+     },
+     "ppo": {
+      "total": 177.74285714285713,
+      "latency": 0.0,
+      "failure": 0.0,
+      "pods": 177.26785714285714,
+      "scaling": 0.47500000000000003,
+      "pod_seconds": 49635.0
+     },
+     "copying": {
+      "total": 251.4442015168092,
+      "latency": 163.7012,
+      "failure": 5.760858659666321,
+      "pods": 81.35714285714286,
+      "scaling": 0.625,
+      "pod_seconds": 22780.0
+     }
+    },
+    "order": [
+     "ppo",
+     "rule",
+     "copying"
+    ]
+   },
+   {
+    "seed": 980000029,
+    "type": "step_jump",
+    "gap": -0.13611343969847176,
+    "requests": 289073,
+    "times_sha256": "707b38895f6cdf80aee76cadaa555fbc8a944f16a43f34984f59db8f05b28eba",
+    "predicted": {
+     "rule": {
+      "total": 258.1336585283291,
+      "latency": 180.38640000000004,
+      "failure": 10.740115671186308,
+      "pods": 65.85714285714283,
+      "scaling": 1.1500000000000001,
+      "pod_seconds": 18440.0
+     },
+     "ppo": {
+      "total": 225.2845043879638,
+      "latency": 80.27379010224949,
+      "failure": 0.0,
+      "pods": 144.53571428571428,
+      "scaling": 0.47500000000000003,
+      "pod_seconds": 40470.0
+     },
+     "copying": {
+      "total": 270.6843819344043,
+      "latency": 198.3827266666667,
+      "failure": 10.569512410594779,
+      "pods": 60.35714285714286,
+      "scaling": 1.375,
+      "pod_seconds": 16900.0
+     }
+    },
+    "order": [
+     "ppo",
+     "copying",
+     "rule"
+    ]
+   },
+   {
+    "seed": 980000033,
+    "type": "db_bottleneck",
+    "gap": 0.12615585784585076,
+    "requests": 391646,
+    "times_sha256": "1c10eb784c83cb3beed00aba7640b026b56b20c6ce9bddeeaa56dcc3151c96b2",
+    "predicted": {
+     "rule": {
+      "total": 748.4553110398758,
+      "latency": 550.3787062544233,
+      "failure": 126.72660478545255,
+      "pods": 70.12499999999999,
+      "scaling": 1.225,
+      "pod_seconds": 19635.0
+     },
+     "ppo": {
+      "total": 849.0918403820349,
+      "latency": 548.9661875089735,
+      "failure": 124.50779573020438,
+      "pods": 175.14285714285714,
+      "scaling": 0.47500000000000003,
+      "pod_seconds": 49040.0
+     },
+     "copying": {
+      "total": 749.9319518744176,
+      "latency": 557.9255324704595,
+      "failure": 119.03141940395797,
+      "pods": 71.25,
+      "scaling": 1.725,
+      "pod_seconds": 19950.0
+     }
+    },
+    "order": [
+     "ppo",
+     "rule",
+     "copying"
+    ]
+   },
+   {
+    "seed": 980000090,
+    "type": "seeded_bursty_poisson",
+    "gap": 0.10779642591482318,
+    "requests": 501144,
+    "times_sha256": "e39e1e92d3e163d16ccf91978ab0bea6950b20847c52456b860405f801152269",
+    "predicted": {
+     "rule": {
+      "total": 840.5375602435619,
+      "latency": 661.647625098353,
+      "failure": 71.34707800235168,
+      "pods": 102.01785714285714,
+      "scaling": 5.525,
+      "pod_seconds": 28565.0
+     },
+     "ppo": {
+      "total": 936.2083667395073,
+      "latency": 681.5359154357709,
+      "failure": 75.21887987516507,
+      "pods": 178.92857142857144,
+      "scaling": 0.525,
+      "pod_seconds": 50100.0
+     },
+     "copying": {
+      "total": 830.8792789575822,
+      "latency": 657.1462278053228,
+      "failure": 68.51162258083076,
+      "pods": 98.94642857142858,
+      "scaling": 6.275,
+      "pod_seconds": 27705.0
+     }
+    },
+    "order": [
+     "rule",
+     "ppo",
+     "copying"
+    ]
+   }
+  ],
+  "noise": [
+   {
+    "seed": 980000091,
+    "type": "constant",
+    "requests": 302505,
+    "times_sha256": "9c1238d07ed73466079783e6b59d28fb7a4a9b6926573a4174dd475949aea6c8",
+    "predicted": {
+     "rule": {
+      "total": 51.69999999999999,
+      "latency": 0.0,
+      "failure": 0.0,
+      "pods": 51.624999999999986,
+      "scaling": 0.07500000000000001,
+      "pod_seconds": 14455.0
+     }
+    }
+   },
+   {
+    "seed": 980000094,
+    "type": "flash_crowd",
+    "requests": 509877,
+    "times_sha256": "c7e0041b2b5943994eb5d4e84ad6a4c4742cfc51a7fb6e4c4a0b9ffa07075d38",
+    "predicted": {
+     "rule": {
+      "total": 783.1635535037885,
+      "latency": 522.3888935550683,
+      "failure": 178.02823137729155,
+      "pods": 80.44642857142856,
+      "scaling": 2.3000000000000003,
+      "pod_seconds": 22525.0
+     }
+    }
+   },
+   {
+    "seed": 980000096,
+    "type": "db_bottleneck",
+    "requests": 484805,
+    "times_sha256": "72b9cdebc256b0a97005c136d2467e4d57a6b85dc54db6ec73cccf647c1df856",
+    "predicted": {
+     "rule": {
+      "total": 1544.5480721749482,
+      "latency": 1160.6721181551034,
+      "failure": 290.14023973413066,
+      "pods": 92.41071428571428,
+      "scaling": 1.3250000000000002,
+      "pod_seconds": 25875.0
+     }
+    }
+   },
+   {
+    "seed": 980000097,
+    "type": "seeded_bursty_poisson",
+    "requests": 527364,
+    "times_sha256": "793b642b39c750859cb66b334a666722eb2e022bf47b0b3cb4840bdc4f8fcdaf",
+    "predicted": {
+     "rule": {
+      "total": 2469.0513407753283,
+      "latency": 1961.734547874699,
+      "failure": 372.29179290062905,
+      "pods": 122.25,
+      "scaling": 12.775,
+      "pod_seconds": 34230.0
+     }
+    }
+   }
+  ]
+ },
+ "sha256": {
+  "sim/__init__.py": "db0e43a6f8a8e7e504825b7d4702621b1e76a9dcc1f70fda48d56419eb2b5347",
+  "sim/baselines.py": "848ca810576189b89a0ec74b95a97a14d427794b5a6a1143d8b64e3007305d55",
+  "sim/config.py": "e1f3c60f11f3a019f7a1967afc4c67518a93422a3bd6f32355b3e086801b8aa0",
+  "sim/env.py": "9c6cd8da18c2869d04d4973849404687377dce77829b58235204aa8df8b19258",
+  "sim/runner.py": "d76bc37629557669f75158a3d451e8898bc61ba3c5a0d934a476563f7e04b43f",
+  "sim/shield.py": "dc705a59ce8ceccbf8035ab1c79bbf797c34961515324b2937d7111e5d7a5f95",
+  "sim/workloads.py": "6b54086954f3984815ca013b386beac1d35fdae17b4cf6a625495919786d1f1c",
+  "rl/__init__.py": "95409f366188df3cb790768e28003ebaa4ab5401d36b5c9a8645408b7046feab",
+  "rl/analysis.py": "e48fef4c7329a2db392530f6cbd045c3a8124e6289b5614634ee2f73d148db4d",
+  "rl/checkpoint.py": "5e9ab76b0725a9259aac9266cb75d0619ae55df543ab1558d69e7419a23de786",
+  "rl/collector.py": "b1450d6cd56d2f55c807d71159571e33990372b344190b9612daf142cde934fb",
+  "rl/const_quota.py": "65d253ab900268348a05e0e38a4d31ecdd14e090bd6203a1feec7a8f84881c2b",
+  "rl/controllers.py": "e722ed7fe1a540be226c2539766d24356517b6742398a17f2f024d47459dc1d8",
+  "rl/evaluate.py": "f4cbfc4003b1b73fa9fbe7a8314fde49d91767a7c9993f2088fe9fc3c3417adb",
+  "rl/final.py": "ccde4a780244f4965d48bc84ad77bdc27bf633b20cdc19b36e5e8a2b477a170e",
+  "rl/graph.py": "b3f5f740ce30d550fffb5bff0bd0b1345aba329757100b714cf4bdb39ead27ed",
+  "rl/heldout.py": "0bfeb47ef2fe8cb150b8e3693554526e7e8fa2fadcddccb8e584f96b911f4297",
+  "rl/models.py": "3f3c912737dc7d5309dad28b8cbbea2ebc0f9d2441f9141496c7303bdabbc147",
+  "rl/mutation_check.py": "6c61e9a3a3ef6e6fdd43a6ead822269969a1d46cf24751093cc1ef96d4d2d877",
+  "rl/policy.py": "0b2ce1335b4ccd75e851985476851b3ed4fa894f53e009af51edc6d468fb0acd",
+  "rl/ppo.py": "68c0e24386fd12e00a368f269b5ce3ccb6666392f06197ea3c7c76ee0e714624",
+  "rl/seeds.py": "378906f6700980640cad512c3721a0145f8276b2fe625df6936fd56e79f68743",
+  "rl/settings.py": "b60e2d3b478ac3867a4dbc9c690469f4b1911169a75e78af48bfb9fb86b99c78",
+  "rl/stats.py": "c7a3ee85dd65f71632c847eb8d64d67e17e0ba719d718bfacd3a8734f04a61fa",
+  "rl/train.py": "408f65bd59dcf3fc9e6f26e16fec98b10b35582a1a0ec7f86fec2e5249fba036",
+  "rl/tune.py": "ed84e40cc7b7ec49835d6cf9edc685952cc154ed9bed3020c0b88e710cd9fae5",
+  "rl/workloads.py": "cdc91b4d0a6c4a3797db212358ee5e9f9a4d9911590052f1bd5871ad02b901a4",
+  "rl3/__init__.py": "465863e155d467783e5b5ba2ebb756e5ef751ae68775e297d047e99d31029381",
+  "rl3/analysis.py": "d1f672dcbce8814bcbe87d24ae894fa48c6b33e84b70109104a3e7431794f1dc",
+  "rl3/arms.py": "d6a6ac7c3413e8bb54588109362ff22fa470994de8b7c5a7303f1ec8ae76ce1b",
+  "rl3/checkpoint.py": "13a19aebd716de26c348521ff33331a8873de4cfc114f21706b6646948e52065",
+  "rl3/controllers.py": "a27e1102ff03c2610eef48aa85652269176e1a5cdf7a0b88382290e7a2c187e8",
+  "rl3/diagnostics.py": "2878d413f8bdf4552c27acbdf7485b0905175ac416de4444be3bf779e618f970",
+  "rl3/final.py": "a05d43dfe0bc0a22a92b6df815193e269b81366bd1d639452911a92e0eda68bb",
+  "rl3/launcher.py": "aa9f0095c6e0a93ffaa6e02fc078f8369f3f5e4d1aeb39d38e437a74ede7ffdf",
+  "rl3/mutation_check.py": "558c198b7dd211eecfd7b80de2f1976ee2616e8d00de002d57bfddea626677e0",
+  "rl3/power.py": "57bb6ad7ae74aaf98d3fbee73033b2d91d285e4b1bf8a9f518c4293e8a201a2c",
+  "rl3/reward.py": "800569ab24bfb1451d4385712d09e70870a784984df45eae728439890c6cfc2d",
+  "rl3/sealed.py": "31600a88654ecae5722c3e522381a9db584f2ca2288fc1fe2f4ec484b7fee93e",
+  "rl3/seeds.py": "ce0e9eb3ad80f5357ee9c7fb59f7411c4582f30603a9311ab54b0575c5803e2a",
+  "rl3/selection.py": "4b2fa084aa9ba12149a36c209e8bf64a751586f6cd0f4a51e4e2eccb13671688",
+  "rl3/settings.py": "a96a151646792fcd4105783422d8613640a73693476cb3da17fb57deb1d342f5",
+  "rl3/train.py": "9b87bf1678f58e43d527146036ef70ec17bb0f49379d69268175ec6e256d072c",
+  "rl3/workloads.py": "c95efc4d8ae6510c3cc940908db36437032722294cc04e917aecb1d7939b1adf",
+  "headroom/__init__.py": "5ed49a8d8384851f2ddd2f5cf6ca1b3998d95328982ce1788a1818de3ce8d763",
+  "headroom/check_finetune.py": "4e894e5f417cc6caf98b9cabbf590d60c4305e3136f076a707fa43cbfe04cd98",
+  "headroom/check_foresight.py": "daeb3f16f3d6b1e8db0a47eeb160384c0af8c40f89362cd24159039333d32b30",
+  "headroom/check_headroom.py": "1ef38578ceac1bb8a4bb8ee0d7eaec8447a12bfe8f2c63b911efa27e7abdd0ff",
+  "headroom/check_pilot.py": "ce84ab42c7dff0fae182253ac77f9deb0cb535a5ce130d480b5bf4accaa54e4f",
+  "headroom/check_real_traffic.py": "a843f8410129e33936358d531cb1352bc9de11a6d3702abec1e457bb57f141d5",
+  "headroom/check_replay.py": "336eba355d7d5768bfd5ae1237a63340c5b79654df7c653f15e3f9594d4f1972",
+  "headroom/check_retrain.py": "b9b6b4a26ead86160abd89cbbda09c799628019d1a731c3c7d46351c14f622db",
+  "headroom/check_unfamiliar.py": "092ed79dc1416a598af2039644562d48d821e4d1e67901b0a3ceba5a5845f439",
+  "headroom/fast.py": "682a7cf826ce15ad0f4409a408ad223c9dcb5cf044e3f2f6a841cf3d09b06008",
+  "headroom/finetune.py": "295c26da34c7cddf3d2d78b3f134611e65b7abb7e81dbb982edb5ed9f813ba6e",
+  "headroom/foresight.py": "8e8eb65da5e88130fc4999cf62340727330babbe56e20c13b5509d6b25ffa76a",
+  "headroom/pilot.py": "9bc88394e2fbb6099fe6c2ee1e44db3aaca84ef4059a92607e33afeacf82ac10",
+  "headroom/real_traffic.py": "85375266e8de617606cc71eb202e6ebded44dea4c8eaac9bc441998f35f9e1ca",
+  "headroom/recordings.py": "76fb7c7b282dd37379953e1709a34ee5639cf6a158d98266f9dc54144605d030",
+  "headroom/replay.py": "611c43a4d0b6d1245b164325b7089470c3ac800b94ee0250348300acd920d5dc",
+  "headroom/retrain.py": "3ed9276deb48137b0d14ed22c926d5bcc56fc38cdb7397f0fad20a24b0d45e94",
+  "headroom/run.py": "83143e49a82b3f8497fc260761c7f576a2e3d58d5b20e1493b8790688c03600c",
+  "headroom/unfamiliar.py": "8fbf2396686a421e335f26cb1f54d9bf6860b2d33ae1fdc10efefcc1761e0257",
+  "headroom/fast.c": "a718a5fc88b95db4f78ff721ddae8b19d170704c7ea0f546f3ab444b800a7310",
+  "headroom/moves.c": "16575b28e97da2d7b43abcb2cc4fb5ac76e23d00a182e7a2dc7e24a8a01bb6b4",
+  "headroom/teacher.c": "b4c1441462a05bfae8f16a99c5547fbfb5c36d4f4fc2520df1b70ac63a1735a8",
+  "cluster/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "cluster/analyse.py": "b628e9234a8fee0a0a36a7f71eca131a6ae50f6aeb290a1dcf1aca3a3df27f3b",
+  "cluster/bridge.py": "4c400b54ffb6b4318e908c180e8d56644d0084a5c509e4a623453aa0c101cfb0",
+  "cluster/check_cluster.py": "4048aa1c89a7d3553268dd0fe13bd7c3c20e536cc732a3402eb3febc0f53f6ae",
+  "cluster/run.py": "c0a3f2b26b6f8de8f4c8f84df8b684d16364fe6ffb7818c16fcf1db389dbcb65",
+  "cluster/mesh.yaml": "749ede9afd0bfe986682f06dac45b28730bac2f4bbf6d4c22e4b04159728a7ec",
+  "cluster/kind.yaml": "830064963781b9467b932fcdc3f1b44a4eff631e03f7e0ef6a58f575cda6d571",
+  "cluster/mesh/main.go": "a861115c05058e1d6cc1b54162e2e960260f47f141342358275e4edac7fda37a",
+  "cluster/mesh/go.mod": "f240ac353cec2a919178af7d37620c3e8488d23e6e74b2043ef56ba17c7fb327",
+  "cluster/mesh/Dockerfile": "bbfa04ed3700ad860dca186b1c43dacee1697b256064f5a3d9265ccf35345da6",
+  "results/gate2c/gate2c_selection.json": "dc52af54ecf0db97f820f40ee715349bd3a694a7410ff51c8fc74f8421880f4b",
+  "networks/ppo.pt": "bcb65ab1d55d3aaa2600894a6c94862435072e3d3581d6b593584023665fadb3",
+  "networks/run4.pt": "6d0f0788bda85ca684d9d1d5b55f26490882a6a804fda167d3f71ce4365e9e27",
+  "networks/run4.json": "9cb928dc6d410b54ab84d74630dcfc79e01aa854cf48c9205d90a185b1265f3a"
+ }
+}
