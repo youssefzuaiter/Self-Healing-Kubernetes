@@ -11,7 +11,7 @@
 # PyTorch only. This is a property of the selected pins, not a tested limit of the code
 # (Python 3.10 was not tested). Supporting Python 3.10 would need a separately authorized
 # change to this dependency matrix.
-numpy==2.5.5; python_version >= "3.12"
+numpy==2.6.0; python_version >= "3.12"
 numpy==2.4.6; python_version < "3.12"
 gymnasium==1.4.0
 pytest==9.2.0
